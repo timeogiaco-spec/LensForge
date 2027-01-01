@@ -4,12 +4,12 @@ cd /d "%~dp0"
 title LensForge
 py -3 --version >nul 2>&1
 if %errorlevel%==0 (
-  py -3 lumix_studio.py %*
+  py -3 lensforge.py %*
   goto fin
 )
 python --version >nul 2>&1
 if %errorlevel%==0 (
-  python lumix_studio.py %*
+  python lensforge.py %*
   goto fin
 )
 echo.

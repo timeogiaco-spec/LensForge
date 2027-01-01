@@ -2,6 +2,9 @@
 
 Numéro de version : `X.Y.Z`. **Y** augmente à chaque ajout de fonctions, **Z** pour les petites corrections, **X** pour les grands changements.
 
+## 4.0.2 — 2 janvier 2027
+- L'ancien nom n'apparaît plus : page À propos, LISEZMOI, README. Le programme principal s'appelle maintenant `lensforge.py` (au lieu de `lumix_studio.py`).
+
 ## 4.0.1 — 2 janvier 2027
 - **LensFocus** : une photo de la pile qui ne se superpose pas aux autres (recalage raté, appareil qui a bougé, vague) ne peut plus coller des morceaux d'ailleurs dans l'image, comme des taches de mer dans le sable. Chaque photo est comparée aux autres, et elle est écartée là où elle ne leur ressemble pas.
 - **LensFocus** : les recalages avec un saut de position anormal sont détectés et refaits.

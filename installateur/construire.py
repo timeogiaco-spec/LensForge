@@ -31,7 +31,7 @@ PREFERRED = ["3.12", "3.13", "3.11", "3.10", "3.14"]
 
 
 def app_version():
-    with open(os.path.join(ROOT, "lumix_studio.py"), "r", encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "lensforge.py"), "r", encoding="utf-8") as f:
         m = re.search(r'^VERSION = "([^"]+)"', f.read(), re.M)
     return m.group(1) if m else "?"
 
@@ -194,7 +194,7 @@ def build(opts):
                *add_data(os.path.join(ROOT, "demo_carte"), "demo_carte"),
                *add_data(os.path.join(ROOT, "CHANGELOG.md"), "."),
                "--hidden-import", "fake_camera", "--distpath", app_dist, "--workpath", app_work, "--specpath", BUILD,
-               os.path.join(ROOT, "lumix_studio.py")]
+               os.path.join(ROOT, "lensforge.py")]
         if heif:
             cmd[-1:-1] = ["--collect-all", "pillow_heif"]
         run(cmd, 28, 70, pyinstaller_parser())
@@ -222,7 +222,7 @@ def build(opts):
                *add_data(os.path.join(ROOT, "assets", "icon.png"), "."),
                *add_data(os.path.join(ROOT, "web", "i18n"), "i18n"), *add_data(os.path.join(ROOT, "web", "i18n.js"), "."),
                "--hidden-import", "webview", "--distpath", DIST, "--workpath", os.path.join(BUILD, "setup_work"), "--specpath", BUILD,
-               os.path.join(HERE, "setup_lumix.py")]
+               os.path.join(HERE, "setup_lensforge.py")]
         run(cmd, 76, 97, pyinstaller_parser())
 
         # 5. version portable

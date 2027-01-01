@@ -1,5 +1,5 @@
-LENSFORGE (anciennement Lumix Studio) - pour Lumix S5 / S5D
-=========================================================
+LENSFORGE - pour Lumix S5 / S5D
+===============================
 
 LensForge tourne sur ton PC et s'ouvre dans ton navigateur (Chrome ou Edge).
 Il sert a :

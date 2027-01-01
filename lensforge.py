@@ -3,9 +3,9 @@
 LensForge - pilote ta Lumix S5 / S5D depuis ton PC (Wi-Fi), gere tes presets,
 tes LUT et prepare ta carte SD.
 
-Lancement :  python lumix_studio.py            (vraie camera, dans le navigateur)
-             python lumix_studio.py --demo     (camera simulee, pour essayer)
-             python lumix_studio.py --window   (dans sa propre fenetre, si pywebview est installe)
+Lancement :  python lensforge.py            (vraie camera, dans le navigateur)
+             python lensforge.py --demo     (camera simulee, pour essayer)
+             python lensforge.py --window   (dans sa propre fenetre, si pywebview est installe)
              LensForge.exe [--demo]          (version application Windows)
 
 Aucune bibliotheque externe obligatoire : Python 3.8+ suffit. pywebview est
@@ -33,7 +33,7 @@ import exif
 import media
 import miseajour
 
-VERSION = "4.0.1"
+VERSION = "4.0.2"
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 FROZEN = bool(getattr(sys, "frozen", False))          # True dans le .exe (PyInstaller)
 RES_DIR = getattr(sys, "_MEIPASS", APP_DIR)            # fichiers fournis (interface, LUT d'origine, demo)

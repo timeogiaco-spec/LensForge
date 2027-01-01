@@ -16,7 +16,7 @@ DROP = {'LensForge', 'LensFocus', 'LUT', 'V-Log', 'FPS', 'ISO', 'REC', '● REC'
         'Panasonic Lumix', 'Look', 'Presets', 'Photos', 'Direct', 'Images\\LensForge', '{0} × {1} px', '{0} / {1} Mo', '({0} Mo)',
         '{0} images/s', 'Mo/s', 'ko/s'}
 SERVER = [
-    # installateur (setup_lumix.py)
+    # installateur (setup_lensforge.py)
     "Fermeture de LensForge…", "Copie des fichiers…", "Création du désinstallateur…", "Mise en place…", "Création des raccourcis…",
     "Inscription dans Windows…", "Retrait de l'ancienne version Lumix Studio…", "Installation terminée", "Suppression des raccourcis…",
     "Suppression des fichiers…", "Suppression de tes réglages…", "Retrait de la liste des applications…", "Désinstallation terminée",
@@ -24,7 +24,7 @@ SERVER = [
     "LensForge est ouvert. Ferme-le puis clique sur « Réessayer ».",
     "Pas assez de place sur le disque (il faut environ {0} Mo).",
     "Le dossier {0} est utilisé (LensForge ou une fenêtre de l'explorateur y est ouvert ?).",
-    # serveur (lumix_studio.py, media.py)
+    # serveur (lensforge.py, media.py)
     "Port UDP {0} indisponible : {1}", "Dossier introuvable : {0}", "LUT invalide ou sans fichier .vlt : {0}",
     "ce fichier n'est pas une sauvegarde LensForge", "La caméra ne partage pas sa carte en Wi-Fi (service DLNA introuvable).",
     "Lecture de la carte impossible : {0}", "HEIF indisponible sur ce PC (module pillow-heif absent).", "conversion impossible : {0}",

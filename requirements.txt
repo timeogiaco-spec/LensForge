@@ -1,4 +1,4 @@
-# Optionnel : ouvre LensForge dans sa propre fenetre (python lumix_studio.py --window)
+# Optionnel : ouvre LensForge dans sa propre fenetre (python lensforge.py --window)
 pywebview>=5
 # Optionnel : export HEIF / HEIC dans l'editeur photo
 pillow

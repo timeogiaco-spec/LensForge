@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-4.0.1-ff7a0a" alt="version 4.0.1">
+  <img src="https://img.shields.io/badge/version-4.0.2-ff7a0a" alt="version 4.0.2">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-3d9bff" alt="Windows 10 et 11">
   <img src="https://img.shields.io/badge/langues-FR%20%C2%B7%20EN%20%C2%B7%20DE%20%C2%B7%20IT%20%C2%B7%20ES%20%C2%B7%20PT-4fd16b" alt="français, anglais, allemand, italien, espagnol, portugais">
 </p>
@@ -114,16 +114,16 @@ Chaque mise à jour porte un numéro `X.Y.Z` : **Y** augmente avec de nouvelles 
 **Depuis le code source** (Python 3.8 ou plus récent, aucune bibliothèque obligatoire) :
 
 ```
-python lumix_studio.py            # dans le navigateur
-python lumix_studio.py --demo     # avec une caméra simulée
-python lumix_studio.py --window   # dans sa propre fenêtre (pip install pywebview)
+python lensforge.py            # dans le navigateur
+python lensforge.py --demo     # avec une caméra simulée
+python lensforge.py --window   # dans sa propre fenêtre (pip install pywebview)
 ```
 
 `pip install pillow pillow-heif` ajoute l'export HEIF. Sous Windows, `Lancer.bat` et `Lancer_demo.bat` font la même chose en double-clic.
 
 **Construire l'installateur sur ton PC** : double-clique sur `Construire.pyw` (Python 3.12 conseillé). Une fenêtre affiche la progression et le temps restant ; à la fin, « Installer maintenant ». Les outils vont dans le dossier `build`, ton Python n'est pas modifié.
 
-**Publier une version** : change `VERSION` dans `lumix_studio.py`, ajoute les nouveautés dans `CHANGELOG.md`, puis crée la release `vX.Y.Z` sur GitHub. Le workflow `.github/workflows/build-windows.yml` construit `LensForge_Setup.exe` et `LensForge_portable.zip` et les joint à la release.
+**Publier une version** : change `VERSION` dans `lensforge.py`, ajoute les nouveautés dans `CHANGELOG.md`, puis crée la release `vX.Y.Z` sur GitHub. Le workflow `.github/workflows/build-windows.yml` construit `LensForge_Setup.exe` et `LensForge_portable.zip` et les joint à la release.
 
 **Données** : presets, LUT, appareils et paramètres dans `%APPDATA%\LensForge` ; photos dans `Images\LensForge` (modifiable dans Paramètres). L'image d'exemple des LUT se régénère avec `python outils/mire_vlog.py`.
 

@@ -30,7 +30,7 @@ ALLOWED_ROOTS = set()   # dossiers ouverts par l'utilisateur pendant cette sessi
 EXPORT_DIRS = set()     # dossiers choisis par l'utilisateur pour "Enregistrer sous"
 SAVE_PATHS = set()      # fichiers choisis dans la boite "Enregistrer sous" (ecrasement autorise)
 WRITTEN = set()         # fichiers ecrits par le logiciel pendant cette session
-DIRS_FILE = None        # fichier ou les dossiers choisis sont memorises (defini par lumix_studio.py)
+DIRS_FILE = None        # fichier ou les dossiers choisis sont memorises (defini par lensforge.py)
 JOBS = {}
 
 
@@ -230,7 +230,7 @@ EXT_FORMAT = {".jpg": "jpeg", ".jpeg": "jpeg", ".png": "png", ".webp": "webp", "
               ".tif": "tiff", ".tiff": "tiff", ".pdf": "pdf", ".zip": "zip"}
 
 
-TR = lambda s: s   # noqa: E731 - traduction des boites Windows, remplacee par lumix_studio (langue choisie)
+TR = lambda s: s   # noqa: E731 - traduction des boites Windows, remplacee par lensforge.py (langue choisie)
 
 
 def pick_save(name, folder=None, fmt="jpeg", formats=None):
@@ -282,7 +282,7 @@ def _pick_save_tk(name, folder, flt):
     if getattr(sys, "frozen", False):
         cmd = [sys.executable, "--pick-save", out, arg]
     else:
-        cmd = [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lumix_studio.py"), "--pick-save", out, arg]
+        cmd = [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lensforge.py"), "--pick-save", out, arg]
     try:
         subprocess.run(cmd, timeout=900, creationflags=0x08000000 if os.name == "nt" else 0)
         with open(out, "r", encoding="utf-8") as f:
@@ -304,7 +304,7 @@ def pick_folder():
     if getattr(sys, "frozen", False):
         cmd = [sys.executable, "--pick-folder", out]
     else:
-        cmd = [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lumix_studio.py"), "--pick-folder", out]
+        cmd = [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lensforge.py"), "--pick-folder", out]
     try:
         flags = 0x08000000 if os.name == "nt" else 0   # CREATE_NO_WINDOW
         subprocess.run(cmd, timeout=600, creationflags=flags)

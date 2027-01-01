@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Camera Lumix simulee, utilisee par  python lumix_studio.py --demo
+"""Camera Lumix simulee, utilisee par  python lensforge.py --demo
 Elle repond comme une vraie camera (cam.cgi) et envoie un retour video en UDP."""
 import math
 import os
