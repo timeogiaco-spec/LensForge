@@ -5,7 +5,6 @@
 <p align="center">
   <b>Le logiciel Windows pour piloter ta Panasonic Lumix, retoucher tes photos et empiler tes mises au point.</b><br>
   Pensé pour la Lumix S5 / S5D · gratuit · non officiel<br>
-  <sub>Anciennement « Lumix Studio »</sub>
 </p>
 
 <p align="center">
