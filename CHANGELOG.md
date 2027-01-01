@@ -1,7 +1,5 @@
 # Nouveautés de LensForge
 
-*LensForge s'appelait « Lumix Studio » jusqu'à la version 3.8.1.*
-
 Numéro de version : `X.Y.Z`. **Y** augmente à chaque ajout de fonctions, **Z** pour les petites corrections, **X** pour les grands changements.
 
 ## 4.0.1 — 2 janvier 2027
