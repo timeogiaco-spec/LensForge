@@ -138,7 +138,8 @@ class Updater:
             os.replace(part, dest)
             self.dl.update(status="starting", pct=100.0)
             flags = 0x00000008 | 0x00000200   # DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP
-            subprocess.Popen([dest, "--auto"], close_fds=True, creationflags=flags)
+            # dossier courant = %TEMP% : sinon l'installateur herite du dossier de LensForge et ne peut pas le remplacer
+            subprocess.Popen([dest, "--auto"], close_fds=True, creationflags=flags, cwd=os.path.dirname(dest))
             self.dl["status"] = "done"
             threading.Timer(1.2, on_ready_to_quit).start()
         except Exception as e:  # noqa - erreur affichee dans l'interface

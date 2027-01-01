@@ -2,6 +2,9 @@
 
 Numéro de version : `X.Y.Z`. **Y** augmente à chaque ajout de fonctions, **Z** pour les petites corrections, **X** pour les grands changements.
 
+## 4.0.3 — 2 janvier 2027
+- **Correction de la mise à jour automatique** : « Mettre à jour » s'arrêtait sur « Le dossier … est utilisé ». L'installateur lancé par LensForge héritait de son dossier et ne pouvait donc pas le remplacer. Il en sort maintenant tout de suite, et si le dossier reste bloqué (fenêtre de l'explorateur ouverte dessus…), il remplace les fichiers un par un au lieu d'abandonner.
+
 ## 4.0.2 — 2 janvier 2027
 - L'ancien nom n'apparaît plus : page À propos, LISEZMOI, README. Le programme principal s'appelle maintenant `lensforge.py` (au lieu de `lumix_studio.py`).
 

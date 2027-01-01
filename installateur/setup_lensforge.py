@@ -382,6 +382,29 @@ def payload_info():
         return {"files": 0, "size_mb": 0, "missing": True}
 
 
+def replace_in_place(staging, d):
+    """Remplace le contenu de d par celui de staging sans renommer d (possible meme si d est « utilise »)."""
+    busy = []
+    for root, dirs, files in os.walk(staging):
+        rel = os.path.relpath(root, staging)
+        dst_root = d if rel == "." else os.path.join(d, rel)
+        os.makedirs(dst_root, exist_ok=True)
+        for f in files:
+            src, dst = os.path.join(root, f), os.path.join(dst_root, f)
+            for attempt in range(6):
+                try:
+                    os.replace(src, dst)
+                    break
+                except OSError:
+                    if attempt == 5:
+                        busy.append(dst)
+                    else:
+                        time.sleep(0.5)
+    shutil.rmtree(staging, ignore_errors=True)
+    if busy:
+        raise RuntimeError("LensForge est ouvert et n'a pas pu être fermé. Ferme-le puis clique sur « Réessayer ».")
+
+
 def do_install(opts):
     d = os.path.abspath(opts.get("dir") or default_dir())
     STATE["dir"] = d
@@ -439,17 +462,22 @@ def do_install(opts):
 
         # 3. remplacement de l'ancienne version (rapide : simple renommage)
         PROG.set(94, "Mise en place…")
+        in_place = False
         if os.path.exists(d):
             shutil.rmtree(old, ignore_errors=True)
-            for attempt in range(10):
+            for attempt in range(6):
                 try:
                     os.rename(d, old)
                     break
                 except OSError:
-                    if attempt == 9:
-                        raise RuntimeError("Le dossier %s est utilisé (LensForge ou une fenêtre de l'explorateur y est ouvert ?)." % d)
-                    time.sleep(0.5)
-        os.rename(staging, d)
+                    if attempt == 5:
+                        in_place = True   # dossier tenu ouvert (explorateur, processus...) : on remplace fichier par fichier
+                    else:
+                        time.sleep(0.5)
+        if in_place:
+            replace_in_place(staging, d)
+        else:
+            os.rename(staging, d)
         shutil.rmtree(old, ignore_errors=True)
 
         # 4. raccourcis, inscription dans Windows, demarrage
@@ -552,7 +580,8 @@ def relaunch_from_temp_if_needed():
     tmp = os.path.join(tempfile.gettempdir(), "LensForge_desinstaller_%d.exe" % os.getpid())
     try:
         shutil.copy2(sys.executable, tmp)
-        subprocess.Popen([tmp, "--uninstall", "--from-temp", "--target", os.path.dirname(sys.executable)], close_fds=True)
+        subprocess.Popen([tmp, "--uninstall", "--from-temp", "--target", os.path.dirname(sys.executable)], close_fds=True,
+                         cwd=tempfile.gettempdir())
         return True
     except OSError:
         return False
@@ -566,6 +595,16 @@ def cleanup_temp_copy():
 
 # ------------------------------------------------------------------ interface
 def main():
+    # Le dossier courant herite (ex. lance par « Mettre a jour » depuis LensForge) peut etre le dossier
+    # d'installation : Windows refuse alors de le renommer ou de le supprimer. On en sort tout de suite.
+    for opt in ("--payload", "--target"):   # chemins relatifs : rendus absolus avant de changer de dossier
+        if opt in sys.argv and sys.argv.index(opt) + 1 < len(sys.argv):
+            i = sys.argv.index(opt) + 1
+            sys.argv[i] = os.path.abspath(sys.argv[i])
+    try:
+        os.chdir(tempfile.gettempdir())
+    except OSError:
+        pass
     if relaunch_from_temp_if_needed():
         return
     uninstall = "--uninstall" in sys.argv

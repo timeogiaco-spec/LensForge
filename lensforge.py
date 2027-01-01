@@ -33,7 +33,7 @@ import exif
 import media
 import miseajour
 
-VERSION = "4.0.2"
+VERSION = "4.0.3"
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 FROZEN = bool(getattr(sys, "frozen", False))          # True dans le .exe (PyInstaller)
 RES_DIR = getattr(sys, "_MEIPASS", APP_DIR)            # fichiers fournis (interface, LUT d'origine, demo)
