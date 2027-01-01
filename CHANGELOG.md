@@ -4,6 +4,9 @@
 
 Numéro de version : `X.Y.Z`. **Y** augmente à chaque ajout de fonctions, **Z** pour les petites corrections, **X** pour les grands changements.
 
+## 3.9.1 — 1er janvier 2027
+- Accents corrigés dans les messages : « trouvée sur le réseau », « Wi-Fi de la caméra », « Qualité vidéo », « pas de réponse », « aperçu indisponible »…
+
 ## 3.9.0 — 1er janvier 2027
 - **Lumix Studio devient LensForge**, avec son nouveau logo (icône du programme, barre latérale, installateur).
 - Nouvelle couleur d'accent orange, assortie au logo (les autres couleurs restent au choix dans Paramètres → Apparence).

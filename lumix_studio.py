@@ -32,7 +32,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import exif
 import media
 
-VERSION = "3.9.0"
+VERSION = "3.9.1"
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 FROZEN = bool(getattr(sys, "frozen", False))          # True dans le .exe (PyInstaller)
 RES_DIR = getattr(sys, "_MEIPASS", APP_DIR)            # fichiers fournis (interface, LUT d'origine, demo)
@@ -76,15 +76,15 @@ LABELS = {
     "iso": "ISO", "shtrspeed": "Vitesse d'obturation", "focal": "Ouverture",
     "whitebalance": "Balance des blancs", "wb_ctemp": "Temperature (K)",
     "exposure": "Correction d'exposition", "photostyle": "Style photo",
-    "videoquality": "Qualite video", "video_quality": "Qualite video",
-    "rec_quality": "Qualite d'enregistrement", "movie_rec_quality": "Qualite d'enregistrement",
-    "rec_format": "Format video", "frame_rate": "Cadence", "vfr": "Cadence variable",
+    "videoquality": "Qualité vidéo", "video_quality": "Qualité vidéo",
+    "rec_quality": "Qualité d'enregistrement", "movie_rec_quality": "Qualité d'enregistrement",
+    "rec_format": "Format vidéo", "frame_rate": "Cadence", "vfr": "Cadence variable",
     "afmode": "Mode AF", "focusmode": "Mise au point", "mf_assist": "Assistance MF",
     "peaking": "Peaking", "zebra": "Zebra", "drive_mode": "Mode d'entrainement",
-    "quality": "Qualite photo", "img_aspect": "Format d'image", "stabilizer": "Stabilisation",
+    "quality": "Qualité photo", "img_aspect": "Format d'image", "stabilizer": "Stabilisation",
     "silent_mode": "Mode silencieux", "ex_tele_conv": "Teleconvertisseur",
     "flash": "Flash", "ae_mode": "Mode d'exposition", "metering": "Mesure",
-    "liveviewsize": "Qualite du direct",
+    "liveviewsize": "Qualité du direct",
 }
 
 os.makedirs(DATA_DIR, exist_ok=True)
@@ -168,7 +168,7 @@ def save_prefs(changes):
         elif isinstance(v, (bool, int, float, str, list, dict)):
             prefs[k] = v
     if len(json.dumps(prefs)) > PREF_LIMIT:
-        raise ValueError("preferences trop grosses")
+        raise ValueError("préférences trop grosses")
     save_json(PREFS_FILE, prefs)
     apply_prefs(prefs)
     return prefs
@@ -436,7 +436,7 @@ class Camera:
         r = self.cmd("startstream", value=str(STREAM_PORT))
         if not r["ok"]:
             self._sock.close()
-            return {"ok": False, "error": r.get("error", "pas de reponse")}
+            return {"ok": False, "error": r.get("error", "pas de réponse")}
         self.stream_running = True
         threading.Thread(target=self._recv_loop, daemon=True).start()
         threading.Thread(target=self._keepalive_loop, daemon=True).start()
@@ -549,7 +549,7 @@ def discover(timeout=2.5):
         results = list(pool.map(is_lumix, cand))
     for ip, ok in zip(cand, results):
         if ok:
-            found.setdefault(ip, {"ip": ip, "model": "Lumix", "name": "Wi-Fi de la camera" if ip == DEFAULT_CAMERA_IP else "trouvee sur le reseau"})
+            found.setdefault(ip, {"ip": ip, "model": "Lumix", "name": "Wi-Fi de la caméra" if ip == DEFAULT_CAMERA_IP else "trouvée sur le réseau"})
     return list(found.values())
 
 
@@ -580,7 +580,7 @@ def default_presets():
          "manual": "MOV 4K/50p/420/10-L, style V-Log, ISO 640, 1/100 s"},
         {"id": "c3-1", "name": "C3-1 - Super ralenti 180 i/s", "lut": "NATUREL", "values": {},
          "manual": "FHD/25p/422/10-L + Variable Frame Rate 180, V-Log, 1/360 s"},
-        {"id": "c3-2", "name": "C3-2 - Video rapide", "lut": "", "values": {},
+        {"id": "c3-2", "name": "C3-2 - Vidéo rapide", "lut": "", "values": {},
          "manual": "MP4 4K/8bit/100M/25p, Cinelike V2, 1/50 s"},
         {"id": "c3-3", "name": "C3-3 - Photo", "lut": "", "values": {},
          "manual": "Mode A, RAW+Fine, style Standard"},
@@ -725,7 +725,7 @@ class Handler(BaseHTTPRequestHandler):
             orig_exif = body[p + 4:p + 4 + el] or None
             img = body[p + 4 + el:]
         except (struct.error, ValueError):
-            return {"ok": False, "error": "requete invalide"}
+            return {"ok": False, "error": "requête invalide"}
         fmt = opt.get("format", "jpeg")
         w, h = int(opt.get("width", 0)), int(opt.get("height", 0))
         sw = "LensForge " + VERSION
@@ -742,7 +742,7 @@ class Handler(BaseHTTPRequestHandler):
                 data, ext = exif.pdf_from_jpeg(img, w, h, opt.get("name", "photo"), sw), ".pdf"
             elif fmt == "tiff":
                 if len(img) != w * h * 4:
-                    return {"ok": False, "error": "image incomplete"}
+                    return {"ok": False, "error": "image incomplète"}
                 mk = {}
                 if keep:
                     for tag, typ, cnt, raw in exif.parse(orig_exif).get("ifd0", []):
@@ -792,7 +792,7 @@ class Handler(BaseHTTPRequestHandler):
     # --- GET ---
     def do_GET(self):
         if not self._local_only():
-            return self.send_json({"error": "acces local uniquement"}, 403)
+            return self.send_json({"error": "accès local uniquement"}, 403)
         path = urllib.parse.urlparse(self.path).path
         cam = STATE["camera"]
         types = {".html": "text/html; charset=utf-8", ".js": "application/javascript; charset=utf-8",
@@ -807,7 +807,7 @@ class Handler(BaseHTTPRequestHandler):
             fn = os.path.basename(path)
             if os.path.splitext(fn)[1].lower() in (".cube", ".vlt", ".json"):
                 return self.send_file(os.path.join(LUT_DIR, fn), "text/plain; charset=utf-8")
-            return self.send_json({"error": "type refuse"}, 400)
+            return self.send_json({"error": "type refusé"}, 400)
         if path == "/api/status":
             return self.send_json({"host": cam.host, "connected": cam.connected, "demo": STATE["demo"], "version": VERSION,
                                    "streaming": cam.stream_running, "frame_id": cam.frame_id,
@@ -857,17 +857,17 @@ class Handler(BaseHTTPRequestHandler):
         if path in ("/api/media/local/thumb", "/api/media/local/file"):
             p = q.get("p", "")
             if not media.is_allowed(p) or not os.path.isfile(p):
-                return self.send_json({"error": "fichier non autorise"}, 403)
+                return self.send_json({"error": "fichier non autorisé"}, 403)
             data = media.local_thumb(p) if path.endswith("thumb") else None
             if data is None:
                 data = media.local_viewable(p)
             if data is None:
-                return self.send_json({"error": "apercu indisponible"}, 404)
+                return self.send_json({"error": "aperçu indisponible"}, 404)
             return self.send_bytes(data, "image/jpeg", cache=True)
         if path == "/api/media/cam":
             u = q.get("u", "")
             if not media.camera_url_ok(cam, u):
-                return self.send_json({"error": "adresse refusee"}, 403)
+                return self.send_json({"error": "adresse refusée"}, 403)
             try:
                 data, ctype = media.fetch_camera(u)
             except (urllib.error.URLError, OSError) as e:
@@ -883,9 +883,9 @@ class Handler(BaseHTTPRequestHandler):
     # --- POST ---
     def do_POST(self):
         if not self._local_only():
-            return self.send_json({"error": "acces local uniquement"}, 403)
+            return self.send_json({"error": "accès local uniquement"}, 403)
         if self.headers.get("X-Lumix-Studio") != "1":
-            return self.send_json({"error": "requete refusee"}, 403)
+            return self.send_json({"error": "requête refusée"}, 403)
         path = urllib.parse.urlparse(self.path).path
         cam = STATE["camera"]
         cfg = STATE["config"]
@@ -1034,7 +1034,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/luts/save":
             name = (body.get("name") or "").upper()
             if not lut_name_ok(name):
-                return self.send_json({"ok": False, "error": "Nom : 1 a 8 lettres/chiffres, sans accent"}, 400)
+                return self.send_json({"ok": False, "error": "Nom : 1 à 8 lettres/chiffres, sans accent"}, 400)
             cube, vlt = body.get("cube") or "", body.get("vlt") or ""
             if not cube.startswith("TITLE") or not validate_vlt(vlt):
                 return self.send_json({"ok": False, "error": "Contenu de LUT invalide"}, 400)
@@ -1207,9 +1207,9 @@ def main():
         if run_window(url, httpd, cam):
             return
     print("=" * 60)
-    print(" LensForge est lance%s" % (" (MODE DEMO, camera simulee)" if demo else ""))
+    print(" LensForge est lancé%s" % (" (MODE DÉMO, caméra simulée)" if demo else ""))
     print(" Ouvre : %s" % url)
-    print(" Pour quitter : ferme cette fenetre (ou Ctrl+C)")
+    print(" Pour quitter : ferme cette fenêtre (ou Ctrl+C)")
     print("=" * 60)
     if "--no-browser" not in sys.argv:
         threading.Timer(0.8, lambda: webbrowser.open(url)).start()

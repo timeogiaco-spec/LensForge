@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-3.9.0-ff7a0a" alt="version 3.9.0">
+  <img src="https://img.shields.io/badge/version-3.9.1-ff7a0a" alt="version 3.9.1">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-3d9bff" alt="Windows 10 et 11">
   <img src="https://img.shields.io/badge/langue-fran%C3%A7ais-4fd16b" alt="français">
 </p>

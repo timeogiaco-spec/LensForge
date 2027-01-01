@@ -439,7 +439,7 @@ def list_camera(cam):
     time.sleep(0.6)
     cds = _content_directory(cam.host)
     if not cds:
-        return {"ok": False, "error": "La camera ne partage pas sa carte en Wi-Fi (service DLNA introuvable)."}
+        return {"ok": False, "error": "La caméra ne partage pas sa carte en Wi-Fi (service DLNA introuvable)."}
     ctrl, stype = cds
     out, queue, seen = [], [("0", 0)], set()
     try:
@@ -523,7 +523,7 @@ def start_import(cam, items):
                 else:
                     url = it.get("file", "")
                     if not camera_url_ok(cam, url):
-                        raise ValueError("adresse refusee")
+                        raise ValueError("adresse refusée")
                     data, _ = fetch_camera(url, timeout=120)
                     name = os.path.basename(urllib.parse.urlparse(url).path) or (it.get("name", "photo") + ".jpg")
                     name = re.sub(r"[^\w.\-]", "_", name)
