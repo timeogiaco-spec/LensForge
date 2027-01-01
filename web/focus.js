@@ -104,7 +104,9 @@ const Focus = {
         depthUrl = URL.createObjectURL(await dc.convertToBlob({ type: "image/png" }));
       }
       if (this.result) { URL.revokeObjectURL(this.result.url); if (this.result.depthUrl) URL.revokeObjectURL(this.result.depthUrl); }
-      const name = "TimFocus_" + (this.sources[0].name || "pile") + "_" + this.sources.length + "img";
+      const base = String(this.sources[0].name || "pile").replace(/\.[^.]+$/, "");
+      const name = (store.get("tfNamePattern", "") || "TimFocus_{nom}_{n}img").replace(/\{nom\}/g, base).replace(/\{n\}/g, this.sources.length)
+        .replace(/\{date\}/g, new Date().toISOString().slice(0, 10)).replace(/[<>:"/\\|?*]/g, "_") || "TimFocus";
       this.result = { blob, canvas: c, url: URL.createObjectURL(blob), depthUrl, name };
       $("#cfEmpty").classList.add("hidden");
       this.view = "result";
@@ -123,6 +125,7 @@ const Focus = {
       if (r.motion > 0.003) lines.push(`Mouvement détecté sur ${Math.max(1, Math.round(r.motion * 100))} % de l'image (mer, nuages, personnes ou images décalées) : chaque zone qui bouge vient d'une seule photo, sans fantômes.`);
       msg(m, lines.join("\n"), true);
       this.finish();
+      if (window.Notify) Notify.done("TimFocus terminé", `${this.sources.length} photos empilées en ${secs < 90 ? Math.round(secs) + " s" : (secs / 60).toFixed(1) + " min"}.`);
     };
     this.worker.onerror = (e) => { this.finish(); msg(m, "Erreur : " + (e.message || "le calcul s'est arrêté (mémoire ?)"), false); };
     this.worker.postMessage(Object.assign({ cmd: "stack", sources: this.sources.map((s) => s.file || new URL(s.url, location.href).href) }, opts));
@@ -189,7 +192,7 @@ $$("#cfView button").forEach((b) => (b.onclick = () => {
 const TfSave = {
   get dir() { return store.get("tfDir", ""); },
   set dir(v) { store.set("tfDir", v); },
-  get format() { return store.get("tfFmt", "jpeg"); },
+  get format() { return store.get("tfFmt", store.get("exportFormat", "jpeg")); },
   set format(v) { store.set("tfFmt", v); },
   showDest() {
     const d = this.dir, r = Focus.result;
@@ -224,6 +227,7 @@ const TfSave = {
   async save() {
     const r = Focus.result;
     if (!r) return;
+    if (store.get("alwaysAsk", false)) return this.saveAs();
     if (r.savedPath) return this.write({ format: this.format, path: r.savedPath });   // déjà enregistré : on met à jour le même fichier
     if (!this.dir) return this.saveAs();                                              // jamais enregistré : on demande où
     const res = await this.write({ format: this.format, dest: this.dir });

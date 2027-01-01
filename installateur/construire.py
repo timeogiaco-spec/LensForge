@@ -192,6 +192,7 @@ def build(opts):
                "--icon", os.path.join(ROOT, "assets", "icon.ico"),
                *add_data(os.path.join(ROOT, "web"), "web"), *add_data(os.path.join(ROOT, "luts"), "luts"),
                *add_data(os.path.join(ROOT, "demo_carte"), "demo_carte"),
+               *add_data(os.path.join(ROOT, "CHANGELOG.md"), "."),
                "--hidden-import", "fake_camera", "--distpath", app_dist, "--workpath", app_work, "--specpath", BUILD,
                os.path.join(ROOT, "lumix_studio.py")]
         if heif:

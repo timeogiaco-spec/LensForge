@@ -20,10 +20,41 @@ function toast(text) {
   toast._t = setTimeout(() => t.classList.remove("show"), 3000);
 }
 function msg(el, text, ok) { el.textContent = text; el.className = "msg " + (ok === true ? "ok" : ok === false ? "bad" : ""); }
+// Préférences : gardées par le logiciel (fichier preferences.json), avec une copie dans le navigateur.
+// Chargées tout de suite au démarrage pour que chaque page retrouve ses réglages.
+const SERVER_PREFS = (() => {
+  try { const x = new XMLHttpRequest(); x.open("GET", "/api/prefs", false); x.send(); return JSON.parse(x.responseText); }
+  catch (e) { return { prefs: {} }; }
+})();
 const store = {
-  get(k, d) { try { const v = localStorage.getItem("ls_" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem("ls_" + k, JSON.stringify(v)); } catch (e) { /* indisponible */ } },
+  data: SERVER_PREFS.prefs || {},
+  pending: {},
+  timer: null,
+  get(k, d) {
+    if (Object.prototype.hasOwnProperty.call(this.data, k)) return this.data[k];
+    try {   // ancienne version : réglage encore dans le navigateur -> on le reprend
+      const v = localStorage.getItem("ls_" + k);
+      if (v !== null) { const val = JSON.parse(v); this.set(k, val); return val; }
+    } catch (e) { /* indisponible */ }
+    return d;
+  },
+  set(k, v) {
+    if (v === null || v === undefined) delete this.data[k]; else this.data[k] = v;
+    try { if (v === null || v === undefined) localStorage.removeItem("ls_" + k); else localStorage.setItem("ls_" + k, JSON.stringify(v)); } catch (e) { /* indisponible */ }
+    this.pending[k] = v === undefined ? null : v;
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => this.flush(), 350);
+  },
+  flush(keepalive = false) {
+    const set = this.pending;
+    if (!Object.keys(set).length) return;
+    this.pending = {};
+    fetch("/api/prefs", { method: "POST", keepalive, headers: { "Content-Type": "application/json", "X-Lumix-Studio": "1" }, body: JSON.stringify({ set }) })
+      .then(() => { const el = $("#prefSaved"); if (el) { el.textContent = "✓ Enregistré"; clearTimeout(this._t); this._t = setTimeout(() => (el.textContent = ""), 1500); } })
+      .catch(() => {});
+  },
 };
+window.addEventListener("beforeunload", () => store.flush(true));
 
 let LUTS = [];
 const lutCache = {};
@@ -38,12 +69,15 @@ async function loadLut(name) {
 // ---------------------------------------------------------------------------
 let currentPage = "connect";
 function showPage(name) {
+  if (!$("#page-" + name)) name = "connect";
   currentPage = name;
+  if (name !== "help") store.set("lastPage", name);
   $$("nav button").forEach((b) => b.classList.toggle("active", b.dataset.page === name));
   $$(".page").forEach((p) => p.classList.toggle("active", p.id === "page-" + name));
   if (name === "sd") refreshSd();
   if (name === "editor") editor.view.render();
   if (name === "control" || name === "settings") refreshValues();
+  document.dispatchEvent(new CustomEvent("pagechange", { detail: name }));
 }
 $$("nav button").forEach((b) => b.addEventListener("click", () => showPage(b.dataset.page)));
 $("#lnkAbout").addEventListener("click", (e) => { e.preventDefault(); showPage("about"); });
@@ -240,6 +274,13 @@ $("#btnDiscover").onclick = async () => {
   }
   if (list.length === 1) { $("#hostInput").value = list[0].ip; await setHost(list[0].ip); }
 };
+async function afterConnect(r) {
+  if (window.Devices) Devices.connected(r.device);
+  const lv = store.get("liveSize", "");
+  if (lv) api("/api/setting", { type: "liveviewsize", values: [lv] }).catch(() => {});
+  if (r.device && r.device.liveLut !== undefined && r.device.liveLut !== "") setLiveLut(r.device.liveLut);
+  if (store.get("autoLive", false) && !live.on) setTimeout(() => { if (!live.on) startLive(); }, 400);
+}
 async function setHost(h) {
   try { await api("/api/host", { host: h }); toast("Adresse enregistrée : " + h); refreshStatus(); } catch (e) { toast(e.message); }
 }
@@ -252,6 +293,7 @@ $("#btnConnect").onclick = async () => {
   await refreshStatus();
   if (r.connected) {
     msg(m, "Connectée.", true);
+    await afterConnect(r);
     if (await probe()) showPage("control");
   } else {
     const d = r.details || {};
@@ -385,6 +427,7 @@ async function setLiveLut(name) {
   live.view.setLut(name ? await loadLut(name) : null);
   $("#ovLut").textContent = name ? "LUT " + name : "V-Log brut";
   store.set("liveLut", name || "");
+  if (window.Devices) Devices.rememberLut(name || "");
 }
 $("#liveLut").onchange = (e) => setLiveLut(e.target.value);
 $("#liveSplit").oninput = (e) => { live.view.split = e.target.value / 100; $("#splitVal").textContent = e.target.value > 0 ? e.target.value + " %" : ""; live.view.render(); };
@@ -614,16 +657,24 @@ $("#btnCopy").onclick = async () => {
 // ---------------------------------------------------------------------------
 // Apparence
 // ---------------------------------------------------------------------------
-const ACCENTS = ["#e8b931", "#ff6b3d", "#ef4f7a", "#9b7bff", "#3d9bff", "#2fd1c5", "#4fd16b"];
+const ACCENTS = ["#e8b931", "#ff6b3d", "#ef4f7a", "#9b7bff", "#3d9bff", "#2fd1c5", "#4fd16b", "#d9dde2"];
+const darkMq = window.matchMedia ? matchMedia("(prefers-color-scheme: light)") : null;
 function applyLook() {
-  const accent = store.get("accent", ACCENTS[0]), th = store.get("theme", "dark");
+  const accent = store.get("accent", ACCENTS[0]);
+  let th = store.get("theme", "dark");
+  const sel = th;
+  if (th === "auto") th = darkMq && darkMq.matches ? "light" : "dark";
   document.documentElement.style.setProperty("--accent", accent);
   document.documentElement.style.setProperty("--fs", store.get("fs", 14) + "px");
   document.body.classList.remove("oled", "light");
   if (th !== "dark") document.body.classList.add(th);
+  document.body.classList.toggle("compact", !!store.get("compactNav", false));
+  document.body.classList.toggle("noanim", !!store.get("noAnim", false));
   $$(".swatch").forEach((s) => s.classList.toggle("sel", s.dataset.c === accent));
-  $("#accentCustom").value = accent; $("#themeSel").value = th; $("#fontSize").value = store.get("fs", 14);
+  $("#accentCustom").value = accent; $("#themeSel").value = sel; $("#fontSize").value = store.get("fs", 14);
+  const fv = $("#fsVal"); if (fv) fv.textContent = store.get("fs", 14) + " px";
 }
+if (darkMq) darkMq.addEventListener("change", () => { if (store.get("theme") === "auto") applyLook(); });
 $("#accents").innerHTML = ACCENTS.map((c) => `<span class="swatch" data-c="${c}" style="background:${c}"></span>`).join("");
 $$(".swatch").forEach((s) => (s.onclick = () => { store.set("accent", s.dataset.c); applyLook(); }));
 $("#accentCustom").oninput = (e) => { store.set("accent", e.target.value); applyLook(); };
@@ -648,8 +699,13 @@ $("#fontSize").oninput = (e) => { store.set("fs", +e.target.value); applyLook();
   scheduleEditor();
   const ll = store.get("liveLut", "");
   if (ll) setLiveLut(ll);
-  showPage(STATUS.connected ? "control" : "connect");
+  const lvs = store.get("liveSize", ""); if (lvs) $("#lvSize").value = lvs;
+  const sp = store.get("startPage", "auto");
+  const page = sp === "auto" ? (STATUS.connected ? "control" : "connect") : sp === "last" ? store.get("lastPage", "connect") : sp;
+  showPage(page);
   if (STATUS.connected) refreshValues();
+  else if (store.get("autoReconnect", true) && window.Devices) Devices.autoReconnect(sp === "auto");
+  document.dispatchEvent(new Event("lumix-ready"));
 })();
 
 // ---- lancement au démarrage de Windows (version installée) ----
@@ -663,3 +719,4 @@ $("#fontSize").oninput = (e) => { store.set("fs", +e.target.value); applyLook();
   try { show(await api("/api/autostart", {})); } catch (e) { show({ available: false }); }
   box.onchange = async () => show(await api("/api/autostart", { on: box.checked }));
 })();
+$$("nav button").forEach((b) => { if (!b.title) b.title = b.textContent.trim(); });   // bulle en barre compacte

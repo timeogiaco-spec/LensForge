@@ -166,6 +166,7 @@ async function importItems(items) {
     if (!j.finished) return setTimeout(tick, 500);
     if (j.errors.length) toast(`${j.errors.length} erreur(s) : ${j.errors[0]}`);
     else toast("Photos copiées sur le PC.");
+    if (window.Notify && j.total > 3) Notify.done("Import terminé", `${j.done - j.errors.length} photo(s) copiée(s) sur le PC.`);
     setTimeout(() => bar.classList.add("hidden"), 6000);
   };
   tick();

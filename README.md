@@ -6,6 +6,7 @@ Logiciel Windows, libre et **non officiel**, pour piloter une **Panasonic Lumix*
 
 ## Fonctions
 
+- **Mes appareils** : chaque caméra connectée est mémorisée (nom, modèle, dernière connexion, notes, look du direct) ; reconnexion en un clic ou automatique.
 - **Contrôle** : retour vidéo en direct avec LUT, histogramme, zébra, grille ; ISO, vitesse, ouverture, balance des blancs, mise au point… à la molette de la souris ; boutons REC et Photo.
 - **Presets** : autant de presets que tu veux, chacun lié à une LUT, appliqués en un clic.
 - **LUT** : éditeur de looks pour le V-Log, import de fichiers `.cube`, conversion au format caméra `.vlt` et copie sur la carte SD.
@@ -21,6 +22,9 @@ Logiciel Windows, libre et **non officiel**, pour piloter une **Panasonic Lumix*
 - **TimFocus** : empilement de mise au point (focus stacking) avec alignement automatique (échelle, rotation, décalage), trois méthodes de fusion, choix du nombre de cœurs du processeur et **protection anti-fantômes** : ce qui bouge entre les photos (vagues, nuages, personnes, ou décalage d'une prise à main levée) est pris dans une seule photo au lieu d'un patchwork.
 
 ![TimFocus](docs/timfocus.png)
+
+- **Paramètres** : démarrage (lancement avec Windows, page d'ouverture, reconnexion automatique), apparence (thèmes, couleur, taille du texte, barre compacte), dossiers et formats par défaut, performances, sons et notifications, sauvegarde / restauration de tous les réglages.
+- **Aide** : visite guidée au premier lancement, guide complet avec recherche (F1), conseils sur chaque page, fenêtre « Quoi de neuf » après chaque mise à jour.
 
 ## Compatibilité
 
@@ -66,10 +70,14 @@ Sous Windows, `Lancer.bat` et `Lancer_demo.bat` font la même chose en double-cl
 
 ## Construire l'installateur
 
-- **Automatiquement sur GitHub** : crée un tag de version (`v3.6`…) ; le workflow `.github/workflows/build-windows.yml` construit `LumixStudio_Setup.exe` et `LumixStudio_portable.zip` et les ajoute à la release.
+- **Automatiquement sur GitHub** : crée un tag de version (`v3.7.0`…) ; le workflow `.github/workflows/build-windows.yml` construit `LumixStudio_Setup.exe` et `LumixStudio_portable.zip` et les ajoute à la release.
 - **Sur ton PC** : double-clique sur `Construire.pyw` (ou `build_exe.bat`). Une fenêtre s'ouvre avec une barre de progression et le temps restant, sans fenêtre de commandes ; à la fin, le bouton « Installer maintenant » lance l'installateur. Python 3.12 conseillé (les outils sont installés dans le dossier `build`, ton Python n'est pas modifié).
 
 Les données de l'exe (presets, LUT, réglages) sont dans `%APPDATA%\Lumix Studio`. Les photos copiées, retouchées ou empilées vont dans `Images\Lumix Studio`.
+
+## Versions
+
+Chaque mise à jour porte un numéro `X.Y.Z` (**Y** : nouvelles fonctions, **Z** : corrections) et est décrite dans [CHANGELOG.md](CHANGELOG.md). Pour publier une version : changer `VERSION` dans `lumix_studio.py`, ajouter ses nouveautés dans `CHANGELOG.md`, puis créer le tag `vX.Y.Z` ; GitHub construit l'installateur tout seul.
 
 ## Avertissement
 

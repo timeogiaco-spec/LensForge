@@ -981,7 +981,7 @@ const EdExport = {
   async build() {
     if (!this.formats) { try { this.formats = await api("/api/export/formats"); } catch (e) { this.formats = { heif: false }; } }
     const box = $("#edExport");
-    const saved = store.get("edExport", { format: "jpeg", quality: 92, size: 1, meta: "keep" });
+    const saved = store.get("edExport", { format: store.get("exportFormat", "jpeg"), quality: store.get("exportQuality", 92), size: 1, meta: store.get("exportMeta", "keep") });
     box.innerHTML = `
       <div class="ex-hero"><div class="ex-thumb" id="exThumb"></div><div><b id="exDims"></b><div class="muted small" id="exInfo"></div></div></div>
       <label class="lbl">Format</label>
@@ -1051,6 +1051,7 @@ const EdExport = {
       return done(await Editor.export(Object.assign(opts(), { path: p.path })));
     };
     this.save = async () => {
+      if (store.get("alwaysAsk", false)) return this.saveAs();
       if (Editor.savedPath && Editor.savedFmt === fmt) { msg($("#exMsg"), "Préparation…"); return done(await Editor.export(Object.assign(opts(), { path: Editor.savedPath }))); }
       const d = store.get("edDir", "");
       if (!d) return this.saveAs();

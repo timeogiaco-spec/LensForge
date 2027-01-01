@@ -277,3 +277,100 @@ input[type=color] { width: 56px; height: 34px; padding: 2px; }
 .ex-save { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; }
 .ex-save button { padding: 12px 6px; white-space: nowrap; font-size: .95em; }
 #exDest { margin-top: 6px; word-break: break-all; }
+
+/* ===== 3.7 : navigation, appareils, paramètres, aide ===== */
+.logo-img { width: 36px; height: 36px; border-radius: 10px; box-shadow: 0 4px 16px color-mix(in srgb, var(--accent) 35%, transparent); flex: none; }
+.side { overflow-y: auto; }
+.brand { padding-bottom: 14px; }
+.navlbl { font-size: .7em; text-transform: uppercase; letter-spacing: .09em; color: color-mix(in srgb, var(--muted) 75%, transparent); padding: 12px 12px 4px; font-weight: 600; }
+.navlbl:first-child { padding-top: 2px; }
+nav button { position: relative; }
+nav button.active::before { content: ""; position: absolute; left: -12px; top: 8px; bottom: 8px; width: 3px; border-radius: 0 3px 3px 0; background: var(--accent); }
+.side-foot a { color: var(--accent); text-decoration: none; }
+body.compact .side { width: 66px; padding: 18px 8px; }
+body.compact .side .bname, body.compact .side .bsub, body.compact nav button span, body.compact .navlbl, body.compact .side-foot { display: none; }
+body.compact .brand { justify-content: center; padding: 2px 0 14px; }
+body.compact nav button { justify-content: center; padding: 10px 0; }
+body.noanim *, body.noanim *::before, body.noanim *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+.iconbtn { padding: 5px; border-radius: 50%; width: 32px; height: 32px; }
+.iconbtn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Mes appareils */
+.devgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; margin-top: 10px; }
+.dev { background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; border-top: 3px solid var(--dc, var(--accent)); transition: .15s; }
+.dev.on { box-shadow: 0 0 0 1px var(--dc, var(--accent)), 0 8px 24px color-mix(in srgb, var(--dc, var(--accent)) 14%, transparent); }
+.dev-top { display: flex; gap: 10px; align-items: center; }
+.dev-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--dc, var(--accent)); flex: none; }
+.dev-name { font-weight: 650; font-size: 1.05em; }
+.dev-badge { font-size: .75em; padding: 2px 9px; border-radius: 99px; background: color-mix(in srgb, var(--ok) 18%, transparent); color: var(--ok); }
+.dev-meta { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: .85em; color: var(--muted); margin-top: 8px; }
+.dev-meta b { color: var(--text); font-weight: 600; }
+.dev-notes { margin-top: 8px; font-size: .86em; background: var(--panel); border-radius: 8px; padding: 7px 10px; white-space: pre-wrap; color: var(--muted); }
+.dev-actions { margin-top: 10px; gap: 6px; }
+button.ghost { background: transparent; border-color: transparent; color: var(--muted); }
+.dev-edit { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 4px; }
+.dev-empty { display: flex; gap: 14px; align-items: center; padding: 8px 4px; }
+.dev-empty .big { font-size: 2em; }
+
+/* Paramètres */
+.prefs-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 18px; align-items: start; }
+.prefs-nav { position: sticky; top: 0; display: flex; flex-direction: column; gap: 2px; }
+.prefs-nav button { all: unset; cursor: pointer; padding: 10px 12px; border-radius: 10px; color: var(--muted); }
+.prefs-nav button:hover { background: var(--panel2); color: var(--text); }
+.prefs-nav button.on { background: color-mix(in srgb, var(--accent) 12%, var(--panel2)); color: var(--text); }
+.pref-sec { scroll-margin-top: 10px; }
+.pref-sec h2 { margin-bottom: 4px; }
+.prow { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 12px 0; border-top: 1px solid var(--line); }
+.prow:first-of-type { border-top: 0; }
+.prow > div:first-child { flex: 1; min-width: 0; }
+.prow small { display: block; color: var(--muted); font-size: .84em; margin-top: 2px; word-break: break-word; }
+.prow select { max-width: 330px; }
+.prow .switch { margin: 0; }
+.prow.col { flex-direction: column; align-items: stretch; gap: 8px; }
+.prow .row { gap: 6px; flex-wrap: nowrap; }
+button.danger { color: var(--bad); }
+
+/* Aide */
+.hsearch { font-size: 1.05em; padding: 12px 14px; margin: 8px 0 12px; }
+.help-quick { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; margin-bottom: 14px; }
+.help-quick button { justify-content: flex-start; padding: 10px 12px; text-align: left; }
+.help-quick button span { font-size: 1.2em; margin-right: 4px; }
+.help-item summary { cursor: pointer; font-weight: 600; font-size: 1.02em; list-style: none; display: flex; align-items: center; gap: 10px; }
+.help-item summary::-webkit-details-marker { display: none; }
+.help-item summary::after { content: "›"; margin-left: auto; color: var(--muted); transition: .2s; font-size: 1.3em; }
+.help-item[open] summary::after { transform: rotate(90deg); }
+.help-item .hi { width: 30px; height: 30px; border-radius: 9px; background: var(--panel2); display: grid; place-items: center; flex: none; }
+.help-body { padding: 8px 2px 2px 40px; color: color-mix(in srgb, var(--text) 88%, var(--muted)); }
+.help-body li { margin: 5px 0; }
+kbd { background: var(--panel3); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 1px 7px; font: .85em Consolas, monospace; }
+.page-tip { display: flex; gap: 10px; align-items: center; margin: 6px 0 14px; padding: 9px 12px; border-radius: 11px; font-size: .9em;
+  background: color-mix(in srgb, var(--accent) 9%, var(--panel)); border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line)); }
+.page-tip .grow { flex: 1; }
+.page-tip .link, button.link { background: none; border: 0; color: var(--accent); padding: 2px 4px; }
+.tip-x { background: none; border: 0; color: var(--muted); font-size: 1.2em; padding: 0 4px; }
+
+/* Visite guidée */
+.tour { position: fixed; inset: 0; z-index: 1000; }
+.tour-hole { position: fixed; border-radius: 12px; box-shadow: 0 0 0 9999px rgba(0, 0, 0, .62), 0 0 0 2px var(--accent); transition: all .3s ease; pointer-events: none; }
+.tour-card { position: fixed; width: 340px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; box-shadow: var(--shadow); transition: left .3s, top .3s; }
+.tour-card h3 { margin: 4px 0 6px; font-size: 1.15em; }
+.tour-card p { margin: 0 0 12px; color: color-mix(in srgb, var(--text) 85%, var(--muted)); }
+.tour-step { font-size: .78em; color: var(--accent); font-weight: 600; letter-spacing: .04em; }
+.tour-dots { display: flex; gap: 5px; margin-bottom: 12px; }
+.tour-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--panel3); }
+.tour-dots i.on { background: var(--accent); width: 18px; border-radius: 4px; }
+.tour-card .row { gap: 6px; }
+
+/* Fenêtre (nouveautés) */
+.modal { position: fixed; inset: 0; background: rgba(0, 0, 0, .55); backdrop-filter: blur(3px); display: grid; place-items: center; z-index: 900; animation: fade .2s; }
+.modal-card { width: min(560px, 92vw); max-height: 86vh; overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; box-shadow: var(--shadow); position: relative; }
+.modal-x { position: absolute; right: 12px; top: 10px; background: none; border: 0; font-size: 1.5em; color: var(--muted); }
+.news-head { display: flex; gap: 14px; align-items: center; margin-bottom: 10px; }
+.news-head img { width: 48px; height: 48px; border-radius: 12px; }
+.news { margin: 8px 0; padding-left: 20px; }
+.news li { margin: 7px 0; }
+.news-v { border-top: 1px solid var(--line); padding: 10px 0; }
+.news-v:first-child { border-top: 0; }
+.news-v summary { cursor: pointer; }
+@media (max-width: 1000px) { .prefs-layout { grid-template-columns: 1fr; } .prefs-nav { position: static; flex-direction: row; flex-wrap: wrap; } }
+.tour-card h3 { text-transform: none; letter-spacing: -.2px; color: var(--text); }

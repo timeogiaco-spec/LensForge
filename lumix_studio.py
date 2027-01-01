@@ -32,7 +32,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import exif
 import media
 
-VERSION = "3.6"
+VERSION = "3.7.0"
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 FROZEN = bool(getattr(sys, "frozen", False))          # True dans le .exe (PyInstaller)
 RES_DIR = getattr(sys, "_MEIPASS", APP_DIR)            # fichiers fournis (interface, LUT d'origine, demo)
@@ -46,6 +46,9 @@ LUT_DIR = os.path.join(USER_DIR, "luts")
 DATA_DIR = os.path.join(USER_DIR, "donnees")
 PRESETS_FILE = os.path.join(DATA_DIR, "presets.json")
 CONFIG_FILE = os.path.join(DATA_DIR, "config.json")
+PREFS_FILE = os.path.join(DATA_DIR, "preferences.json")
+DEVICES_FILE = os.path.join(DATA_DIR, "appareils.json")
+CHANGELOG_FILE = os.path.join(RES_DIR, "CHANGELOG.md")
 
 UI_PORT = 8765
 STREAM_PORT = 49152
@@ -133,6 +136,168 @@ def xml_result(text):
 def safe_name(name, maxlen=40):
     name = re.sub(r"[^A-Za-z0-9_\- ]", "", name or "").strip()
     return name[:maxlen]
+
+
+# --------------------------------------------------------------------------
+# Parametres du logiciel et profils d'appareils
+# --------------------------------------------------------------------------
+PREF_LIMIT = 64 * 1024
+DISCOVERED = {}          # ip -> {"model", "name"} vus lors de la derniere recherche
+
+
+def load_prefs():
+    p = load_json(PREFS_FILE, {})
+    return p if isinstance(p, dict) else {}
+
+
+def save_prefs(changes):
+    prefs = load_prefs()
+    for k, v in (changes or {}).items():
+        if not re.fullmatch(r"[A-Za-z0-9_.\-]{1,40}", str(k)):
+            continue
+        if v is None:
+            prefs.pop(k, None)
+        elif isinstance(v, (bool, int, float, str, list, dict)):
+            prefs[k] = v
+    if len(json.dumps(prefs)) > PREF_LIMIT:
+        raise ValueError("preferences trop grosses")
+    save_json(PREFS_FILE, prefs)
+    apply_prefs(prefs)
+    return prefs
+
+
+def apply_prefs(prefs):
+    """Reglages qui agissent cote serveur."""
+    d = prefs.get("photosDir")
+    media.PHOTOS_DIR = d if isinstance(d, str) and d and os.path.isdir(d) else media.DEFAULT_PHOTOS_DIR
+    if media.PHOTOS_DIR != media.DEFAULT_PHOTOS_DIR:
+        media.EXPORT_DIRS.add(os.path.realpath(media.PHOTOS_DIR))
+
+
+def camera_identity(host):
+    """Nom et modele de la camera (description DLNA), pour reconnaitre le meme appareil plus tard."""
+    ip = host.split(":")[0]
+    info = dict(DISCOVERED.get(ip) or {})
+    if not info.get("model"):
+        urls = ["http://%s:60606/Server0/ddd" % ip]
+        if ":" in host:
+            urls.insert(0, "http://%s/Server0/ddd" % host)
+        for u in urls:
+            try:
+                with urllib.request.urlopen(u, timeout=1.5) as r:
+                    desc = r.read(20000).decode("utf-8", "replace")
+            except (urllib.error.URLError, OSError, ValueError):
+                continue
+            m = re.search(r"<modelName>([^<]+)</modelName>", desc)
+            n = re.search(r"<friendlyName>([^<]+)</friendlyName>", desc)
+            u2 = re.search(r"<UDN>([^<]+)</UDN>", desc)
+            info = {"model": m.group(1) if m else "", "name": n.group(1) if n else "", "udn": u2.group(1) if u2 else ""}
+            break
+    return info
+
+
+def list_devices():
+    devs = load_json(DEVICES_FILE, [])
+    return sorted(devs if isinstance(devs, list) else [], key=lambda d: d.get("last_seen", ""), reverse=True)
+
+
+def record_connection(host, demo=False):
+    info = {"model": "DC-S5D", "name": "Caméra de démonstration", "udn": "demo"} if demo else camera_identity(host)
+    key = info.get("udn") or info.get("name") or ("ip:" + host.split(":")[0])
+    devs = list_devices()
+    now = time.strftime("%Y-%m-%dT%H:%M:%S")
+    dev = next((d for d in devs if d.get("id") == key), None)
+    if dev is None:
+        dev = {"id": key, "label": info.get("name") or info.get("model") or "Ma caméra", "first_seen": now,
+               "connections": 0, "notes": "", "color": "#e8b931"}
+        devs.append(dev)
+    dev.update(model=info.get("model") or dev.get("model", ""), camera_name=info.get("name") or dev.get("camera_name", ""),
+               host=host, last_seen=now, connections=int(dev.get("connections", 0)) + 1, demo=bool(demo))
+    save_json(DEVICES_FILE, devs[-50:])
+    return dev
+
+
+def update_device(body):
+    devs = list_devices()
+    dev = next((d for d in devs if d.get("id") == body.get("id")), None)
+    if dev is None:
+        return {"ok": False, "error": "appareil inconnu"}
+    act = body.get("action")
+    if act == "delete":
+        devs.remove(dev)
+    else:
+        for k, n in (("label", 60), ("notes", 2000), ("color", 9), ("liveLut", 80), ("preset", 40)):
+            if k in body and isinstance(body[k], str):
+                dev[k] = body[k][:n]
+    save_json(DEVICES_FILE, devs)
+    return {"ok": True, "devices": list_devices()}
+
+
+def changelog():
+    """CHANGELOG.md -> [{version, date, items:[...]}]"""
+    out = []
+    try:
+        with open(CHANGELOG_FILE, "r", encoding="utf-8") as f:
+            text = f.read()
+    except OSError:
+        return out
+    cur = None
+    for line in text.splitlines():
+        m = re.match(r"##\s+\[?([0-9][^\]\s]*)\]?\s*(?:[-—–]\s*(.+))?", line)
+        if m:
+            cur = {"version": m.group(1), "date": (m.group(2) or "").strip(), "items": []}
+            out.append(cur)
+        elif cur is not None and re.match(r"\s*[-*]\s+", line):
+            cur["items"].append(re.sub(r"^\s*[-*]\s+", "", line).strip())
+    return out
+
+
+BACKUP_FILES = ("presets.json", "preferences.json", "appareils.json", "config.json")
+
+
+def make_backup():
+    import io
+    import zipfile
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("lumix_studio_sauvegarde.json", json.dumps({"version": VERSION, "date": time.strftime("%Y-%m-%d %H:%M")}))
+        for fn in BACKUP_FILES:
+            p = os.path.join(DATA_DIR, fn)
+            if os.path.isfile(p):
+                z.write(p, "donnees/" + fn)
+        for fn in os.listdir(LUT_DIR):
+            if os.path.splitext(fn)[1].lower() in (".cube", ".vlt", ".json"):
+                z.write(os.path.join(LUT_DIR, fn), "luts/" + fn)
+    return buf.getvalue()
+
+
+def restore_backup(data):
+    import io
+    import zipfile
+    try:
+        z = zipfile.ZipFile(io.BytesIO(data))
+    except zipfile.BadZipFile:
+        return {"ok": False, "error": "ce fichier n'est pas une sauvegarde Lumix Studio"}
+    names = z.namelist()
+    if "lumix_studio_sauvegarde.json" not in names:
+        return {"ok": False, "error": "ce fichier n'est pas une sauvegarde Lumix Studio"}
+    n = 0
+    for name in names:
+        base = os.path.basename(name)
+        if name.startswith("donnees/") and base in BACKUP_FILES and base != "config.json":
+            dest = os.path.join(DATA_DIR, base)
+        elif name.startswith("luts/") and os.path.splitext(base)[1].lower() in (".cube", ".vlt", ".json") and safe_name(os.path.splitext(base)[0]):
+            dest = os.path.join(LUT_DIR, base)
+        else:
+            continue
+        data_f = z.read(name)
+        if len(data_f) > 20 * 1024 * 1024:
+            continue
+        with open(dest, "wb") as f:
+            f.write(data_f)
+        n += 1
+    apply_prefs(load_prefs())
+    return {"ok": True, "files": n}
 
 
 # --------------------------------------------------------------------------
@@ -638,7 +803,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/status":
             return self.send_json({"host": cam.host, "connected": cam.connected, "demo": STATE["demo"], "version": VERSION,
                                    "streaming": cam.stream_running, "frame_id": cam.frame_id,
-                                   "last_error": cam.last_error, "pc_ip": local_ip_towards(cam.host),
+                                   "last_error": cam.last_error, "pc_ip": local_ip_towards(cam.host), "device": STATE.get("device"),
                                    "pc_ips": local_ipv4_addresses(), "camera_fps": cam.camera_fps(),
                                    "state": cam.state})
         if path == "/api/live":
@@ -664,6 +829,22 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json(list_drives())
         if path == "/api/labels":
             return self.send_json(LABELS)
+        if path == "/api/prefs":
+            return self.send_json({"prefs": load_prefs(), "photosDir": media.PHOTOS_DIR, "defaultPhotosDir": media.DEFAULT_PHOTOS_DIR,
+                                   "cpu": os.cpu_count() or 4, "version": VERSION, "frozen": FROZEN, "dataDir": USER_DIR})
+        if path == "/api/devices":
+            return self.send_json(list_devices())
+        if path == "/api/changelog":
+            return self.send_json(changelog())
+        if path == "/api/backup":
+            data = make_backup()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/zip")
+            self.send_header("Content-Disposition", 'attachment; filename="LumixStudio_sauvegarde_%s.zip"' % time.strftime("%Y-%m-%d"))
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return
         q = dict(urllib.parse.parse_qsl(urllib.parse.urlparse(self.path).query))
         if path in ("/api/media/local/thumb", "/api/media/local/file"):
             p = q.get("p", "")
@@ -714,6 +895,11 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json({"ok": True, "path": media.save_image(q.get("folder"), q.get("name"), data)})
         if path == "/api/export":
             return self.send_json(self.handle_export())
+        if path == "/api/restore":
+            n = int(self.headers.get("Content-Length") or 0)
+            if not 0 < n < 200 * 1024 * 1024:
+                return self.send_json({"ok": False, "error": "taille"}, 400)
+            return self.send_json(restore_backup(self.rfile.read(n)))
         body = self.read_body()
 
         if path == "/api/media/local/list":
@@ -739,7 +925,10 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json({"ok": media.open_folder(body.get("path"))})
 
         if path == "/api/discover":
-            return self.send_json(discover())
+            found = discover()
+            for c in found:
+                DISCOVERED[c["ip"]] = {"model": c.get("model", ""), "name": c.get("name", "")}
+            return self.send_json(found)
         if path == "/api/host":
             host = (body.get("host") or "").strip()
             if not re.fullmatch(r"[A-Za-z0-9.\-]+(:\d{1,5})?", host):
@@ -750,7 +939,42 @@ class Handler(BaseHTTPRequestHandler):
             save_json(CONFIG_FILE, cfg)
             return self.send_json({"ok": True, "host": host})
         if path == "/api/connect":
-            return self.send_json(cam.connect())
+            r = cam.connect()
+            if r.get("connected"):
+                try:
+                    r["device"] = record_connection(cam.host, STATE["demo"])
+                    STATE["device"] = r["device"]["id"]
+                except (OSError, ValueError):
+                    pass
+            return self.send_json(r)
+        if path == "/api/prefs":
+            try:
+                changes = body.get("set") or {}
+                prefs = save_prefs(changes)
+                if "deviceName" in changes:
+                    cam.device_name = safe_name(str(changes["deviceName"] or ""), 20) or "LumixStudio"
+                return self.send_json({"ok": True})
+            except (OSError, ValueError) as e:
+                return self.send_json({"ok": False, "error": str(e)})
+        if path == "/api/devices":
+            return self.send_json(update_device(body))
+        if path == "/api/pick-photos-dir":
+            p = media.pick_folder()
+            if p:
+                save_prefs({"photosDir": p})
+            return self.send_json({"path": p, "photosDir": media.PHOTOS_DIR})
+        if path == "/api/backup-save":
+            p = media.pick_save("LumixStudio_sauvegarde_" + time.strftime("%Y-%m-%d"), None, "zip", ["zip"])
+            if not p:
+                return self.send_json({"ok": False, "cancelled": True})
+            data = make_backup()
+            try:
+                media.save_bytes(None, None, ".zip", data, exact=p)
+            except OSError as e:
+                return self.send_json({"ok": False, "error": str(e)})
+            return self.send_json({"ok": True, "path": p, "size": len(data)})
+        if path == "/api/data-folder":
+            return self.send_json({"ok": media.open_path(USER_DIR)})
         if path == "/api/cmd":
             mode = (body.get("mode") or "").strip()
             if not re.fullmatch(r"[a-z_]{2,20}", mode):
@@ -931,12 +1155,16 @@ def main():
         return
     demo = "--demo" in sys.argv
     media.load_export_dirs(os.path.join(USER_DIR, "dossiers.json"))
+    apply_prefs(load_prefs())
     config = load_json(CONFIG_FILE, {})
     if demo:
         import fake_camera
         port = fake_camera.start()
         config = dict(config, camera_host="127.0.0.1:%d" % port)
     cam = Camera(config)
+    dn = load_prefs().get("deviceName")
+    if isinstance(dn, str) and safe_name(dn, 20):
+        cam.device_name = safe_name(dn, 20)
     if not demo:
         save_json(CONFIG_FILE, config)
     STATE.update(camera=cam, config=config, demo=demo)

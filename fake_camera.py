@@ -11,7 +11,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import sys
 HERE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
-FRAME_FILE = os.path.join(HERE, "web", "demo_vlog.jpg")
+FRAME_FILE = os.path.join(HERE, "web", "demo_live.jpg")
 CARD_DIR = os.path.join(HERE, "demo_carte", "DCIM", "100_PANA")
 
 STATE = {

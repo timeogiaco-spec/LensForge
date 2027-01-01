@@ -1,0 +1,28 @@
+# Nouveautés de Lumix Studio
+
+Numéro de version : `X.Y.Z`. **Y** augmente à chaque ajout de fonctions, **Z** pour les petites corrections, **X** pour les grands changements.
+
+## 3.7.0 — 1er janvier 2027
+- Nouvelle page **Paramètres** : démarrage et connexion, apparence, dossiers et fichiers, performances, sons, sauvegarde de tous tes réglages.
+- **Mes appareils** : chaque caméra connectée est mémorisée avec son nom, son modèle, sa date de dernière connexion, tes notes et son look du direct. Un clic pour s'y reconnecter.
+- **Aide** : visite guidée au premier lancement (relançable à tout moment) et page Aide complète avec recherche, raccourcis clavier et dépannage.
+- Fenêtre **Quoi de neuf** après chaque mise à jour.
+- Nouvelle **image d'exemple de l'éditeur de LUT** : scène neutre et mire de couleurs, encodées en V-Log comme une vraie vidéo de la caméra.
+- Navigation rangée par catégories ; « Réglages » devient « Réglages caméra ».
+
+## 3.6 — 29 novembre 2026
+- Vrai **installateur** Windows (LumixStudio_Setup.exe) : barre de progression, raccourcis, lancement au démarrage, désinstallation.
+- Construction de l'installateur dans une fenêtre, sans ligne de commande.
+- Claude Focus devient **TimFocus**.
+- **Enregistrer** et **Enregistrer sous…** (explorateur Windows) dans TimFocus et l'éditeur photo.
+
+## 3.5 — 29 novembre 2026
+- TimFocus : **protection anti-fantômes** (vagues, nuages, personnes qui bougent) et alerte quand les photos sont prises à main levée.
+
+## 3.4 — 28 novembre 2026
+- **Éditeur photo** complet : réglages, courbes, recadrage et redressement automatiques, correction (effacer un objet), filtres, texte, cadres.
+- Export JPEG, PNG, WebP, HEIF, TIFF et PDF avec les infos de l'appareil.
+- Choix du nombre de cœurs du processeur pour TimFocus.
+
+## 3.3 — novembre 2026
+- Empilement sur plusieurs cœurs, page À propos et compatibilité, version .exe et publication sur GitHub.

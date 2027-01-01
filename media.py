@@ -20,7 +20,8 @@ from xml.sax.saxutils import escape
 PHOTO_EXT = {".jpg", ".jpeg"}
 RAW_EXT = {".rw2", ".raw"}
 VIDEO_EXT = {".mp4", ".mov", ".mts"}
-PHOTOS_DIR = os.path.join(os.path.expanduser("~"), "Pictures", "Lumix Studio")
+DEFAULT_PHOTOS_DIR = os.path.join(os.path.expanduser("~"), "Pictures", "Lumix Studio")
+PHOTOS_DIR = DEFAULT_PHOTOS_DIR      # peut etre change dans Parametres
 
 ALLOWED_ROOTS = set()   # dossiers ouverts par l'utilisateur pendant cette session
 EXPORT_DIRS = set()     # dossiers choisis par l'utilisateur pour "Enregistrer sous"
@@ -220,16 +221,17 @@ def _remember_dir(d):
 
 
 SAVE_FILTERS = [("jpeg", "JPEG", "*.jpg;*.jpeg"), ("png", "PNG", "*.png"), ("webp", "WebP", "*.webp"),
-                ("heif", "HEIF", "*.heic;*.heif"), ("tiff", "TIFF", "*.tif;*.tiff"), ("pdf", "PDF", "*.pdf")]
+                ("heif", "HEIF", "*.heic;*.heif"), ("tiff", "TIFF", "*.tif;*.tiff"), ("pdf", "PDF", "*.pdf"),
+                ("zip", "Sauvegarde Lumix Studio", "*.zip")]
 EXT_FORMAT = {".jpg": "jpeg", ".jpeg": "jpeg", ".png": "png", ".webp": "webp", ".heic": "heif", ".heif": "heif",
-              ".tif": "tiff", ".tiff": "tiff", ".pdf": "pdf"}
+              ".tif": "tiff", ".tiff": "tiff", ".pdf": "pdf", ".zip": "zip"}
 
 
 def pick_save(name, folder=None, fmt="jpeg", formats=None):
     """Boite Windows « Enregistrer sous » (explorateur de fichiers). Renvoie le chemin choisi ou ""."""
     folder = folder if folder and os.path.isdir(folder) else PHOTOS_DIR
     os.makedirs(folder, exist_ok=True)
-    flt = [f for f in SAVE_FILTERS if not formats or f[0] in formats]
+    flt = [f for f in SAVE_FILTERS if (f[0] in formats if formats else f[0] != "zip")]
     idx = next((i for i, f in enumerate(flt) if f[0] == fmt), 0)
     ext = flt[idx][2].split(";")[0][1:] if flt else ".jpg"
     base = re.sub(r'[<>:"/\\|?*]', "_", os.path.splitext(name or "image")[0]).strip() or "image"
@@ -587,6 +589,14 @@ def open_folder(path):
         return False
     os.makedirs(path, exist_ok=True)
     if os.name == "nt":
+        os.startfile(path)  # noqa
+        return True
+    return False
+
+
+def open_path(path):
+    """Ouvre un dossier du logiciel lui-meme (donnees) dans l'explorateur."""
+    if os.name == "nt" and os.path.isdir(path):
         os.startfile(path)  # noqa
         return True
     return False
