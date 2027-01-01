@@ -51,6 +51,7 @@ function Dropdown(root, { placeholder, searchPh, items, onPick }) {
         const nm = (x) => (x._it.key || "");
         const fc = f.replace(/\s+/g, "");
         let best = a.findIndex((x) => nm(x) === f || nm(x).replace(/\s+/g, "") === fc || nm(x).endsWith(" " + f));
+        if (best < 0) best = a.findIndex((x) => nm(x).includes(f) || nm(x).replace(/\s+/g, "").includes(fc));
         if (best < 0) best = a.findIndex((x) => x._it.search.startsWith(f));
         if (best < 0) best = a.findIndex((x) => words(x).some((w) => w.startsWith(f)));
         light(best < 0 ? 0 : best);
