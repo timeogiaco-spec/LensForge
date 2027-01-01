@@ -104,6 +104,14 @@ async function warpBand(ctx, blob, t, gain, W, H, ys, bh, dim) {
   if (gain !== 1) for (let j = 0; j < px.length; j += 4) { px[j] *= gain; px[j + 1] *= gain; px[j + 2] *= gain; }
   return px;
 }
+// carte "cette image n'est pas a sa place ici" (basse resolution) -> une ligne de la bande
+function badRows(bad, lw, lh, W, H, ys, bh) {
+  if (!bad) return null;
+  const xs = new Int32Array(W), rows = new Int32Array(bh);
+  for (let x = 0; x < W; x++) xs[x] = Math.min(lw - 1, Math.floor(x * lw / W));
+  for (let y = 0; y < bh; y++) rows[y] = Math.min(lh - 1, Math.floor((ys + y) * lh / H)) * lw;
+  return (m, q) => m[rows[(q / W) | 0] + xs[q % W]];
+}
 function bandCanvas(W, bh) {
   const c = new OffscreenCanvas(W, bh), ctx = c.getContext("2d", { willReadFrequently: true });
   ctx.imageSmoothingQuality = "high";
@@ -130,13 +138,22 @@ const TASKS = {
     normalize(g);
     return { result: { g, mean: s / c }, transfer: [g.buffer] };
   },
+  // image recalee en petit (niveaux de gris + masque des bords vides) : controle de coherence
+  async lowWarp({ blob, t, gain, W, H, dim, lw, lh }) {
+    const k = lw / W, tl = { a: t.a, b: t.b, tx: t.tx * k, ty: t.ty * k };
+    const px = await warpBand(bandCanvas(lw, lh), blob, tl, gain, lw, lh, 0, lh, dim);
+    const g = grayInto(px, new Float32Array(lw * lh)), ok = new Uint8Array(lw * lh);
+    for (let q = 0; q < ok.length; q++) ok[q] = px[q * 4 + 3] > 250 ? 1 : 0;
+    return { result: { g, ok }, transfer: [g.buffer, ok.buffer] };
+  },
   // recalage d'une image sur sa voisine
   async pair({ ref, mov, w, h, rot, init }) {
     return { result: estimate(pyramidOf(ref, w, h, 40), pyramidOf(mov, w, h, 40), rot, init) };
   },
   // passe 1 "profondeur" sur une bande : nettete max + profondeur douce
-  async depthBand({ blobs, dims, T, gains, W, H, ys, ye, c0, c1, FR, ref, GR, ghost }, tick) {
+  async depthBand({ blobs, dims, T, gains, W, H, ys, ye, c0, c1, FR, ref, GR, ghost, bad, lw, lh }, tick) {
     const bh = ye - ys, Nb = W * bh, n = blobs.length, ctx = bandCanvas(W, bh);
+    const isBad = badRows(bad, lw, lh, W, H, ys, bh);
     const L = new Float32Array(Nb), F = new Float32Array(Nb), tmp = new Float32Array(Nb);
     const M = new Float32Array(Nb), S = new Float32Array(Nb), SI = new Float32Array(Nb);
     // detection du mouvement : on compare des versions tres floues des images (le flou de mise
@@ -164,6 +181,7 @@ const TASKS = {
         else if (FIRST) FIRST.set(LP);
         PREV.set(LP); prevA = A;
       }
+      if (isBad && bad[i]) { const m = bad[i]; for (let q = 0; q < Nb; q++) if (F[q] > 0 && isBad(m, q)) F[q] = 0; }
       for (let q = 0; q < Nb; q++) {
         const f = F[q];
         if (f <= 0) continue;
@@ -180,9 +198,12 @@ const TASKS = {
     return { result: { M: Mc, D: Dc, MV: MVc }, transfer: [Mc.buffer, Dc.buffer, MVc.buffer] };
   },
   // passe 2 "profondeur" : melange des images voisines de la profondeur
-  async compositeBand({ blobs, dims, T, gains, W, H, ys, ye, D, tw }, tick) {
+  async compositeBand({ blobs, dims, T, gains, W, H, ys, ye, D, tw, bad, lw, lh }, tick) {
     const bh = ye - ys, Nb = W * bh, n = blobs.length, ctx = bandCanvas(W, bh);
+    const isBad = badRows(bad, lw, lh, W, H, ys, bh);
     const r = new Float32Array(Nb), g = new Float32Array(Nb), b = new Float32Array(Nb), sw = new Float32Array(Nb);
+    // repli (si toutes les images voisines sont ecartees a cet endroit) : melange sans controle
+    const r2 = isBad ? new Float32Array(Nb) : null, g2 = isBad ? new Float32Array(Nb) : null, b2 = isBad ? new Float32Array(Nb) : null, sw2 = isBad ? new Float32Array(Nb) : null;
     let lo = Infinity, hi = -Infinity;
     for (let q = 0; q < Nb; q++) { if (D[q] < lo) lo = D[q]; if (D[q] > hi) hi = D[q]; }
     for (let i = 0; i < n; i++) {
@@ -192,24 +213,33 @@ const TASKS = {
         const wgt = 1 - Math.abs(i - D[q]) / tw;
         if (wgt <= 0) continue;
         const a = wgt * (px[j + 3] / 255);
+        if (isBad) {
+          r2[q] += px[j] * a; g2[q] += px[j + 1] * a; b2[q] += px[j + 2] * a; sw2[q] += a;
+          if (bad[i] && isBad(bad[i], q)) continue;
+        }
         r[q] += px[j] * a; g[q] += px[j + 1] * a; b[q] += px[j + 2] * a; sw[q] += a;
       }
       tick();
     }
     const out = new Uint8ClampedArray(Nb * 4);
-    for (let q = 0, j = 0; q < Nb; q++, j += 4) { const s = sw[q] || 1; out[j] = r[q] / s; out[j + 1] = g[q] / s; out[j + 2] = b[q] / s; out[j + 3] = 255; }
+    for (let q = 0, j = 0; q < Nb; q++, j += 4) {
+      if (isBad && sw[q] < 1e-3) { const s = sw2[q] || 1; out[j] = r2[q] / s; out[j + 1] = g2[q] / s; out[j + 2] = b2[q] / s; out[j + 3] = 255; continue; }
+      const s = sw[q] || 1; out[j] = r[q] / s; out[j + 1] = g[q] / s; out[j + 2] = b[q] / s; out[j + 3] = 255;
+    }
     return { result: { rgba: out }, transfer: [out.buffer] };
   },
   // methode "ponderee" complete sur une bande
-  async weightedBand({ blobs, dims, T, gains, W, H, ys, ye, c0, c1, FR }, tick) {
+  async weightedBand({ blobs, dims, T, gains, W, H, ys, ye, c0, c1, FR, bad, lw, lh }, tick) {
     const bh = ye - ys, Nb = W * bh, n = blobs.length, ctx = bandCanvas(W, bh);
+    const isBad = badRows(bad, lw, lh, W, H, ys, bh);
     const L = new Float32Array(Nb), F = new Float32Array(Nb), tmp = new Float32Array(Nb);
     const acc = new Float32Array(Nb * 3), sw = new Float32Array(Nb), best = new Float32Array(Nb), idx = new Float32Array(Nb);
     for (let i = 0; i < n; i++) {
       const px = await warpBand(ctx, blobs[i], T[i], gains[i], W, H, ys, bh, dims[i]);
       focusInto(px, L, F, W, bh, FR, tmp);
       for (let q = 0, j = 0; q < Nb; q++, j += 4) {
-        const wgt = (F[q] + 1e-3) * (F[q] + 1e-3) * (px[j + 3] / 255);
+        let wgt = (F[q] + 1e-3) * (F[q] + 1e-3) * (px[j + 3] / 255);
+        if (isBad && bad[i] && isBad(bad[i], q)) wgt *= 1e-6;
         acc[q * 3] += px[j] * wgt; acc[q * 3 + 1] += px[j + 1] * wgt; acc[q * 3 + 2] += px[j + 2] * wgt; sw[q] += wgt;
         if (F[q] > best[q]) { best[q] = F[q]; idx[q] = i; }
       }
@@ -465,11 +495,17 @@ async function stack(o, pool) {
       const steps = order.filter(([i]) => pair[i].ok).map(([i, j]) => stepOf(i, j, pair[i])).sort((x, y) => x - y);
       const med = steps.length ? steps[steps.length >> 1] : 0;
       const mad = steps.length ? steps.map((v) => Math.abs(v - med)).sort((x, y) => x - y)[steps.length >> 1] : 0;
-      const retries = order.filter(([i, j]) => !pair[i].ok || Math.abs(stepOf(i, j, pair[i]) - med) > Math.max(0.003, 4 * mad));
+      // deplacement d'une image a l'autre : un saut isole bien plus grand que les autres est un recalage rate
+      const shifts = order.filter(([i]) => pair[i].ok).map(([i]) => Math.hypot(pair[i].tx, pair[i].ty)).sort((x, y) => x - y);
+      const shMed = shifts.length ? shifts[shifts.length >> 1] : 0;
+      const shMad = shifts.length ? shifts.map((v) => Math.abs(v - shMed)).sort((x, y) => x - y)[shifts.length >> 1] : 0;
+      const jump = (p) => Math.hypot(p.tx, p.ty) > Math.max(0.01 * aw, shMed + 8 * shMad + 0.004 * aw);
+      const retries = order.filter(([i, j]) => !pair[i].ok || Math.abs(stepOf(i, j, pair[i]) - med) > Math.max(0.003, 4 * mad) || jump(pair[i]));
       await Promise.all(retries.map(([i, j]) => {
         const sGuess = Math.exp((i > j ? 1 : -1) * med), p = pair[i];
         return pairJob(i, j, { a: sGuess, b: 0, tx: 0, ty: 0 }).then((retry) => {
-          pair[i] = retry.ok && (!p.ok || retry.res < p.res) ? retry : (p.ok ? p : { a: sGuess, b: 0, tx: 0, ty: 0 });
+          const good = (x) => x.ok && !jump(x);
+          pair[i] = good(retry) && (!good(p) || retry.res < p.res) ? retry : good(p) ? p : retry.ok && (!p.ok || retry.res < p.res) ? retry : (p.ok ? p : { a: sGuess, b: 0, tx: 0, ty: 0 });
           report.fixed++;
         });
       }));
@@ -484,6 +520,43 @@ async function stack(o, pool) {
     }
   }
   const Tplain = T.map((t) => ({ a: t.a, b: t.b, tx: t.tx, ty: t.ty }));
+
+  // ---------- 1b. controle de coherence ----------
+  // Chaque image recalee est comparee (en petit et floue : la mise au point y change peu) a la mediane
+  // de toutes les autres. La ou une image seule ne ressemble pas aux autres (recalage rate, image bougee,
+  // vague), elle est ecartee : elle ne peut plus coller un morceau de mer dans le sable.
+  // La ou beaucoup d'images different (vraie scene en mouvement), c'est la protection anti-fantomes qui decide.
+  let bad = null, lw = 0, lh = 0;
+  if (o.method !== "pyramid" && n >= 3) {
+    lw = Math.min(360, W); lh = Math.max(8, Math.round(H * lw / W));
+    const NL = lw * lh, tmpL = new Float32Array(NL);
+    const lows = await Promise.all(blobs.map((blob, i) => pool.run("lowWarp", { blob, t: Tplain[i], gain: gains[i], W, H, dim: dims[i], lw, lh })));
+    for (const l of lows) gauss(l.g, lw, lh, 2, tmpL);
+    bad = lows.map(() => new Uint8Array(NL));
+    const vals = new Float32Array(n), who = new Int32Array(n);
+    for (let q = 0; q < NL; q++) {
+      let c = 0;
+      for (let i = 0; i < n; i++) if (lows[i].ok[q]) { vals[c] = lows[i].g[q]; who[c++] = i; }
+      if (c < 3) continue;
+      const sorted = Array.from(vals.subarray(0, c)).sort((x, y) => x - y), m = sorted[c >> 1];
+      const dev = sorted.map((v) => Math.abs(v - m)).sort((x, y) => x - y), mad = dev[c >> 1];
+      const thr = Math.max(14, 4 * mad);
+      let k = 0;
+      for (let j = 0; j < c; j++) if (Math.abs(vals[j] - m) > thr) k++;
+      if (k === 0 || k > 0.35 * c) continue;                       // rien d'anormal, ou vrai mouvement
+      for (let j = 0; j < c; j++) if (Math.abs(vals[j] - m) > thr) bad[who[j]][q] = 1;
+    }
+    report.excluded = 0;
+    for (let i = 0; i < n; i++) {
+      const bm = bad[i], f = new Float32Array(NL);
+      for (let q = 0; q < NL; q++) f[q] = bm[q];
+      boxBlur(f, lw, lh, 2, tmpL);                                  // elargit un peu (bords nets des taches)
+      let cnt = 0;
+      for (let q = 0; q < NL; q++) { bm[q] = f[q] > 0.05 ? 1 : 0; cnt += bm[q]; }
+      if (i !== ref && cnt > 0.3 * NL) { bm.fill(1); report.excluded++; }   // image entierement decalee
+      if (i === ref) bm.fill(0);                                    // la reference fait foi
+    }
+  }
   const warped = (i) => warpBand(ctxFull || (ctxFull = bandCanvas(W, H)), blobs[i], T[i], gains[i], W, H, 0, H, dims[i]);
 
   const A0 = 0.32;   // part de la progression deja faite
@@ -563,7 +636,7 @@ async function stack(o, pool) {
     let ticks = 0;
     const tickA = () => progress(A0 + (isW ? 0.6 : 0.33) * (++ticks) / total, isW ? "Fusion" : "Netteté");
     const res1 = await Promise.all(bands.map((bd) =>
-      pool.run(isW ? "weightedBand" : "depthBand", Object.assign({}, base, bd, { FR, ref, GR, ghost }), [], tickA)));
+      pool.run(isW ? "weightedBand" : "depthBand", Object.assign({}, base, bd, { FR, ref, GR, ghost, bad, lw, lh }), [], tickA)));
     const D = new Float32Array(N);
     bands.forEach((bd, k) => D.set(res1[k].D, bd.c0 * W));
     if (isW) {
@@ -660,7 +733,7 @@ async function stack(o, pool) {
       ticks = 0;
       const tickB = () => progress(A0 + 0.38 + 0.25 * (++ticks) / total, "Composition");
       const res2 = await Promise.all(bands.map((bd) => pool.run("compositeBand",
-        Object.assign({}, base, { ys: bd.c0, ye: bd.c1, D: D.subarray(bd.c0 * W, bd.c1 * W).slice(), tw: o.transition }), [], tickB)));
+        Object.assign({}, base, { ys: bd.c0, ye: bd.c1, D: D.subarray(bd.c0 * W, bd.c1 * W).slice(), tw: o.transition, bad, lw, lh }), [], tickB)));
       bands.forEach((bd, k) => out.set(res2[k].rgba, bd.c0 * W * 4));
     }
   }

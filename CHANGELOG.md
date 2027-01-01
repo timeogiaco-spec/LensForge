@@ -4,6 +4,11 @@
 
 Numéro de version : `X.Y.Z`. **Y** augmente à chaque ajout de fonctions, **Z** pour les petites corrections, **X** pour les grands changements.
 
+## 4.0.1 — 2 janvier 2027
+- **LensFocus** : une photo de la pile qui ne se superpose pas aux autres (recalage raté, appareil qui a bougé, vague) ne peut plus coller des morceaux d'ailleurs dans l'image, comme des taches de mer dans le sable. Chaque photo est comparée aux autres, et elle est écartée là où elle ne leur ressemble pas.
+- **LensFocus** : les recalages avec un saut de position anormal sont détectés et refaits.
+- Le README ne mentionne plus l'ancien nom.
+
 ## 4.0.0 — 1er janvier 2027
 - **LensForge parle six langues** : français, English, Deutsch, Italiano, Español et Português. La langue se choisit à l'installation et dans Paramètres → Apparence (par défaut, celle de Windows).
 - **Connexion plus simple** : chaque caméra trouvée a son bouton « Connecter », et LensForge se connecte tout seul quand il n'en trouve qu'une.

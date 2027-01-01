@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-4.0.0-ff7a0a" alt="version 4.0.0">
+  <img src="https://img.shields.io/badge/version-4.0.1-ff7a0a" alt="version 4.0.1">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-3d9bff" alt="Windows 10 et 11">
   <img src="https://img.shields.io/badge/langues-FR%20%C2%B7%20EN%20%C2%B7%20DE%20%C2%B7%20IT%20%C2%B7%20ES%20%C2%B7%20PT-4fd16b" alt="français, anglais, allemand, italien, espagnol, portugais">
 </p>
@@ -23,7 +23,7 @@
 
 Pas besoin d'être administrateur. La langue (français, English, Deutsch, Italiano, Español, Português) se choisit dans l'installateur.
 
-**Mises à jour** : LensForge te prévient tout seul quand une nouvelle version sort ; « Mettre à jour » la télécharge et l'installe en un clic. Tu peux aussi lancer le nouveau `LensForge_Setup.exe` à la main. Tes presets, LUT, appareils et paramètres sont conservés (y compris si tu avais l'ancien « Lumix Studio » : il est remplacé automatiquement). Désinstallation : *Paramètres Windows → Applications → LensForge*.
+**Mises à jour** : LensForge te prévient tout seul quand une nouvelle version sort ; « Mettre à jour » la télécharge et l'installe en un clic. Tu peux aussi lancer le nouveau `LensForge_Setup.exe` à la main. Tes presets, LUT, appareils et paramètres sont conservés. Désinstallation : *Paramètres Windows → Applications → LensForge*.
 Sans installation : télécharge `LensForge_portable.zip`, décompresse-le et lance `LensForge.exe`.
 
 ## Aperçu
