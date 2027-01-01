@@ -3,7 +3,8 @@
 Numéro de version : `X.Y.Z`. **Y** augmente à chaque ajout de fonctions, **Z** pour les petites corrections, **X** pour les grands changements.
 
 ## 3.8.1 — 1er janvier 2027
-- Choix du modèle corrigé : la liste des modèles tient toujours dans la fenêtre (elle s'ouvre vers le haut s'il manque de place) et ne fait plus défiler la page.
+- **Correction** : choisir une marque en bas de la liste (Nikon, Fujifilm, Leica…) fermait la fenêtre au lieu d'ouvrir la liste des modèles.
+- La liste des modèles tient toujours dans la fenêtre (elle s'ouvre vers le haut s'il manque de place) et ne fait plus défiler la page.
 - Recherche plus souple : « nikon z6 », « z6ii », « z 6 ii » ou « a7 iv » trouvent le bon modèle.
 - Textes plus clairs : « Pas encore géré » (Lumix Studio doit encore apprendre à piloter cette marque, rien à faire de ton côté) et « Appli de la marque seulement ».
 

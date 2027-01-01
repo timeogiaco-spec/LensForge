@@ -229,7 +229,11 @@ const Modal = {
   close() { $("#modal").classList.add("hidden"); },
 };
 $("#modalX").onclick = () => Modal.close();
-$("#modal").onclick = (e) => { if (e.target.id === "modal") Modal.close(); };
+// fermer en cliquant sur le fond seulement si le clic a COMMENCÉ sur le fond
+// (sinon, choisir un élément d'un menu qui se referme sous la souris fermait la fenêtre)
+let modalDownOnBg = false;
+$("#modal").addEventListener("mousedown", (e) => { modalDownOnBg = e.target.id === "modal"; });
+$("#modal").onclick = (e) => { if (e.target.id === "modal" && modalDownOnBg) { $("#modal").classList.remove("wide"); Modal.close(); } modalDownOnBg = false; };
 
 const News = {
   list: [],
