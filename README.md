@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-3.9.1-ff7a0a" alt="version 3.9.1">
+  <img src="https://img.shields.io/badge/version-4.0.0-ff7a0a" alt="version 4.0.0">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-3d9bff" alt="Windows 10 et 11">
-  <img src="https://img.shields.io/badge/langue-fran%C3%A7ais-4fd16b" alt="français">
+  <img src="https://img.shields.io/badge/langues-FR%20%C2%B7%20EN%20%C2%B7%20DE%20%C2%B7%20IT%20%C2%B7%20ES%20%C2%B7%20PT-4fd16b" alt="français, anglais, allemand, italien, espagnol, portugais">
 </p>
 
 ![LensForge : contrôle de la caméra avec le retour vidéo et une LUT](docs/controle.png)
@@ -22,7 +22,9 @@
 2. Double-clique dessus. Si Windows affiche « Windows a protégé votre ordinateur » : **Informations complémentaires** → **Exécuter quand même** (le logiciel n'est pas signé, c'est normal).
 3. Clique sur **Installer**, puis **Ouvrir LensForge**. Une visite guidée te montre où se trouve chaque chose.
 
-Pas besoin d'être administrateur. Pour mettre à jour, lance simplement le nouveau `LensForge_Setup.exe` : tes presets, LUT, appareils et paramètres sont conservés (y compris si tu avais l'ancien « Lumix Studio » : il est remplacé automatiquement). Désinstallation : *Paramètres Windows → Applications → LensForge*.
+Pas besoin d'être administrateur. La langue (français, English, Deutsch, Italiano, Español, Português) se choisit dans l'installateur.
+
+**Mises à jour** : LensForge te prévient tout seul quand une nouvelle version sort ; « Mettre à jour » la télécharge et l'installe en un clic. Tu peux aussi lancer le nouveau `LensForge_Setup.exe` à la main. Tes presets, LUT, appareils et paramètres sont conservés (y compris si tu avais l'ancien « Lumix Studio » : il est remplacé automatiquement). Désinstallation : *Paramètres Windows → Applications → LensForge*.
 Sans installation : télécharge `LensForge_portable.zip`, décompresse-le et lance `LensForge.exe`.
 
 ## Aperçu
@@ -31,8 +33,8 @@ Sans installation : télécharge `LensForge_portable.zip`, décompresse-le et la
 |:---:|:---:|
 | ![Mes appareils](docs/connexion.png) | ![Éditeur de LUT](docs/lut.png) |
 | **Connexion et Mes appareils** : chaque caméra mémorisée, avec sa dernière connexion | **LUT** : crée tes looks sur une image V-Log neutre |
-| ![Éditeur photo](docs/editeur.png) | ![TimFocus](docs/timfocus.png) |
-| **Éditeur photo** : outils, filtres, correction, export | **TimFocus** : une photo nette de près comme de loin |
+| ![Éditeur photo](docs/editeur.png) | ![LensFocus](docs/lensfocus.png) |
+| **Éditeur photo** : outils, filtres, correction, export | **LensFocus** : une photo nette de près comme de loin |
 | ![Photos](docs/photos.png) | ![Paramètres](docs/parametres.png) |
 | **Photos** : la carte SD en Wi-Fi ou dans un lecteur | **Paramètres** : démarrage, apparence, fichiers, performances |
 | ![Choix de la marque](docs/appareil-marques.png) | ![Fiche de compatibilité](docs/appareil.png) |
@@ -41,15 +43,16 @@ Sans installation : télécharge `LensForge_portable.zip`, décompresse-le et la
 ## Fonctions
 
 ### 📷 Caméra
+- **Connexion** : « Rechercher la caméra », puis un bouton **Connecter** par caméra trouvée (connexion automatique s'il n'y en a qu'une), avec un petit son.
 - **Mes appareils** : chaque caméra connectée est mémorisée avec son nom, son modèle, sa date de dernière connexion, tes notes et son look du direct. Reconnexion en un clic, ou automatique au lancement.
-- **Contrôle** : retour vidéo en direct avec LUT, avant / après, histogramme, zébra et grille des tiers ; boutons Photo et REC.
+- **Contrôle** : retour vidéo en direct fluide en 640 × 360 (le maximum des Lumix en Wi-Fi), avec passage automatique en 320 × 184 si le Wi-Fi faiblit, LUT, avant / après, histogramme, zébra et grille des tiers ; boutons Photo et REC.
 - **Réglages caméra** : ISO, vitesse, ouverture, balance des blancs, mise au point… à la molette de la souris.
 - **Presets** : garde tes réglages préférés (avec leur LUT) et rappelle-les en un clic.
 
 ### 🖼 Photos
 - **Galerie** de la carte SD, en Wi-Fi ou par lecteur de carte / USB : sélection multiple, visionneuse avec zoom, copie sur le PC.
 - **Éditeur photo** (dans l'esprit de Snapseed) : réglages avec bouton Auto, courbes, balance des blancs, couleurs par teinte, **recadrage et redressement automatiques**, perspective, agrandir, sélectif, pinceau, **correction** (efface un objet ou une personne), effet de focus, vignettage, portrait, texte, cadres, looks et LUT `.cube`, double exposition, et des filtres combinables (HDR, film, noir et blanc, drama, vintage…).
-- **TimFocus** : empilement de mise au point avec alignement automatique, trois méthodes de fusion, **protection anti-fantômes** (vagues, nuages, personnes qui bougent) et choix du nombre de cœurs du processeur.
+- **LensFocus** : empilement de mise au point avec alignement automatique, trois méthodes de fusion, **protection anti-fantômes** (vagues, nuages, personnes qui bougent) et choix du nombre de cœurs du processeur.
 - **Enregistrer / Enregistrer sous…** en JPEG, PNG, WebP, HEIF, TIFF ou PDF, en gardant l'appareil, les réglages, la date et le GPS (ou en les retirant).
 
 ### 🎨 Outils
@@ -58,11 +61,13 @@ Sans installation : télécharge `LensForge_portable.zip`, décompresse-le et la
 
 ### ⚙ Logiciel
 - **Mon appareil photo** : choisis ta marque puis ton modèle (plus de 200 appareils Wi-Fi recensés) ; une fiche montre ce qui marche fonction par fonction, et le logiciel s'adapte. Une Lumix connectée est reconnue toute seule.
-- **Paramètres** : lancement avec Windows, page d'ouverture, reconnexion automatique, thèmes clair / sombre / OLED, couleur d'accent, taille du texte, barre compacte, dossier des photos, formats par défaut, performances, sons et notifications, **sauvegarde et restauration** de tous tes réglages.
+- **Six langues** : français, English, Deutsch, Italiano, Español, Português (au choix dans l'installateur et dans Paramètres → Apparence).
+- **Mises à jour en un clic**, avec un message et un petit son quand une nouvelle version sort.
+- **Paramètres** : lancement avec Windows, page d'ouverture, reconnexion automatique, thèmes clair / sombre / OLED, couleur d'accent, taille du texte, barre compacte, dossier des photos, formats par défaut, performances, sons (caméra trouvée, nouvelle version, fin de calcul) et notifications, **sauvegarde et restauration** de tous tes réglages.
 - **Aide** : visite guidée, guide complet avec recherche (touche F1), conseils sur chaque page, raccourcis clavier et dépannage.
 - **Nouveautés** affichées après chaque mise à jour.
 
-Tout se calcule sur ton PC (processeur et carte graphique), sans Internet ni IA en ligne.
+Tout se calcule sur ton PC (processeur et carte graphique), sans IA en ligne. Internet ne sert qu'à vérifier s'il existe une nouvelle version (désactivable dans Paramètres).
 
 ## Connecter la caméra
 
@@ -93,7 +98,7 @@ Quel que soit l'appareil, ces fonctions marchent :
 | Connexion, Contrôle, Réglages caméra, Presets, direct | ✅ Wi-Fi | voir ci-dessus |
 | Photos — carte en Wi-Fi | ✅ | ❌ |
 | Photos — carte SD ou dossier | ✅ JPEG, RAW .RW2, vidéos | ✅ JPEG, vidéos |
-| Éditeur photo, TimFocus, LUT `.cube` | ✅ | ✅ JPEG, PNG, WebP… |
+| Éditeur photo, LensFocus, LUT `.cube` | ✅ | ✅ JPEG, PNG, WebP… |
 | LUT `.vlt` dans la caméra | ✅ | ❌ |
 
 Chaque marque a son propre protocole de pilotage : LensForge parle celui de Panasonic. « Pas encore géré » veut dire que le langage de pilotage de la marque est connu et documenté, mais que LensForge ne le parle pas encore : il faut l'ajouter au logiciel (rien à faire de ton côté).
@@ -122,6 +127,8 @@ python lumix_studio.py --window   # dans sa propre fenêtre (pip install pywebvi
 **Publier une version** : change `VERSION` dans `lumix_studio.py`, ajoute les nouveautés dans `CHANGELOG.md`, puis crée la release `vX.Y.Z` sur GitHub. Le workflow `.github/workflows/build-windows.yml` construit `LensForge_Setup.exe` et `LensForge_portable.zip` et les joint à la release.
 
 **Données** : presets, LUT, appareils et paramètres dans `%APPDATA%\LensForge` ; photos dans `Images\LensForge` (modifiable dans Paramètres). L'image d'exemple des LUT se régénère avec `python outils/mire_vlog.py`.
+
+**Traductions** : le logiciel est écrit en français ; `web/i18n/<langue>.json` associe chaque texte français à sa traduction. Ces fichiers sont générés par `python outils/i18n_fusion.py` à partir de `outils/i18n/` (liste de référence `liste_ref.json`, lots `pNN.json`, ajouts `extra.json`). Pour vérifier une langue : ouvre l'interface avec `?i18ncheck` et regarde `I18N.missing` dans la console.
 </details>
 
 ## Avertissement

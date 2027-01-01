@@ -1,4 +1,4 @@
-// LensForge - TimFocus : interface de l'empilement de mise au point
+// LensForge - LensFocus : interface de l'empilement de mise au point
 "use strict";
 
 const CF_PROFILES = {
@@ -14,7 +14,7 @@ const CF_HELP = {
 const CF_FIELDS = ["cfSize", "cfMethod", "cfTrans", "cfSmooth", "cfThr", "cfSharp", "cfAlign", "cfPrec", "cfRef", "cfSort", "cfEq", "cfCrop", "cfThreads", "cfGhost"];
 const CPU_THREADS = Math.max(1, navigator.hardwareConcurrency || 4);
 
-const natural = new Intl.Collator("fr", { numeric: true, sensitivity: "base" });
+const natural = new Intl.Collator(I18N.lang, { numeric: true, sensitivity: "base" });
 
 const Focus = {
   sources: [],
@@ -33,7 +33,7 @@ const Focus = {
     const box = $("#cfStrip");
     $("#cfCount").textContent = this.sources.length ? `(${this.sources.length})` : "";
     if (!this.sources.length) {
-      box.innerHTML = '<span class="muted small">Sélectionne des photos dans l\'onglet Photos puis « Empiler avec TimFocus », ou ajoute des fichiers.</span>';
+      box.innerHTML = '<span class="muted small">Sélectionne des photos dans l\'onglet Photos puis « Empiler avec LensFocus », ou ajoute des fichiers.</span>';
       return;
     }
     box.innerHTML = "";
@@ -105,8 +105,8 @@ const Focus = {
       }
       if (this.result) { URL.revokeObjectURL(this.result.url); if (this.result.depthUrl) URL.revokeObjectURL(this.result.depthUrl); }
       const base = String(this.sources[0].name || "pile").replace(/\.[^.]+$/, "");
-      const name = (store.get("tfNamePattern", "") || "TimFocus_{nom}_{n}img").replace(/\{nom\}/g, base).replace(/\{n\}/g, this.sources.length)
-        .replace(/\{date\}/g, new Date().toISOString().slice(0, 10)).replace(/[<>:"/\\|?*]/g, "_") || "TimFocus";
+      const name = (store.get("tfNamePattern", "") || "LensFocus_{nom}_{n}img").replace(/\{nom\}/g, base).replace(/\{n\}/g, this.sources.length)
+        .replace(/\{date\}/g, new Date().toISOString().slice(0, 10)).replace(/[<>:"/\\|?*]/g, "_") || "LensFocus";
       this.result = { blob, canvas: c, url: URL.createObjectURL(blob), depthUrl, name };
       $("#cfEmpty").classList.add("hidden");
       this.view = "result";
@@ -118,14 +118,15 @@ const Focus = {
       this.lastTransforms = d.transforms;
       const r = d.report || {};
       const secs = (performance.now() - t0) / 1000;
-      const lines = [`Terminé en ${secs < 90 ? secs.toFixed(1) + " s" : (secs / 60).toFixed(1) + " min"} · ${d.width} × ${d.height} px · ${r.threads || 1} cœur${(r.threads || 1) > 1 ? "s" : ""}`];
-      if (opts.align !== "none") lines.push(`Alignement : échelle jusqu'à ${(r.maxScale * 100).toFixed(2)} %, rotation ${(r.maxRot || 0).toFixed(2)}°` +
-        (r.fixed ? ` · ${r.fixed} recalage(s) corrigé(s)` : ""));
-      if (r.maxShift > 0.03 || r.maxRot > 1.5) lines.push(`Attention : les photos sont très décalées entre elles (${Math.round(r.maxShift * 100)} % de la largeur) — prise à main levée ? Les objets proches et lointains ne peuvent pas tous se superposer : utilise un trépied pour un empilement.`);
-      if (r.motion > 0.003) lines.push(`Mouvement détecté sur ${Math.max(1, Math.round(r.motion * 100))} % de l'image (mer, nuages, personnes ou images décalées) : chaque zone qui bouge vient d'une seule photo, sans fantômes.`);
+      const lines = [I18N.t((r.threads || 1) > 1 ? "Terminé en {0} · {1} × {2} px · {3} cœurs" : "Terminé en {0} · {1} × {2} px · {3} cœur",
+        secs < 90 ? secs.toFixed(1) + " s" : (secs / 60).toFixed(1) + " min", d.width, d.height, r.threads || 1)];
+      if (opts.align !== "none") lines.push(I18N.t("Alignement : échelle jusqu'à {0} %, rotation {1}°", (r.maxScale * 100).toFixed(2), (r.maxRot || 0).toFixed(2)) +
+        (r.fixed ? " · " + I18N.t("{0} recalage(s) corrigé(s)", r.fixed) : ""));
+      if (r.maxShift > 0.03 || r.maxRot > 1.5) lines.push(I18N.t("Attention : les photos sont très décalées entre elles ({0} % de la largeur) — prise à main levée ? Les objets proches et lointains ne peuvent pas tous se superposer : utilise un trépied pour un empilement.", Math.round(r.maxShift * 100)));
+      if (r.motion > 0.003) lines.push(I18N.t("Mouvement détecté sur {0} % de l'image (mer, nuages, personnes ou images décalées) : chaque zone qui bouge vient d'une seule photo, sans fantômes.", Math.max(1, Math.round(r.motion * 100))));
       msg(m, lines.join("\n"), true);
       this.finish();
-      if (window.Notify) Notify.done("TimFocus terminé", `${this.sources.length} photos empilées en ${secs < 90 ? Math.round(secs) + " s" : (secs / 60).toFixed(1) + " min"}.`);
+      if (window.Notify) Notify.done("LensFocus terminé", `${this.sources.length} photos empilées en ${secs < 90 ? Math.round(secs) + " s" : (secs / 60).toFixed(1) + " min"}.`);
     };
     this.worker.onerror = (e) => { this.finish(); msg(m, "Erreur : " + (e.message || "le calcul s'est arrêté (mémoire ?)"), false); };
     this.worker.postMessage(Object.assign({ cmd: "stack", sources: this.sources.map((s) => s.file || new URL(s.url, location.href).href) }, opts));
@@ -143,11 +144,11 @@ function cfSync() {
   $("#cfThrV").textContent = $("#cfThr").value;
   $("#cfSharpV").textContent = Math.round($("#cfSharp").value * 100) + " %";
   const th = +$("#cfThreads").value;
-  $("#cfThreadsV").textContent = `${th} / ${CPU_THREADS}` + (th === CPU_THREADS ? " (tous)" : "");
-  $("#cfCpu").textContent = `Ton processeur : ${CPU_THREADS} cœurs logiques détectés` +
-    (CPU_THREADS >= 4 ? ` (souvent ${CPU_THREADS / 2} cœurs physiques × 2 threads).` : ".") +
-    " Moins de cœurs = PC plus frais et plus réactif pendant le calcul, mais plus lent." +
-    (th > 8 && $("#cfSize").value === "0" ? " En taille Originale, beaucoup de cœurs demandent beaucoup de mémoire." : "");
+  $("#cfThreadsV").textContent = `${th} / ${CPU_THREADS}` + (th === CPU_THREADS ? " " + I18N.t("(tous)") : "");
+  $("#cfCpu").textContent = I18N.t("Ton processeur : {0} cœurs logiques détectés", CPU_THREADS) +
+    (CPU_THREADS >= 4 ? " " + I18N.t("(souvent {0} cœurs physiques × 2 threads).", CPU_THREADS / 2) : ".") +
+    " " + I18N.t("Moins de cœurs = PC plus frais et plus réactif pendant le calcul, mais plus lent.") +
+    (th > 8 && $("#cfSize").value === "0" ? " " + I18N.t("En taille Originale, beaucoup de cœurs demandent beaucoup de mémoire.") : "");
   const saved = {};
   for (const id of CF_FIELDS) { const el = $("#" + id); saved[id] = el.type === "checkbox" ? el.checked : el.value; }
   store.set("cfOpts2", saved);

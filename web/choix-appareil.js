@@ -8,8 +8,8 @@ const FEAT_WORD = { yes: "Oui", warn: "À vérifier", soon: "Pas encore", no: "N
 function brandSummary(id) {
   const ms = Cameras.models(id);
   const n = ms.filter((m) => Cameras.controllable(m)).length;
-  if (id === "other") return ["Photos, éditeur, TimFocus", "no"];
-  if (n) return [`${n} modèle${n > 1 ? "s" : ""} pilotable${n > 1 ? "s" : ""}`, "ok"];
+  if (id === "other") return ["Photos, éditeur, LensFocus", "no"];
+  if (n) return [I18N.t(n > 1 ? "{0} modèles pilotables" : "{0} modèle pilotable", n), "ok"];
   if (ms.some((m) => m.status === "possible")) return ["Pas encore géré", "soon"];
   return ["Appli de la marque seulement", "no"];
 }
@@ -44,7 +44,7 @@ function Dropdown(root, { placeholder, searchPh, items, onPick }) {
         el._it = it;
         list.appendChild(el);
       }
-      if (!list.children.length) { list.innerHTML = `<div class="cdd-none muted small">Aucun résultat pour « ${esc(q.value)} »</div>`; hi = -1; return; }
+      if (!list.children.length) { list.innerHTML = `<div class="cdd-none muted small">${esc(q.value.trim() ? I18N.t("Aucun résultat pour « {0} »", q.value.trim()) : I18N.t("Aucun résultat"))}</div>`; hi = -1; return; }
       hi = -1;
       if (f) {   // met en avant le meilleur résultat : un mot qui commence par la recherche
         const a = items_(), words = (x) => x._it.search.split(/[\s/·()\-]+/);
@@ -118,7 +118,7 @@ function compatHtml(m) {
     </div>
     <p class="cres-text">${esc(s.text)}${m.note ? ` <span class="muted">${esc(m.note)}</span>` : ""}</p>
     <div class="cfeats">${feats}</div>
-    ${!isOther ? `<details class="cres-more"><summary>Et chez ${esc(b.name)} ?</summary><p class="small">${esc(b.about)}</p>${b.app !== "—" ? `<p class="small muted">Appli officielle : ${esc(b.app)}</p>` : ""}</details>` : `<p class="small muted">${esc(b.about)}</p>`}
+    ${!isOther ? `<details class="cres-more"><summary>${esc(I18N.t("Et chez {0} ?", b.name))}</summary><p class="small">${esc(b.about)}</p>${b.app !== "—" ? `<p class="small muted">Appli officielle : ${esc(b.app)}</p>` : ""}</details>` : `<p class="small muted">${esc(b.about)}</p>`}
   </div>`;
 }
 
@@ -192,7 +192,7 @@ const CamAdapt = {
         if (f && (f.tagName === "H1" || f.classList.contains("head-row"))) f.after(ban); else page.prepend(ban);
       }
       ban.classList.toggle("hidden", !nopilot);
-      if (nopilot) ban.innerHTML = `<div class="cam-lock-ic">🔒</div><div class="grow"><b>${esc(m.brand === "other" ? "Ton appareil" : m.name)} ne peut pas être piloté par LensForge${m.status === "possible" ? " pour l'instant" : ""}.</b>
+      if (nopilot) ban.innerHTML = `<div class="cam-lock-ic">🔒</div><div class="grow"><b>${esc(I18N.t(m.status === "possible" ? "{0} ne peut pas être piloté par LensForge pour l'instant." : "{0} ne peut pas être piloté par LensForge.", m.brand === "other" ? I18N.t("Ton appareil") : m.name))}</b>
         <div class="small muted">${esc(CAM_STATUS[m.status].text)}</div></div>
         <div class="row"><button class="small" data-go="photos">Aller aux Photos</button><button class="small ghost" data-go="pick">Changer d'appareil</button></div>`;
       ban.querySelectorAll("[data-go]").forEach((x) => (x.onclick = () => (x.dataset.go === "pick" ? CamWelcome.open() : showPage("photos"))));
@@ -219,7 +219,7 @@ const CamAdapt = {
       const b = Cameras.brand(m.brand), s = CAM_STATUS[m.status];
       bar.className = "cambar " + s.cls;
       bar.style.setProperty("--bc", b.color);
-      bar.innerHTML = `<div class="cambar-ic"><svg><use href="#i-cam"/></svg></div><div class="grow"><div class="small muted">Mon appareil${store.get("cameraAuto", false) ? " · reconnu automatiquement" : ""}</div><b>${esc(m.brand === "other" ? "Autre appareil" : (m.brand === "panasonic" ? "" : b.name + " ") + m.name)}</b></div>
+      bar.innerHTML = `<div class="cambar-ic"><svg><use href="#i-cam"/></svg></div><div class="grow"><div class="small muted">${esc(I18N.t(store.get("cameraAuto", false) ? "Mon appareil · reconnu automatiquement" : "Mon appareil"))}</div><b>${esc(m.brand === "other" ? "Autre appareil" : (m.brand === "panasonic" ? "" : b.name + " ") + m.name)}</b></div>
         ${statusPill(m.status)}<button class="small" id="camBarBtn">Changer</button>`;
     }
     $("#camBarBtn").onclick = () => CamWelcome.open();
@@ -258,7 +258,7 @@ const CamWelcome = {
     const done = () => { $("#modal").classList.remove("wide"); Modal.close(); if (then) then(); };
     $("#cwOk").onclick = () => {
       if (chosen) { store.set("camera", { brand: chosen.brand, name: chosen.name }); store.set("cameraAuto", false); CamAdapt.apply(); }
-      toast(chosen && Cameras.controllable(chosen) ? "C'est noté ! LensForge est prêt pour ton " + chosen.name + "." : "C'est noté. Les pages de pilotage sont signalées, tout le reste marche.");
+      toast(chosen && Cameras.controllable(chosen) ? I18N.t("C'est noté ! LensForge est prêt pour ton {0}.", chosen.name) : "C'est noté. Les pages de pilotage sont signalées, tout le reste marche.");
       done();
     };
     if (then) $("#cwLater").onclick = done;

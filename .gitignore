@@ -6,3 +6,5 @@ dist/
 donnees/
 fenetre/
 dossiers.json
+outils/i18n_textes.json
+outils/i18n_liste.json

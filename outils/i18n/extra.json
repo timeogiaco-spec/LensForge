@@ -1,0 +1,1521 @@
+{
+"Langue": [
+"Language",
+"Sprache",
+"Lingua",
+"Idioma",
+"Idioma"
+],
+"Français, English, Deutsch, Italiano, Español, Português. « Automatique » suit la langue de Windows.": [
+"Français, English, Deutsch, Italiano, Español, Português. “Auto” follows the Windows language.",
+"Français, English, Deutsch, Italiano, Español, Português. „Auto“ folgt der Sprache von Windows.",
+"Français, English, Deutsch, Italiano, Español, Português. «Auto» segue la lingua di Windows.",
+"Français, English, Deutsch, Italiano, Español, Português. «Auto» sigue el idioma de Windows.",
+"Français, English, Deutsch, Italiano, Español, Português. «Auto» segue o idioma do Windows."
+],
+"<b>Caméra introuvable</b> : le PC et la caméra doivent être sur le même Wi-Fi (celui de la caméra, en 192.168.54.x, ou celui de ta box). Coupe Lumix Sync et le Bluetooth du téléphone, puis relance la recherche ou entre l'adresse de la caméra et « Utiliser ».": [
+"<b>Camera not found</b>: the PC and the camera must be on the same Wi-Fi (the camera's, in 192.168.54.x, or your router's). Turn off Lumix Sync and the phone's Bluetooth, then search again or enter the camera's address and “Use”.",
+"<b>Kamera nicht gefunden</b>: PC und Kamera müssen im selben WLAN sein (dem der Kamera, in 192.168.54.x, oder dem deines Routers). Schalte Lumix Sync und das Bluetooth des Handys aus, suche dann erneut oder gib die Adresse der Kamera ein und „Verwenden“.",
+"<b>Fotocamera non trovata</b>: il PC e la fotocamera devono essere sullo stesso Wi-Fi (quello della fotocamera, in 192.168.54.x, o quello del tuo router). Disattiva Lumix Sync e il Bluetooth del telefono, poi rilancia la ricerca o inserisci l'indirizzo della fotocamera e «Usa».",
+"<b>Cámara no encontrada</b>: el PC y la cámara deben estar en el mismo Wi-Fi (el de la cámara, en 192.168.54.x, o el de tu router). Desactiva Lumix Sync y el Bluetooth del móvil, y luego vuelve a buscar o escribe la dirección de la cámara y «Usar».",
+"<b>Câmara não encontrada</b>: o PC e a câmara têm de estar no mesmo Wi-Fi (o da câmara, em 192.168.54.x, ou o do teu router). Desliga o Lumix Sync e o Bluetooth do telemóvel e depois procura de novo ou escreve o endereço da câmara e «Usar»."
+],
+"Quand une nouvelle version existe, LensForge te prévient (message et petit son) : « Mettre à jour » la télécharge et l'installe toute seule. Tes presets, LUT, appareils et paramètres sont conservés.": [
+"When a new version exists, LensForge lets you know (message and a little sound): “Update” downloads and installs it by itself. Your presets, LUTs, cameras and settings are kept.",
+"Wenn es eine neue Version gibt, sagt LensForge dir Bescheid (Meldung und kleiner Ton): „Aktualisieren“ lädt sie herunter und installiert sie von selbst. Deine Presets, LUTs, Kameras und Einstellungen bleiben erhalten.",
+"Quando esiste una nuova versione, LensForge ti avvisa (messaggio e piccolo suono): «Aggiorna» la scarica e la installa da sola. I tuoi preset, LUT, fotocamere e impostazioni vengono conservati.",
+"Cuando hay una nueva versión, LensForge te avisa (mensaje y pequeño sonido): «Actualizar» la descarga y la instala sola. Tus presets, LUT, cámaras y preferencias se conservan.",
+"Quando há uma nova versão, o LensForge avisa-te (mensagem e pequeno som): «Atualizar» transfere-a e instala-a sozinha. Os teus presets, LUT, câmaras e preferências são mantidos."
+],
+"Aller à « {0} »": [
+"Go to “{0}”",
+"Zu „{0}“",
+"Vai a «{0}»",
+"Ir a «{0}»",
+"Ir para «{0}»"
+],
+"version {0}": [
+"version {0}",
+"Version {0}",
+"versione {0}",
+"versión {0}",
+"versão {0}"
+],
+"Versions précédentes (en français)": [
+"Earlier versions (in French)",
+"Frühere Versionen (auf Französisch)",
+"Versioni precedenti (in francese)",
+"Versiones anteriores (en francés)",
+"Versões anteriores (em francês)"
+],
+"{0} restants": [
+"{0} left",
+"{0} übrig",
+"{0} rimanenti",
+"{0} restantes",
+"{0} restantes"
+],
+"{0} images/s": [
+"{0} fps",
+"{0} B/s",
+"{0} fps",
+"{0} fps",
+"{0} fps"
+],
+"{0} Mo/s": [
+"{0} MB/s",
+"{0} MB/s",
+"{0} MB/s",
+"{0} MB/s",
+"{0} MB/s"
+],
+"{0} ko/s": [
+"{0} kB/s",
+"{0} kB/s",
+"{0} kB/s",
+"{0} kB/s",
+"{0} kB/s"
+],
+"{0} Mo": [
+"{0} MB",
+"{0} MB",
+"{0} MB",
+"{0} MB",
+"{0} MB"
+],
+"({0} Mo)": [
+"({0} MB)",
+"({0} MB)",
+"({0} MB)",
+"({0} MB)",
+"({0} MB)"
+],
+"{0} / {1} Mo": [
+"{0} / {1} MB",
+"{0} / {1} MB",
+"{0} / {1} MB",
+"{0} / {1} MB",
+"{0} / {1} MB"
+],
+"La caméra a refusé ({0}).": [
+"The camera refused ({0}).",
+"Die Kamera hat abgelehnt ({0}).",
+"La fotocamera ha rifiutato ({0}).",
+"La cámara lo ha rechazado ({0}).",
+"A câmara recusou ({0})."
+],
+"« {0} » — {1} LUT : {2}.": [
+"“{0}” — {1} LUT: {2}.",
+"„{0}“ — {1} LUT: {2}.",
+"«{0}» — {1} LUT: {2}.",
+"«{0}» — {1} LUT: {2}.",
+"«{0}» — {1} LUT: {2}."
+],
+"À la main : {0}": [
+"By hand: {0}",
+"Von Hand: {0}",
+"A mano: {0}",
+"A mano: {0}",
+"À mão: {0}"
+],
+"aucune": [
+"none",
+"keine",
+"nessuna",
+"ninguna",
+"nenhuma"
+],
+"🕑 Dernière connexion :": [
+"🕑 Last connection:",
+"🕑 Letzte Verbindung:",
+"🕑 Ultima connessione:",
+"🕑 Última conexión:",
+"🕑 Última ligação:"
+],
+"Haute (HD)": [
+"High (HD)",
+"Hoch (HD)",
+"Alta (HD)",
+"Alta (HD)",
+"Alta (HD)"
+],
+"Et chez {0} ?": [
+"What about {0}?",
+"Und bei {0}?",
+"E con {0}?",
+"¿Y con {0}?",
+"E na {0}?"
+],
+"VIDÉO": [
+"VIDEO",
+"VIDEO",
+"VIDEO",
+"VÍDEO",
+"VÍDEO"
+],
+"amovible": [
+"removable",
+"Wechseldatenträger",
+"rimovibile",
+"extraíble",
+"amovível"
+],
+"disque": [
+"disk",
+"Laufwerk",
+"disco",
+"disco",
+"disco"
+],
+"réseau": [
+"network",
+"Netzwerk",
+"rete",
+"red",
+"rede"
+],
+"autre": [
+"other",
+"andere",
+"altro",
+"otro",
+"outro"
+],
+"démo": [
+"demo",
+"Demo",
+"demo",
+"demo",
+"demo"
+],
+"LensForge télécharge la nouvelle version{0}, se ferme, l'installe et se rouvre tout seul. Tes réglages sont conservés.": [
+"LensForge downloads the new version{0}, closes, installs it and reopens by itself. Your settings are kept.",
+"LensForge lädt die neue Version herunter{0}, schließt sich, installiert sie und öffnet sich von selbst wieder. Deine Einstellungen bleiben erhalten.",
+"LensForge scarica la nuova versione{0}, si chiude, la installa e si riapre da solo. Le tue impostazioni vengono conservate.",
+"LensForge descarga la nueva versión{0}, se cierra, la instala y vuelve a abrirse solo. Tus ajustes se conservan.",
+"O LensForge transfere a nova versão{0}, fecha-se, instala-a e volta a abrir-se sozinho. As tuas definições são mantidas."
+],
+"La page de la nouvelle version va s'ouvrir dans ton navigateur : télécharge LensForge_Setup.exe et lance-le.": [
+"The new version's page will open in your browser: download LensForge_Setup.exe and run it.",
+"Die Seite der neuen Version öffnet sich in deinem Browser: Lade LensForge_Setup.exe herunter und starte es.",
+"La pagina della nuova versione si aprirà nel tuo browser: scarica LensForge_Setup.exe e avvialo.",
+"La página de la nueva versión se abrirá en tu navegador: descarga LensForge_Setup.exe y ejecútalo.",
+"A página da nova versão vai abrir no teu navegador: transfere o LensForge_Setup.exe e executa-o."
+],
+"Mettre à jour maintenant": [
+"Update now",
+"Jetzt aktualisieren",
+"Aggiorna ora",
+"Actualizar ahora",
+"Atualizar agora"
+],
+"Connectée": [
+"Connected",
+"Verbunden",
+"Connessa",
+"Conectada",
+"Ligada"
+],
+"Reconnecter": [
+"Reconnect",
+"Neu verbinden",
+"Riconnetti",
+"Reconectar",
+"Voltar a ligar"
+],
+"prête pour la caméra": [
+"ready for the camera",
+"bereit für die Kamera",
+"pronta per la fotocamera",
+"lista para la cámara",
+"pronta para a câmara"
+],
+"pas de .vlt": [
+"no .vlt",
+"keine .vlt",
+"nessun .vlt",
+"sin .vlt",
+"sem .vlt"
+],
+"Voir": [
+"View",
+"Ansehen",
+"Vedi",
+"Ver",
+"Ver"
+],
+"Enregistré": [
+"Saved",
+"Gespeichert",
+"Salvato",
+"Guardado",
+"Guardado"
+],
+"Premiers pas": [
+"Getting started",
+"Erste Schritte",
+"Primi passi",
+"Primeros pasos",
+"Primeiros passos"
+],
+"Choisir son appareil photo": [
+"Choosing your camera",
+"Kamera wählen",
+"Scegliere la fotocamera",
+"Elegir tu cámara",
+"Escolher a câmara"
+],
+"Dépannage": [
+"Troubleshooting",
+"Fehlerbehebung",
+"Risoluzione dei problemi",
+"Solución de problemas",
+"Resolução de problemas"
+],
+"Photos": [
+"Photos",
+"Fotos",
+"Foto",
+"Fotos",
+"Fotos"
+],
+"Terminer": [
+"Finish",
+"Fertig",
+"Fine",
+"Terminar",
+"Terminar"
+],
+"Un autre appareil": [
+"Another camera",
+"Eine andere Kamera",
+"Un'altra fotocamera",
+"Otra cámara",
+"Outra câmara"
+],
+"Testé": [
+"Tested",
+"Getestet",
+"Testata",
+"Probada",
+"Testada"
+],
+"Compatible": [
+"Compatible",
+"Kompatibel",
+"Compatibile",
+"Compatible",
+"Compatível"
+],
+"Pilotage Wi-Fi (Connexion, Contrôle)": [
+"Wi-Fi control (Connection, Control)",
+"WLAN-Steuerung (Verbindung, Steuerung)",
+"Controllo Wi-Fi (Connessione, Controllo)",
+"Control por Wi-Fi (Conexión, Control)",
+"Controlo em Wi-Fi (Ligação, Controlo)"
+],
+"Compacts": [
+"Compacts",
+"Kompaktkameras",
+"Compatte",
+"Compactas",
+"Compactas"
+],
+"Reflex": [
+"DSLR",
+"Spiegelreflex",
+"Reflex",
+"Réflex",
+"Reflex"
+],
+"Reflex EOS": [
+"EOS DSLR",
+"EOS-Spiegelreflex",
+"Reflex EOS",
+"Réflex EOS",
+"Reflex EOS"
+],
+"Cinéma": [
+"Cinema",
+"Kino",
+"Cinema",
+"Cine",
+"Cinema"
+],
+"Série X": [
+"X series",
+"X-Serie",
+"Serie X",
+"Serie X",
+"Série X"
+],
+"Série M": [
+"M series",
+"M-Serie",
+"Serie M",
+"Serie M",
+"Série M"
+],
+"Série Q": [
+"Q series",
+"Q-Serie",
+"Serie Q",
+"Serie Q",
+"Série Q"
+],
+"Série SL": [
+"SL series",
+"SL-Serie",
+"Serie SL",
+"Serie SL",
+"Série SL"
+],
+"Série V": [
+"V series",
+"V-Serie",
+"Serie V",
+"Serie V",
+"Série V"
+],
+"Sur PC : NX Tether en Wi-Fi.": [
+"On PC: NX Tether over Wi-Fi.",
+"Am PC: NX Tether per WLAN.",
+"Su PC: NX Tether in Wi-Fi.",
+"En el PC: NX Tether por Wi-Fi.",
+"No PC: NX Tether em Wi-Fi."
+],
+"Protocole Wi-Fi HTTP d'OI.Share.": [
+"OI.Share's HTTP Wi-Fi protocol.",
+"HTTP-WLAN-Protokoll von OI.Share.",
+"Protocollo Wi-Fi HTTP di OI.Share.",
+"Protocolo Wi-Fi HTTP de OI.Share.",
+"Protocolo Wi-Fi HTTP do OI.Share."
+],
+"Protocole Wi-Fi HTTP d'OI.Share. Sur PC : OM Capture en Wi-Fi.": [
+"OI.Share's HTTP Wi-Fi protocol. On PC: OM Capture over Wi-Fi.",
+"HTTP-WLAN-Protokoll von OI.Share. Am PC: OM Capture per WLAN.",
+"Protocollo Wi-Fi HTTP di OI.Share. Su PC: OM Capture in Wi-Fi.",
+"Protocolo Wi-Fi HTTP de OI.Share. En el PC: OM Capture por Wi-Fi.",
+"Protocolo Wi-Fi HTTP do OI.Share. No PC: OM Capture em Wi-Fi."
+],
+"Interface Wi-Fi HTTP d'Image Sync.": [
+"Image Sync's HTTP Wi-Fi interface.",
+"HTTP-WLAN-Schnittstelle von Image Sync.",
+"Interfaccia Wi-Fi HTTP di Image Sync.",
+"Interfaz Wi-Fi HTTP de Image Sync.",
+"Interface Wi-Fi HTTP do Image Sync."
+],
+"Interface Wi-Fi d'Image Sync.": [
+"Image Sync's Wi-Fi interface.",
+"WLAN-Schnittstelle von Image Sync.",
+"Interfaccia Wi-Fi di Image Sync.",
+"Interfaz Wi-Fi de Image Sync.",
+"Interface Wi-Fi do Image Sync."
+],
+"Pilotage Bluetooth (Blackmagic Camera Control).": [
+"Bluetooth control (Blackmagic Camera Control).",
+"Bluetooth-Steuerung (Blackmagic Camera Control).",
+"Controllo Bluetooth (Blackmagic Camera Control).",
+"Control por Bluetooth (Blackmagic Camera Control).",
+"Controlo por Bluetooth (Blackmagic Camera Control)."
+],
+"Appli Insta360.": [
+"Insta360 app.",
+"Insta360-App.",
+"App Insta360.",
+"App Insta360.",
+"App Insta360."
+],
+"Pas de Wi-Fi.": [
+"No Wi-Fi.",
+"Kein WLAN.",
+"Niente Wi-Fi.",
+"Sin Wi-Fi.",
+"Sem Wi-Fi."
+],
+"Notification": [
+"Notification",
+"Benachrichtigung",
+"Notifica",
+"Notificación",
+"Notificação"
+],
+"Altitude": [
+"Altitude",
+"Höhe",
+"Altitudine",
+"Altitud",
+"Altitude"
+],
+"Garde le détail le plus fort à chaque échelle : rendu le plus piqué, idéal pour poils, pollen, textures. Peut accentuer le bruit.": [
+"Keeps the strongest detail at each scale: the crispest result, ideal for hairs, pollen, textures. Can increase noise.",
+"Behält auf jeder Ebene das stärkste Detail: das schärfste Ergebnis, ideal für Haare, Pollen, Texturen. Kann das Rauschen verstärken.",
+"Mantiene il dettaglio più forte a ogni scala: resa più incisa, ideale per peli, polline, texture. Può accentuare il rumore.",
+"Conserva el detalle más fuerte a cada escala: el resultado más nítido, ideal para pelos, polen, texturas. Puede acentuar el ruido.",
+"Mantém o detalhe mais forte em cada escala: o resultado mais nítido, ideal para pelos, pólen, texturas. Pode acentuar o ruído."
+],
+"Direct": [
+"Live",
+"Live",
+"Live",
+"Directo",
+"Direto"
+],
+"Neutre": [
+"Neutral",
+"Neutral",
+"Neutro",
+"Neutro",
+"Neutro"
+],
+"Ctrl+Maj+S": [
+"Ctrl+Shift+S",
+"Strg+Umschalt+S",
+"Ctrl+Maiusc+S",
+"Ctrl+Mayús+S",
+"Ctrl+Shift+S"
+],
+"Ctrl+S": [
+"Ctrl+S",
+"Strg+S",
+"Ctrl+S",
+"Ctrl+S",
+"Ctrl+S"
+],
+"Vitesse": [
+"Shutter",
+"Zeit",
+"Tempo",
+"Velocidad",
+"Velocidade"
+],
+"Ouverture": [
+"Aperture",
+"Blende",
+"Diaframma",
+"Apertura",
+"Abertura"
+],
+"Jour": [
+"Daylight",
+"Tageslicht",
+"Sole",
+"Luz día",
+"Luz do dia"
+],
+"Nuageux": [
+"Cloudy",
+"Bewölkt",
+"Nuvoloso",
+"Nublado",
+"Nublado"
+],
+"Incandescent": [
+"Incandescent",
+"Glühlampe",
+"Incandescenza",
+"Incandescente",
+"Incandescente"
+],
+"Flash": [
+"Flash",
+"Blitz",
+"Flash",
+"Flash",
+"Flash"
+],
+"Style": [
+"Style",
+"Stil",
+"Stile",
+"Estilo",
+"Estilo"
+],
+"Standard": [
+"Standard",
+"Standard",
+"Standard",
+"Estándar",
+"Padrão"
+],
+"Éclatant": [
+"Vivid",
+"Lebhaft",
+"Vivido",
+"Vívido",
+"Vívido"
+],
+"Naturel": [
+"Natural",
+"Natürlich",
+"Naturale",
+"Natural",
+"Natural"
+],
+"Plat": [
+"Flat",
+"Flach",
+"Piatto",
+"Plano",
+"Plano"
+],
+"Paysage": [
+"Landscape",
+"Landschaft",
+"Paesaggio",
+"Paisaje",
+"Paisagem"
+],
+"Portrait": [
+"Portrait",
+"Porträt",
+"Ritratto",
+"Retrato",
+"Retrato"
+],
+"Monochrome": [
+"Monochrome",
+"Monochrom",
+"Monocromatico",
+"Monocromo",
+"Monocromático"
+],
+"Suivi": [
+"Tracking",
+"Verfolgung",
+"Inseguimento",
+"Seguimiento",
+"Seguimento"
+],
+"225 zones": [
+"225-area",
+"225 Felder",
+"225 aree",
+"225 áreas",
+"225 áreas"
+],
+"Zone": [
+"Zone",
+"Zone",
+"Zona",
+"Zona",
+"Zona"
+],
+"1 zone": [
+"1-area",
+"1 Feld",
+"1 area",
+"1 área",
+"1 área"
+],
+"Précis": [
+"Pinpoint",
+"Punkt",
+"Punto",
+"Precisión",
+"Precisão"
+],
+"RAW + Fine": [
+"RAW + Fine",
+"RAW + Fein",
+"RAW + Fine",
+"RAW + Fina",
+"RAW + Fina"
+],
+"RAW + Standard": [
+"RAW + Standard",
+"RAW + Standard",
+"RAW + Standard",
+"RAW + Estándar",
+"RAW + Padrão"
+],
+"Fine": [
+"Fine",
+"Fein",
+"Fine",
+"Fina",
+"Fina"
+],
+"Rafale": [
+"Burst",
+"Serienbild",
+"Raffica",
+"Ráfaga",
+"Disparo contínuo"
+],
+"Retardateur": [
+"Self-timer",
+"Selbstauslöser",
+"Autoscatto",
+"Autodisparador",
+"Temporizador"
+],
+"Stabilisation": [
+"Stabilisation",
+"Stabilisator",
+"Stabilizzatore",
+"Estabilizador",
+"Estabilização"
+],
+"Silencieux": [
+"Silent",
+"Lautlos",
+"Silenzioso",
+"Silencioso",
+"Silencioso"
+],
+"Luminosité": [
+"Brightness",
+"Helligkeit",
+"Luminosità",
+"Brillo",
+"Brilho"
+],
+"Exposition": [
+"Exposure",
+"Belichtung",
+"Esposizione",
+"Exposición",
+"Exposição"
+],
+"Contraste": [
+"Contrast",
+"Kontrast",
+"Contrasto",
+"Contraste",
+"Contraste"
+],
+"Saturation": [
+"Saturation",
+"Sättigung",
+"Saturazione",
+"Saturación",
+"Saturação"
+],
+"Ambiance": [
+"Ambience",
+"Stimmung",
+"Atmosfera",
+"Ambiente",
+"Ambiente"
+],
+"Ombres": [
+"Shadows",
+"Tiefen",
+"Ombre",
+"Sombras",
+"Sombras"
+],
+"Chaleur": [
+"Warmth",
+"Wärme",
+"Calore",
+"Calidez",
+"Calor"
+],
+"Vibrance": [
+"Vibrance",
+"Dynamik",
+"Vividezza",
+"Intensidad",
+"Vibração"
+],
+"Noirs": [
+"Blacks",
+"Schwarz",
+"Neri",
+"Negros",
+"Pretos"
+],
+"Blancs": [
+"Whites",
+"Weiß",
+"Bianchi",
+"Blancos",
+"Brancos"
+],
+"Structure": [
+"Structure",
+"Struktur",
+"Struttura",
+"Estructura",
+"Estrutura"
+],
+"Netteté": [
+"Sharpness",
+"Schärfe",
+"Nitidezza",
+"Nitidez",
+"Nitidez"
+],
+"Température": [
+"Temperature",
+"Temperatur",
+"Temperatura",
+"Temperatura",
+"Temperatura"
+],
+"Teinte": [
+"Hue",
+"Farbton",
+"Tonalità",
+"Tono",
+"Matiz"
+],
+"Film": [
+"Film",
+"Film",
+"Pellicola",
+"Película",
+"Filme"
+],
+"Chaud": [
+"Warm",
+"Warm",
+"Caldo",
+"Cálido",
+"Quente"
+],
+"Froid": [
+"Cool",
+"Kühl",
+"Freddo",
+"Frío",
+"Frio"
+],
+"Délavé": [
+"Faded",
+"Verblasst",
+"Sbiadito",
+"Desvaído",
+"Desbotado"
+],
+"Vert": [
+"Green",
+"Grün",
+"Verde",
+"Verde",
+"Verde"
+],
+"Halo": [
+"Halo",
+"Halo",
+"Alone",
+"Halo",
+"Halo"
+],
+"Sépia": [
+"Sepia",
+"Sepia",
+"Seppia",
+"Sepia",
+"Sépia"
+],
+"Jaune": [
+"Yellow",
+"Gelb",
+"Giallo",
+"Amarillo",
+"Amarelo"
+],
+"Rose": [
+"Pink",
+"Rosa",
+"Rosa",
+"Rosa",
+"Rosa"
+],
+"Bleuté": [
+"Bluish",
+"Bläulich",
+"Bluastro",
+"Azulado",
+"Azulado"
+],
+"Sombre": [
+"Dark",
+"Dunkel",
+"Scuro",
+"Oscuro",
+"Escuro"
+],
+"Doux": [
+"Soft",
+"Weich",
+"Morbido",
+"Suave",
+"Suave"
+],
+"Accentué": [
+"Punchy",
+"Kräftig",
+"Accentuato",
+"Acentuado",
+"Acentuado"
+],
+"Matin": [
+"Morning",
+"Morgen",
+"Mattino",
+"Mañana",
+"Manhã"
+],
+"Ciné": [
+"Cine",
+"Kino",
+"Cine",
+"Cine",
+"Cine"
+],
+"Nuit": [
+"Night",
+"Nacht",
+"Notte",
+"Noche",
+"Noite"
+],
+"Rétro": [
+"Retro",
+"Retro",
+"Retrò",
+"Retro",
+"Retro"
+],
+"Détails": [
+"Details",
+"Details",
+"Dettagli",
+"Detalles",
+"Detalhes"
+],
+"Courbes": [
+"Curves",
+"Kurven",
+"Curve",
+"Curvas",
+"Curvas"
+],
+"Couleurs": [
+"Colours",
+"Farben",
+"Colori",
+"Colores",
+"Cores"
+],
+"Recadrer": [
+"Crop",
+"Zuschneiden",
+"Ritaglia",
+"Recortar",
+"Recortar"
+],
+"Recadrage": [
+"Crop",
+"Zuschnitt",
+"Ritaglio",
+"Recorte",
+"Recorte"
+],
+"Rotation": [
+"Rotation",
+"Drehung",
+"Rotazione",
+"Rotación",
+"Rotação"
+],
+"Perspective": [
+"Perspective",
+"Perspektive",
+"Prospettiva",
+"Perspectiva",
+"Perspetiva"
+],
+"Agrandir": [
+"Expand",
+"Erweitern",
+"Amplia",
+"Ampliar",
+"Ampliar"
+],
+"Sélectif": [
+"Selective",
+"Selektiv",
+"Selettivo",
+"Selectivo",
+"Seletivo"
+],
+"Pinceau": [
+"Brush",
+"Pinsel",
+"Pennello",
+"Pincel",
+"Pincel"
+],
+"Vignettage": [
+"Vignette",
+"Vignettierung",
+"Vignettatura",
+"Viñeta",
+"Vinheta"
+],
+"Texte": [
+"Text",
+"Text",
+"Testo",
+"Texto",
+"Texto"
+],
+"Cadres": [
+"Frames",
+"Rahmen",
+"Cornici",
+"Marcos",
+"Molduras"
+],
+"Cadre": [
+"Frame",
+"Rahmen",
+"Cornice",
+"Marco",
+"Moldura"
+],
+"Linéaire": [
+"Linear",
+"Linear",
+"Lineare",
+"Lineal",
+"Linear"
+],
+"Éclaircir": [
+"Lighten",
+"Aufhellen",
+"Schiarisci",
+"Aclarar",
+"Clarear"
+],
+"Assombrir": [
+"Darken",
+"Abdunkeln",
+"Scurisci",
+"Oscurecer",
+"Escurecer"
+],
+"Libre": [
+"Free",
+"Frei",
+"Libero",
+"Libre",
+"Livre"
+],
+"Original": [
+"Original",
+"Original",
+"Originale",
+"Original",
+"Original"
+],
+"Carré": [
+"Square",
+"Quadrat",
+"Quadrato",
+"Cuadrado",
+"Quadrado"
+],
+"Redresser": [
+"Straighten",
+"Ausrichten",
+"Raddrizza",
+"Enderezar",
+"Endireitar"
+],
+"Verticale": [
+"Vertical",
+"Vertikal",
+"Verticale",
+"Vertical",
+"Vertical"
+],
+"Horizontale": [
+"Horizontal",
+"Horizontal",
+"Orizzontale",
+"Horizontal",
+"Horizontal"
+],
+"Rayon": [
+"Radius",
+"Radius",
+"Raggio",
+"Radio",
+"Raio"
+],
+"Désactivé": [
+"Off",
+"Aus",
+"Disattivato",
+"Desactivado",
+"Desativado"
+],
+"Circulaire": [
+"Circular",
+"Kreisförmig",
+"Circolare",
+"Circular",
+"Circular"
+],
+"Flou": [
+"Blur",
+"Unschärfe",
+"Sfocatura",
+"Desenfoque",
+"Desfocagem"
+],
+"Transition": [
+"Feather",
+"Übergang",
+"Transizione",
+"Transición",
+"Transição"
+],
+"Angle": [
+"Angle",
+"Winkel",
+"Angolo",
+"Ángulo",
+"Ângulo"
+],
+"Gauche": [
+"Left",
+"Links",
+"Sinistra",
+"Izquierda",
+"Esquerda"
+],
+"Centre": [
+"Centre",
+"Mitte",
+"Centro",
+"Centro",
+"Centro"
+],
+"Droite": [
+"Right",
+"Rechts",
+"Destra",
+"Derecha",
+"Direita"
+],
+"Opacité": [
+"Opacity",
+"Deckkraft",
+"Opacità",
+"Opacidad",
+"Opacidade"
+],
+"Aucun": [
+"None",
+"Keiner",
+"Nessuna",
+"Ninguno",
+"Nenhuma"
+],
+"Simple": [
+"Simple",
+"Einfach",
+"Semplice",
+"Simple",
+"Simples"
+],
+"Arrondi": [
+"Rounded",
+"Abgerundet",
+"Arrotondata",
+"Redondeado",
+"Arredondada"
+],
+"Filet": [
+"Thin line",
+"Linie",
+"Filetto",
+"Filete",
+"Filete"
+],
+"Double": [
+"Double",
+"Doppelt",
+"Doppia",
+"Doble",
+"Dupla"
+],
+"Pellicule": [
+"Film strip",
+"Filmstreifen",
+"Pellicola",
+"Película",
+"Película"
+],
+"Épaisseur": [
+"Thickness",
+"Stärke",
+"Spessore",
+"Grosor",
+"Espessura"
+],
+"Écran": [
+"Screen",
+"Negativ multiplizieren",
+"Scherma",
+"Trama",
+"Ecrã"
+],
+"Multiplier": [
+"Multiply",
+"Multiplizieren",
+"Moltiplica",
+"Multiplicar",
+"Multiplicar"
+],
+"Incrustation": [
+"Overlay",
+"Ineinanderkopieren",
+"Sovrapponi",
+"Superponer",
+"Sobreposição"
+],
+"Léger, s'ouvre partout": [
+"Light, opens anywhere",
+"Leicht, öffnet sich überall",
+"Leggero, si apre ovunque",
+"Ligero, se abre en todas partes",
+"Leve, abre em todo o lado"
+],
+"Sans perte": [
+"Lossless",
+"Verlustfrei",
+"Senza perdita",
+"Sin pérdida",
+"Sem perdas"
+],
+"Très léger, web": [
+"Very light, web",
+"Sehr leicht, Web",
+"Leggerissimo, web",
+"Muy ligero, web",
+"Muito leve, web"
+],
+"Qualité max, iPhone": [
+"Max quality, iPhone",
+"Maximale Qualität, iPhone",
+"Qualità massima, iPhone",
+"Calidad máxima, iPhone",
+"Qualidade máxima, iPhone"
+],
+"Impression, pro": [
+"Printing, pro",
+"Druck, Profi",
+"Stampa, pro",
+"Impresión, profesional",
+"Impressão, profissional"
+],
+"À imprimer, envoyer": [
+"To print or send",
+"Zum Drucken, Versenden",
+"Da stampare, inviare",
+"Para imprimir, enviar",
+"Para imprimir, enviar"
+],
+"infos conservées": [
+"info kept",
+"Infos behalten",
+"info conservate",
+"información conservada",
+"informações mantidas"
+],
+"sans GPS": [
+"no GPS",
+"ohne GPS",
+"senza GPS",
+"sin GPS",
+"sem GPS"
+],
+"sans infos": [
+"no info",
+"ohne Infos",
+"senza info",
+"sin información",
+"sem informações"
+],
+"Rouges": [
+"Reds",
+"Rottöne",
+"Rossi",
+"Rojos",
+"Vermelhos"
+],
+"Oranges": [
+"Oranges",
+"Orangetöne",
+"Arancioni",
+"Naranjas",
+"Laranjas"
+],
+"Jaunes": [
+"Yellows",
+"Gelbtöne",
+"Gialli",
+"Amarillos",
+"Amarelos"
+],
+"Verts": [
+"Greens",
+"Grüntöne",
+"Verdi",
+"Verdes",
+"Verdes"
+],
+"Turquoises": [
+"Aquas",
+"Türkistöne",
+"Turchesi",
+"Turquesas",
+"Turquesas"
+],
+"Bleus": [
+"Blues",
+"Blautöne",
+"Blu",
+"Azules",
+"Azuis"
+],
+"Violets": [
+"Purples",
+"Violetttöne",
+"Viola",
+"Violetas",
+"Violetas"
+],
+"Magentas": [
+"Magentas",
+"Magentatöne",
+"Magenta",
+"Magentas",
+"Magentas"
+],
+"<b>LensForge parle six langues</b> : français, English, Deutsch, Italiano, Español et Português. La langue se choisit à l'installation et dans Paramètres → Apparence (par défaut, celle de Windows).": [
+"<b>LensForge speaks six languages</b>: français, English, Deutsch, Italiano, Español and Português. The language is chosen during installation and in Settings → Appearance (by default, the Windows language).",
+"<b>LensForge spricht sechs Sprachen</b>: français, English, Deutsch, Italiano, Español und Português. Die Sprache wählst du bei der Installation und unter Einstellungen → Darstellung (standardmäßig die von Windows).",
+"<b>LensForge parla sei lingue</b>: français, English, Deutsch, Italiano, Español e Português. La lingua si sceglie all'installazione e in Impostazioni → Aspetto (di default, quella di Windows).",
+"<b>LensForge habla seis idiomas</b>: français, English, Deutsch, Italiano, Español y Português. El idioma se elige al instalar y en Preferencias → Apariencia (por defecto, el de Windows).",
+"<b>O LensForge fala seis idiomas</b>: français, English, Deutsch, Italiano, Español e Português. O idioma escolhe-se na instalação e em Preferências → Aspeto (por predefinição, o do Windows)."
+],
+"<b>Connexion plus simple</b> : chaque caméra trouvée a son bouton « Connecter », et LensForge se connecte tout seul quand il n'en trouve qu'une.": [
+"<b>Simpler connection</b>: each camera found has its own “Connect” button, and LensForge connects by itself when it finds only one.",
+"<b>Einfachere Verbindung</b>: Jede gefundene Kamera hat ihre eigene Schaltfläche „Verbinden“, und LensForge verbindet sich von selbst, wenn es nur eine findet.",
+"<b>Connessione più semplice</b>: ogni fotocamera trovata ha il suo pulsante «Connetti», e LensForge si connette da solo quando ne trova una sola.",
+"<b>Conexión más sencilla</b>: cada cámara encontrada tiene su botón «Conectar», y LensForge se conecta solo cuando encuentra solo una.",
+"<b>Ligação mais simples</b>: cada câmara encontrada tem o seu botão «Ligar», e o LensForge liga-se sozinho quando só encontra uma."
+],
+"L'état en haut de la fenêtre est toujours juste (« Connectée », « Direct sans connexion »…) et un clic dessus ouvre la page Connexion.": [
+"The status at the top of the window is always right (“Connected”, “Live view without pairing”…) and clicking it opens the Connection page.",
+"Der Status oben im Fenster stimmt immer („Verbunden“, „Live-Bild ohne Verbindung“…) und ein Klick darauf öffnet die Seite Verbindung.",
+"Lo stato in alto nella finestra è sempre corretto («Connessa», «Live view senza connessione»…) e un clic su di esso apre la pagina Connessione.",
+"El estado en la parte superior de la ventana siempre es correcto («Conectada», «Vista en directo sin conexión»…) y un clic en él abre la página Conexión.",
+"O estado no topo da janela está sempre certo («Ligada», «Visualização em direto sem ligação»…) e um clique nele abre a página Ligação."
+],
+"<b>Direct plus fluide</b> : les images sont décodées en arrière-plan et affichées au rythme de l'écran, sans les saccades de chaque seconde.": [
+"<b>Smoother live view</b>: images are decoded in the background and shown in step with the screen, without the stutter every second.",
+"<b>Flüssigeres Live-Bild</b>: Die Bilder werden im Hintergrund dekodiert und im Takt des Bildschirms angezeigt, ohne das Ruckeln jede Sekunde.",
+"<b>Live view più fluido</b>: le immagini vengono decodificate in background e mostrate al ritmo dello schermo, senza gli scatti di ogni secondo.",
+"<b>Vista en directo más fluida</b>: las imágenes se decodifican en segundo plano y se muestran al ritmo de la pantalla, sin los tirones de cada segundo.",
+"<b>Visualização em direto mais fluida</b>: as imagens são descodificadas em segundo plano e mostradas ao ritmo do ecrã, sem os soluços de cada segundo."
+],
+"LensForge demande à la caméra la meilleure qualité possible en Wi-Fi (640 × 360) et passe tout seul en 320 × 184 si le Wi-Fi faiblit. Le menu « Qualité du direct » est plus clair : Automatique, Haute ou Légère.": [
+"LensForge asks the camera for the best possible quality over Wi-Fi (640 × 360) and switches to 320 × 184 by itself if the Wi-Fi weakens. The “Live view quality” menu is clearer: Automatic, High or Light.",
+"LensForge fordert von der Kamera die bestmögliche Qualität über WLAN an (640 × 360) und wechselt von selbst auf 320 × 184, wenn das WLAN schwächer wird. Das Menü „Live-Bild-Qualität“ ist klarer: Automatisch, Hoch oder Leicht.",
+"LensForge chiede alla fotocamera la migliore qualità possibile in Wi-Fi (640 × 360) e passa da solo a 320 × 184 se il Wi-Fi si indebolisce. Il menu «Qualità del live view» è più chiaro: Automatica, Alta o Leggera.",
+"LensForge pide a la cámara la mejor calidad posible por Wi-Fi (640 × 360) y pasa solo a 320 × 184 si el Wi-Fi se debilita. El menú «Calidad de la vista en directo» es más claro: Automática, Alta o Ligera.",
+"O LensForge pede à câmara a melhor qualidade possível em Wi-Fi (640 × 360) e passa sozinho para 320 × 184 se o Wi-Fi enfraquecer. O menu «Qualidade da visualização em direto» é mais claro: Automática, Alta ou Leve."
+],
+"<b>Mises à jour en un clic</b> : LensForge te prévient quand une nouvelle version sort (message et petit son), puis la télécharge et l'installe tout seul. Réglable dans Paramètres → Démarrage et connexion.": [
+"<b>One-click updates</b>: LensForge lets you know when a new version comes out (message and a little sound), then downloads and installs it by itself. Adjustable in Settings → Startup and connection.",
+"<b>Updates mit einem Klick</b>: LensForge sagt dir Bescheid, wenn eine neue Version erscheint (Meldung und kleiner Ton), lädt sie dann herunter und installiert sie von selbst. Einstellbar unter Einstellungen → Start und Verbindung.",
+"<b>Aggiornamenti in un clic</b>: LensForge ti avvisa quando esce una nuova versione (messaggio e piccolo suono), poi la scarica e la installa da solo. Regolabile in Impostazioni → Avvio e connessione.",
+"<b>Actualizaciones en un clic</b>: LensForge te avisa cuando sale una nueva versión (mensaje y pequeño sonido), y luego la descarga y la instala solo. Ajustable en Preferencias → Inicio y conexión.",
+"<b>Atualizações com um clique</b>: o LensForge avisa-te quando sai uma nova versão (mensagem e pequeno som) e depois transfere-a e instala-a sozinho. Ajustável em Preferências → Arranque e ligação."
+],
+"<b>Petits sons</b> : caméra trouvée ou connectée, nouvelle version disponible, fin d'un calcul LensFocus. Chacun se coupe dans Paramètres → Sons et confort.": [
+"<b>Little sounds</b>: camera found or connected, new version available, end of a LensFocus calculation. Each one can be turned off in Settings → Sounds and comfort.",
+"<b>Kleine Töne</b>: Kamera gefunden oder verbunden, neue Version verfügbar, Ende einer LensFocus-Berechnung. Jeder lässt sich unter Einstellungen → Töne und Komfort ausschalten.",
+"<b>Piccoli suoni</b>: fotocamera trovata o connessa, nuova versione disponibile, fine di un calcolo LensFocus. Ognuno si disattiva in Impostazioni → Suoni e comfort.",
+"<b>Pequeños sonidos</b>: cámara encontrada o conectada, nueva versión disponible, fin de un cálculo de LensFocus. Cada uno se desactiva en Preferencias → Sonidos y comodidad.",
+"<b>Pequenos sons</b>: câmara encontrada ou ligada, nova versão disponível, fim de um cálculo do LensFocus. Cada um desliga-se em Preferências → Sons e conforto."
+],
+"<b>TimFocus devient LensFocus</b>.": [
+"<b>TimFocus becomes LensFocus</b>.",
+"<b>Aus TimFocus wird LensFocus</b>.",
+"<b>TimFocus diventa LensFocus</b>.",
+"<b>TimFocus pasa a llamarse LensFocus</b>.",
+"<b>O TimFocus passa a chamar-se LensFocus</b>."
+],
+"<b>Correction</b> : lancer l'installateur pendant que LensForge était ouvert pouvait donner un écran noir. L'installateur ferme maintenant l'ancienne version proprement, et la fenêtre se recharge toute seule si l'affichage tarde.": [
+"<b>Fix</b>: running the installer while LensForge was open could give a black screen. The installer now closes the old version properly, and the window reloads by itself if the display is slow to appear.",
+"<b>Korrektur</b>: Das Starten des Installationsprogramms bei geöffnetem LensForge konnte einen schwarzen Bildschirm verursachen. Das Installationsprogramm schließt die alte Version jetzt sauber, und das Fenster lädt sich von selbst neu, wenn die Anzeige auf sich warten lässt.",
+"<b>Correzione</b>: avviare il programma di installazione mentre LensForge era aperto poteva dare uno schermo nero. Ora il programma di installazione chiude correttamente la vecchia versione, e la finestra si ricarica da sola se la visualizzazione tarda.",
+"<b>Corrección</b>: abrir el instalador mientras LensForge estaba abierto podía dar una pantalla negra. Ahora el instalador cierra correctamente la versión anterior, y la ventana se recarga sola si la imagen tarda en aparecer.",
+"<b>Correção</b>: abrir o instalador enquanto o LensForge estava aberto podia dar um ecrã preto. Agora o instalador fecha corretamente a versão antiga, e a janela recarrega-se sozinha se a imagem demorar."
+],
+"Ouvrir LensForge alors qu'il est déjà ouvert affiche la fenêtre existante au lieu d'en lancer une deuxième.": [
+"Opening LensForge when it's already open shows the existing window instead of starting a second one.",
+"Wird LensForge geöffnet, obwohl es bereits läuft, erscheint das vorhandene Fenster, statt ein zweites zu starten.",
+"Aprire LensForge quando è già aperto mostra la finestra esistente invece di avviarne una seconda.",
+"Abrir LensForge cuando ya está abierto muestra la ventana existente en lugar de abrir una segunda.",
+"Abrir o LensForge quando já está aberto mostra a janela existente em vez de abrir uma segunda."
+],
+"Fautes corrigées, par exemple « Trouvée sur le réseau ».": [
+"Typos fixed, for example “Found on the network”.",
+"Tippfehler korrigiert, zum Beispiel „Im Netzwerk gefunden“.",
+"Errori di battitura corretti, per esempio «Trovata sulla rete».",
+"Erratas corregidas, por ejemplo «Encontrada en la red».",
+"Gralhas corrigidas, por exemplo «Encontrada na rede»."
+],
+"RVB": [
+"RGB",
+"RGB",
+"RGB",
+"RGB",
+"RGB"
+],
+"Rouge": [
+"Red",
+"Rot",
+"Rosso",
+"Rojo",
+"Vermelho"
+],
+"Bleu": [
+"Blue",
+"Blau",
+"Blu",
+"Azul",
+"Azul"
+],
+"Force": [
+"Strength",
+"Stärke",
+"Intensità",
+"Intensidad",
+"Intensidade"
+],
+"Grain": [
+"Grain",
+"Korn",
+"Grana",
+"Grano",
+"Grão"
+],
+"Décalage": [
+"Shift",
+"Versatz",
+"Spostamento",
+"Desplazamiento",
+"Desvio"
+],
+"Rayures": [
+"Scratches",
+"Kratzer",
+"Graffi",
+"Arañazos",
+"Riscos"
+],
+"Lueur": [
+"Glow",
+"Leuchten",
+"Bagliore",
+"Resplandor",
+"Brilho suave"
+],
+"Aucun résultat": [
+"No results",
+"Keine Ergebnisse",
+"Nessun risultato",
+"Sin resultados",
+"Sem resultados"
+],
+"quelques secondes": [
+"a few seconds",
+"ein paar Sekunden",
+"qualche secondo",
+"unos segundos",
+"alguns segundos"
+],
+"Désinstallation": [
+"Uninstall",
+"Deinstallation",
+"Disinstallazione",
+"Desinstalación",
+"Desinstalação"
+],
+"Désinstaller": [
+"Uninstall",
+"Deinstallieren",
+"Disinstalla",
+"Desinstalar",
+"Desinstalar"
+],
+"Réinstaller": [
+"Reinstall",
+"Neu installieren",
+"Reinstalla",
+"Reinstalar",
+"Reinstalar"
+],
+"Suppression": [
+"Removal",
+"Entfernen",
+"Rimozione",
+"Eliminación",
+"Remoção"
+],
+"terminé": [
+"done",
+"fertig",
+"finito",
+"terminado",
+"concluído"
+],
+"Fermer": [
+"Close",
+"Schließen",
+"Chiudi",
+"Cerrar",
+"Fechar"
+],
+"Merci de l'avoir utilisé. Tes photos sont toujours dans Images\\LensForge.": [
+"Thanks for using it. Your photos are still in Pictures\\LensForge.",
+"Danke, dass du es benutzt hast. Deine Fotos sind weiterhin in Bilder\\LensForge.",
+"Grazie per averlo usato. Le tue foto sono ancora in Immagini\\LensForge.",
+"Gracias por haberlo usado. Tus fotos siguen en Imágenes\\LensForge.",
+"Obrigado por o teres usado. As tuas fotos continuam em Imagens\\LensForge."
+],
+"Recommencer": [
+"Start again",
+"Erneut beginnen",
+"Ricomincia",
+"Volver a empezar",
+"Recomeçar"
+],
+"Réessayer": [
+"Try again",
+"Erneut versuchen",
+"Riprova",
+"Reintentar",
+"Tentar de novo"
+],
+"Copie des fichiers": [
+"Copying files",
+"Dateien kopieren",
+"Copia dei file",
+"Copia de archivos",
+"Cópia dos ficheiros"
+]
+}

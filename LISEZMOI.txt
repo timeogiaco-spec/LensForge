@@ -16,7 +16,7 @@ Il sert a :
     redressement automatiques, effacer un objet ou une personne, effet de
     focus, filtres (HDR, film, noir et blanc...), texte, cadres, puis export
     en JPEG, PNG, WebP, HEIF, TIFF ou PDF en gardant les infos de l'appareil ;
-  - TimFocus : empiler une serie de photos prises a des mises au point
+  - LensFocus : empiler une serie de photos prises a des mises au point
     differentes pour obtenir une image nette de l'avant a l'arriere (macro).
 
 Les photos copiees, retouchees ou empilees vont dans :  Images\LensForge
@@ -88,8 +88,8 @@ Accepte pour les reseaux prives, sinon le retour video n'arrivera pas.
   "Carte SD / dossier".
 - Clic = ouvrir la photo (molette pour zoomer). Ctrl+clic ou la pastille ronde
   = selectionner. Maj+clic = selectionner une plage.
-- TimFocus : selectionne la serie (meme cadrage, mises au point
-  differentes), "Empiler avec TimFocus", puis "Lancer l'empilement".
+- LensFocus : selectionne la serie (meme cadrage, mises au point
+  differentes), "Empiler avec LensFocus", puis "Lancer l'empilement".
   Pour la prise de vue : trepied, bracketing de mise au point de la camera,
   exposition fixe. Les JPEG donnent le meilleur resultat.
   Profils : Rapide / Equilibre / Qualite max. Methodes : Profondeur

@@ -4,6 +4,19 @@
 
 Numéro de version : `X.Y.Z`. **Y** augmente à chaque ajout de fonctions, **Z** pour les petites corrections, **X** pour les grands changements.
 
+## 4.0.0 — 1er janvier 2027
+- **LensForge parle six langues** : français, English, Deutsch, Italiano, Español et Português. La langue se choisit à l'installation et dans Paramètres → Apparence (par défaut, celle de Windows).
+- **Connexion plus simple** : chaque caméra trouvée a son bouton « Connecter », et LensForge se connecte tout seul quand il n'en trouve qu'une.
+- L'état en haut de la fenêtre est toujours juste (« Connectée », « Direct sans connexion »…) et un clic dessus ouvre la page Connexion.
+- **Direct plus fluide** : les images sont décodées en arrière-plan et affichées au rythme de l'écran, sans les saccades de chaque seconde.
+- LensForge demande à la caméra la meilleure qualité possible en Wi-Fi (640 × 360) et passe tout seul en 320 × 184 si le Wi-Fi faiblit. Le menu « Qualité du direct » est plus clair : Automatique, Haute ou Légère.
+- **Mises à jour en un clic** : LensForge te prévient quand une nouvelle version sort (message et petit son), puis la télécharge et l'installe tout seul. Réglable dans Paramètres → Démarrage et connexion.
+- **Petits sons** : caméra trouvée ou connectée, nouvelle version disponible, fin d'un calcul LensFocus. Chacun se coupe dans Paramètres → Sons et confort.
+- **TimFocus devient LensFocus**.
+- **Correction** : lancer l'installateur pendant que LensForge était ouvert pouvait donner un écran noir. L'installateur ferme maintenant l'ancienne version proprement, et la fenêtre se recharge toute seule si l'affichage tarde.
+- Ouvrir LensForge alors qu'il est déjà ouvert affiche la fenêtre existante au lieu d'en lancer une deuxième.
+- Fautes corrigées, par exemple « Trouvée sur le réseau ».
+
 ## 3.9.1 — 1er janvier 2027
 - Accents corrigés dans les messages : « trouvée sur le réseau », « Wi-Fi de la caméra », « Qualité vidéo », « pas de réponse », « aperçu indisponible »…
 

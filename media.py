@@ -230,6 +230,9 @@ EXT_FORMAT = {".jpg": "jpeg", ".jpeg": "jpeg", ".png": "png", ".webp": "webp", "
               ".tif": "tiff", ".tiff": "tiff", ".pdf": "pdf", ".zip": "zip"}
 
 
+TR = lambda s: s   # noqa: E731 - traduction des boites Windows, remplacee par lumix_studio (langue choisie)
+
+
 def pick_save(name, folder=None, fmt="jpeg", formats=None):
     """Boite Windows « Enregistrer sous » (explorateur de fichiers). Renvoie le chemin choisi ou ""."""
     folder = folder if folder and os.path.isdir(folder) else PHOTOS_DIR
@@ -251,8 +254,8 @@ def pick_save(name, folder=None, fmt="jpeg", formats=None):
             "$d.Title = $env:LS_TITLE; $d.Filter = $env:LS_FILTER; $d.FilterIndex = [int]$env:LS_INDEX;"
             "$d.FileName = $env:LS_NAME; $d.InitialDirectory = $env:LS_DIR; $d.OverwritePrompt = $true; $d.AddExtension = $true;"
             "if ($d.ShowDialog($o) -eq 'OK') { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8; [Console]::Out.Write($d.FileName) }")
-        env = dict(os.environ, LS_TITLE="Enregistrer sous", LS_NAME=base + ext, LS_DIR=folder, LS_INDEX=str(idx + 1),
-                   LS_FILTER="|".join("%s (%s)|%s" % (lbl, pat.replace(";", ", "), pat) for _, lbl, pat in flt))
+        env = dict(os.environ, LS_TITLE=TR("Enregistrer sous"), LS_NAME=base + ext, LS_DIR=folder, LS_INDEX=str(idx + 1),
+                   LS_FILTER="|".join("%s (%s)|%s" % (TR(lbl), pat.replace(";", ", "), pat) for _, lbl, pat in flt))
         try:
             r = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-STA", "-ExecutionPolicy", "Bypass", "-Command", script],
                                env=env, capture_output=True, timeout=900, creationflags=0x08000000)

@@ -16,10 +16,11 @@ CARD_DIR = os.path.join(HERE, "demo_carte", "DCIM", "100_PANA")
 
 STATE = {
     "iso": "640", "shtrspeed": "1451/256", "focal": "1024/256", "whitebalance": "daylight",
-    "exposure": "0", "photostyle": "vlog", "focusmode": "mf", "afmode": "1area",
+    "exposure": "0", "photostyle": "vlog", "focusmode": "mf", "afmode": "1area", "liveviewsize": "qvga",
 }
 # Valeurs acceptees (la vraie camera arrondit les 1/3 de stop a sa facon)
 ACCEPT = {
+    "liveviewsize": {"qvga", "vga"},
     "iso": {"auto", "100", "125", "160", "200", "250", "320", "400", "500", "640", "800", "1000",
             "1250", "1600", "2000", "2500", "3200", "4000", "5000", "6400", "8000", "10000", "12800"},
     "shtrspeed": {"%d/256" % math.ceil(k * 256 / 3) for k in range(-15, 40)},
@@ -140,19 +141,46 @@ class FakeHandler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
 
+def _frames():
+    """Images du direct simule, en 640 x 360 (vga) et 320 x 184 (qvga), avec un repere qui bouge
+    (pour voir a l'oeil si le direct est fluide)."""
+    import io
+    from PIL import Image, ImageDraw
+    base = Image.open(FRAME_FILE).convert("RGB")
+    out = {}
+    for level, size in (("vga", (640, 360)), ("qvga", (320, 184))):
+        img0 = base.resize(size, Image.LANCZOS)
+        seq = []
+        for k in range(30):
+            img = img0.copy()
+            d = ImageDraw.Draw(img)
+            x = int((size[0] - 12) * (0.5 - 0.5 * math.cos(2 * math.pi * k / 30)))
+            d.rectangle((x, size[1] - 8, x + 12, size[1] - 2), fill=(230, 230, 230))
+            buf = io.BytesIO()
+            img.save(buf, "JPEG", quality=80)
+            seq.append(buf.getvalue())
+        out[level] = seq
+    return out
+
+
 def _stream_loop():
-    with open(FRAME_FILE, "rb") as f:
-        jpeg = f.read()
+    try:
+        frames = _frames()
+    except Exception:  # noqa - sans Pillow : image fixe
+        with open(FRAME_FILE, "rb") as f:
+            frames = {"vga": [f.read()], "qvga": [f.read()]}
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     header = b"\x00" * 32  # la vraie camera ajoute un en-tete avant l'image
-    nxt = time.time()
+    nxt, k = time.time(), 0
     while True:
         t = STREAM["target"]
         if t and time.time() < STREAM["until"]:
+            seq = frames.get(STATE.get("liveviewsize"), frames["vga"])
             try:
-                s.sendto(header + jpeg, t)
+                s.sendto(header + seq[k % len(seq)], t)
             except OSError:
                 pass
+            k += 1
         nxt += 1 / 30
         time.sleep(max(0, nxt - time.time()))
 

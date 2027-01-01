@@ -92,8 +92,10 @@ async function refreshStatus() {
     return;
   }
   $("#chipConn").classList.toggle("on", STATUS.connected);
-  $("#connText").textContent = STATUS.connected ? "Caméra connectée" : "Non connectée";
-  $("#chipHost").textContent = STATUS.host + (STATUS.demo ? " · démo" : "");
+  $("#connText").textContent = STATUS.connected ? "Caméra connectée" : STATUS.streaming ? "Direct sans connexion" : "Non connectée";
+  $("#chipConn").classList.toggle("link", !STATUS.connected);
+  $("#chipConn").title = STATUS.connected ? "" : "Aller à la page Connexion";
+  $("#chipHost").textContent = STATUS.host + (STATUS.demo ? " · " + I18N.t("démo") : "");
   if (STATUS.version) { $("#aboutVer").textContent = STATUS.version; $("#sideFoot").textContent = "version " + STATUS.version; }
   $("#demoBanner").classList.toggle("hidden", !STATUS.demo);
   if (!$("#hostInput").value) $("#hostInput").value = STATUS.host;
@@ -102,12 +104,21 @@ async function refreshStatus() {
   $("#chipBatt").classList.toggle("hidden", !showSt || !st.batt);
   $("#chipCard").classList.toggle("hidden", !showSt || !st.remaincapacity);
   $("span", $("#chipBatt")).textContent = st.batt ? batteryText(st.batt) : "";
-  $("span", $("#chipCard")).textContent = st.remaincapacity ? st.remaincapacity + " restants" : "";
+  $("span", $("#chipCard")).textContent = st.remaincapacity ? I18N.t("{0} restants", st.remaincapacity) : "";
   const rec = st.rec === "on";
   $("#chipRec").classList.toggle("hidden", !rec);
   $("#btnRec").classList.toggle("on", rec);
   $("#btnRec").textContent = rec ? "■ Stop" : "● REC";
-  $("#kvCam").textContent = STATUS.streaming ? `${STATUS.camera_fps} images/s` : "—";
+  $("#kvCam").textContent = STATUS.streaming ? I18N.t("{0} images/s", STATUS.camera_fps) : "—";
+  const li = STATUS.live || {};
+  $("#kvRate").textContent = STATUS.streaming && li.kbps ? (li.kbps >= 1024 ? I18N.t("{0} Mo/s", (li.kbps / 1024).toFixed(1)) : I18N.t("{0} ko/s", li.kbps)) : "—";
+  const note = $("#lvNote");
+  if (note) {
+    note.classList.toggle("warn-t", li.note === "wifi_weak");
+    note.textContent = li.note === "wifi_weak"
+      ? "Le Wi-Fi n'arrivait plus à suivre : direct passé en 320 × 184. Nouvel essai en 640 × 360 dans un moment."
+      : "En Wi-Fi, les Lumix envoient le direct en 640 × 360 au maximum.";
+  }
 }
 function batteryText(b) {
   const m = /^(\d+)\/(\d+)$/.exec(b);
@@ -186,7 +197,8 @@ class Dial {
     } else {
       this.el.classList.add("flash-bad");
       setTimeout(() => this.el.classList.remove("flash-bad"), 700);
-      toast(`${Catalog.def(this.type).label} : « ${opt.label} » refusé par la caméra${res.error ? " (" + res.error + ")" : ""}.`);
+      toast(res.error ? I18N.t("{0} : « {1} » refusé par la caméra ({2}).", I18N.t(Catalog.def(this.type).label), I18N.t(opt.label), res.error)
+                      : I18N.t("{0} : « {1} » refusé par la caméra.", I18N.t(Catalog.def(this.type).label), I18N.t(opt.label)));
       if (res.current) Hub.update(this.type, res.current); else this.render();
     }
     this.busy = false;
@@ -211,8 +223,9 @@ function buildDials() {
   for (const t of SUPPORTED.filter((t) => t !== "liveviewsize")) grid.appendChild(new Dial(t).el);
 }
 
-async function probe() {
-  toast("Détection des réglages de la caméra…");
+async function probe(quiet) {
+  quiet = quiet === true;      // probe(true) : sans messages (appelé aussi par les boutons, avec un événement)
+  if (!quiet) toast("Détection des réglages de la caméra…");
   const r = await api("/api/probe", {});
   const ok = r.settings.filter((s) => s.ok);
   SUPPORTED = ok.map((s) => s.type);
@@ -221,7 +234,7 @@ async function probe() {
   buildDials();
   const ko = r.settings.filter((s) => !s.ok).map((s) => s.type);
   $("#notRemote").textContent = ko.length ? "Non réglables en Wi-Fi sur ta caméra : " + ko.join(", ") : "";
-  toast(ok.length ? `${ok.length} réglages disponibles.` : "Aucun réglage lisible : la caméra est-elle connectée ?");
+  if (!quiet) toast(ok.length ? `${ok.length} réglages disponibles.` : "Aucun réglage lisible : la caméra est-elle connectée ?");
   return ok.length;
 }
 
@@ -236,7 +249,15 @@ async function refreshValues() {
   } catch (e) { /* ignore */ }
   refreshing = false;
 }
-setInterval(() => { if (currentPage === "control" || currentPage === "settings") refreshValues(); }, 5000);
+// Relecture des réglages : toutes les 5 s, mais seulement toutes les 20 s pendant le direct
+// (chaque question posée à la caméra ralentit un peu l'envoi des images).
+let lastValuesRead = 0;
+setInterval(() => {
+  if (currentPage !== "control" && currentPage !== "settings") return;
+  if (live.on && Date.now() - lastValuesRead < 20000) return;
+  lastValuesRead = Date.now();
+  refreshValues();
+}, 5000);
 
 $("#btnProbe2").onclick = probe;
 $("#btnRefresh").onclick = refreshValues;
@@ -248,10 +269,20 @@ $("#btnCmd").onclick = async () => {
 // ---------------------------------------------------------------------------
 // Connexion
 // ---------------------------------------------------------------------------
+// Nom lisible d'une caméra trouvée : « LUMIX S5D » plutôt que « DC-S5D »
+function camLabel(c) {
+  const m = c.model && window.Cameras ? Cameras.detect(c.model) : null;
+  return m ? m.name : c.model || "Lumix";
+}
+const FOUND_HOW = { camera_wifi: "Wi-Fi de la caméra", network: "Trouvée sur le réseau", demo: "Caméra de démonstration" };
+
 $("#btnDiscover").onclick = async () => {
-  const box = $("#discoverList");
-  box.innerHTML = '<div class="muted small">Recherche sur tout le réseau (environ 5 secondes)…</div>';
-  const list = await api("/api/discover", {});
+  const box = $("#discoverList"), btn = $("#btnDiscover");
+  btn.disabled = true;
+  box.innerHTML = '<div class="muted small searching"><span class="spin"></span>Recherche sur tout le réseau (environ 5 secondes)…</div>';
+  let list = [];
+  try { list = await api("/api/discover", {}); } catch (e) { list = []; }
+  btn.disabled = false;
   if (!list.length) {
     const ips = (STATUS.pc_ips || []).join(", ") || "aucune";
     box.innerHTML = `<div class="small bad-t">Aucune caméra trouvée.</div>
@@ -264,53 +295,100 @@ $("#btnDiscover").onclick = async () => {
       <div class="muted small">Adresse(s) du PC : ${esc(ips)} (sur le Wi-Fi de la caméra : 192.168.54.x).</div>`;
     return;
   }
+  Notify.play("camera");
   box.innerHTML = "";
   for (const c of list) {
     const d = document.createElement("div");
-    d.className = "item";
-    d.innerHTML = `<span class="grow"><b>${esc(c.model)}</b> <span class="muted small">${esc(c.name)}</span></span><span class="muted">${esc(c.ip)}</span>`;
-    d.onclick = async () => { $("#hostInput").value = c.ip; await setHost(c.ip); };
+    d.className = "item cam-found";
+    d.innerHTML = `<span class="cf-ic"><svg><use href="#i-cam"/></svg></span>
+      <span class="grow"><b>${esc(camLabel(c))}</b><span class="muted small cf-sub">${esc(I18N.t(FOUND_HOW[c.how] || FOUND_HOW.network))} · ${esc(c.ip)}</span></span>
+      <button class="primary small" data-a="connect">Connecter</button>`;
+    d.querySelector('[data-a="connect"]').onclick = async (ev) => { ev.stopPropagation(); await connectTo(c.ip); };
     box.appendChild(d);
   }
-  if (list.length === 1) { $("#hostInput").value = list[0].ip; await setHost(list[0].ip); }
+  if (list.length === 1) {   // une seule caméra : on s'y connecte tout de suite
+    msg($("#connectMsg"), "Caméra trouvée : connexion automatique…");
+    await connectTo(list[0].ip);
+  }
 };
+
+async function connectTo(ip) {
+  $("#hostInput").value = ip;
+  if (ip !== STATUS.host) { try { await api("/api/host", { host: ip }); } catch (e) { toast(e.message); return; } }
+  await doConnect();
+}
+
+// Connexion (appairage) : la caméra peut afficher une demande à accepter.
+let connecting = false;
+async function doConnect(quiet = false) {
+  if (connecting) return false;
+  connecting = true;
+  const m = $("#connectMsg");
+  if (!quiet) msg(m, "Connexion… (accepte la demande sur la caméra si elle apparaît)");
+  let r = {};
+  try { r = await api("/api/connect", {}); } catch (e) { r = {}; }
+  connecting = false;
+  await refreshStatus();
+  if (r.connected) {
+    msg(m, "Connectée.", true);
+    Notify.play("camera");
+    await afterConnect(r);
+    if (quiet) { toast("Caméra connectée : réglages, batterie et carte disponibles."); probe(true); }
+    else if (await probe()) showPage("control");
+    return true;
+  }
+  if (!quiet) {
+    const d = r.details || {};
+    msg(m, I18N.t("La caméra ne répond pas ({0}).\n• Vérifie le Wi-Fi et l'adresse.\n• Accepte la demande sur la caméra puis réessaie.\n• Ferme Lumix Sync sur le téléphone.",
+      (d.state && (d.state.error || d.state.result)) || I18N.t("pas de réponse")), false);
+  }
+  return false;
+}
+function quietConnect() { return doConnect(true); }
+
 async function afterConnect(r) {
   if (window.Devices) Devices.connected(r.device);
-  const lv = store.get("liveSize", "");
-  if (lv) api("/api/setting", { type: "liveviewsize", values: [lv] }).catch(() => {});
   if (r.device && r.device.liveLut !== undefined && r.device.liveLut !== "") setLiveLut(r.device.liveLut);
   if (store.get("autoLive", false) && !live.on) setTimeout(() => { if (!live.on) startLive(); }, 400);
 }
 async function setHost(h) {
-  try { await api("/api/host", { host: h }); toast("Adresse enregistrée : " + h); refreshStatus(); } catch (e) { toast(e.message); }
+  try { await api("/api/host", { host: h }); toast(I18N.t("Adresse enregistrée : {0}", h)); refreshStatus(); } catch (e) { toast(e.message); }
 }
+// la puce « Non connectée » en haut mène à la page Connexion
+$("#chipConn").onclick = () => { if (!STATUS.connected) showPage("connect"); };
 $("#btnHost").onclick = () => setHost($("#hostInput").value.trim());
 $("#btnProbe").onclick = probe;
-$("#btnConnect").onclick = async () => {
-  const m = $("#connectMsg");
-  msg(m, "Connexion… (accepte la demande sur la caméra si elle apparaît)");
-  const r = await api("/api/connect", {});
-  await refreshStatus();
-  if (r.connected) {
-    msg(m, "Connectée.", true);
-    await afterConnect(r);
-    if (await probe()) showPage("control");
-  } else {
-    const d = r.details || {};
-    msg(m, "La caméra ne répond pas (" + ((d.state && (d.state.error || d.state.result)) || "pas de réponse") + ").\n• Vérifie le Wi-Fi et l'adresse.\n• Accepte la demande sur la caméra puis réessaie.\n• Ferme Lumix Sync sur le téléphone.", false);
-  }
-};
+$("#btnConnect").onclick = () => doConnect();
 
 // ---------------------------------------------------------------------------
 // Controle : direct
 // ---------------------------------------------------------------------------
 const live = { view: new LutView($("#liveCanvas")), on: false, ctrl: null, latest: null, decoding: false, dirty: false,
-               shown: 0, t0: performance.now(), frameNo: 0, bitmap: null };
+               shown: 0, t0: performance.now(), frameNo: 0, bitmap: null, worker: null, histoT: 0, stats: null };
+
+// Le flux est lu et décodé dans un fil à part (live-worker.js) ; l'interface ne fait qu'afficher.
+function liveWorker() {
+  if (live.worker !== null) return live.worker;
+  try {
+    live.worker = new Worker("/web/live-worker.js");
+    live.worker.onmessage = (e) => {
+      const d = e.data || {};
+      if (d.bmp) {
+        if (!live.on) { d.bmp.close(); return; }
+        if (live.bitmap && live.dirty) live.bitmap.close();      // pas encore affichée : remplacée par la plus récente
+        live.bitmap = d.bmp;
+        live.dirty = true;
+      } else if (d.stats) live.stats = d.stats;
+    };
+    live.worker.onerror = () => { live.worker = false; };
+  } catch (e) { live.worker = false; }
+  return live.worker;
+}
 
 function setLiveUi(on) {
   live.on = on;
   $("#btnLiveToggle").textContent = on ? "■ Arrêter" : "▶ Démarrer";
-  $("#liveEmpty").classList.toggle("hidden", on && live.bitmap);
+  $("#liveEmpty").classList.toggle("hidden", on && !!live.hasImage);
 }
 
 async function startLive() {
@@ -319,13 +397,18 @@ async function startLive() {
   if (!r.ok) { toast("Direct impossible : " + r.error); return; }
   setLiveUi(true);
   $("#ovFps").textContent = "connexion…";
-  readLive();
+  const w = liveWorker();
+  if (w) w.postMessage({ cmd: "start" }); else readLive();
+  if (!STATUS.connected && !STATUS.demo) quietConnect();   // le direct marche sans appairage, mais pas les réglages
 }
 async function stopLive() {
+  if (live.worker) live.worker.postMessage({ cmd: "stop" });
   if (live.ctrl) live.ctrl.abort();
   await api("/api/stream/stop", {});
   setLiveUi(false);
+  if (live.bitmap) live.bitmap.close();
   live.bitmap = null;
+  live.hasImage = false;
   $("#liveEmpty").classList.remove("hidden");
   $("#ovFps").textContent = "—";
 }
@@ -376,17 +459,21 @@ function renderLoop() {
   if (live.dirty && live.bitmap) {
     live.dirty = false;
     live.view.setImage(live.bitmap);
+    live.bitmap.close();                 // l'image est dans la carte graphique : on libère la mémoire tout de suite
+    live.bitmap = null;
+    live.hasImage = true;
     live.shown++; live.frameNo++;
     $("#liveEmpty").classList.add("hidden");
-    if ($("#optHisto").checked && live.frameNo % 4 === 0) drawHisto();
+    const now = performance.now();
+    if ($("#optHisto").checked && now - live.histoT > 200) { live.histoT = now; drawHisto(); }
   }
   const dt = (performance.now() - live.t0) / 1000;
   if (dt >= 1) {
     const fps = live.shown / dt;
     if (live.on) {
       $("#ovFps").textContent = live.shown ? `${fps.toFixed(0)} i/s · ${live.view.canvas.width}×${live.view.canvas.height}` : "en attente d'images…";
-      $("#kvShow").textContent = `${fps.toFixed(0)} images/s`;
-      $("#kvSize").textContent = `${live.view.canvas.width} × ${live.view.canvas.height}`;
+      $("#kvShow").textContent = I18N.t("{0} images/s", fps.toFixed(0));
+      $("#kvSize").textContent = live.hasImage ? `${live.view.canvas.width} × ${live.view.canvas.height}` : "—";
     }
     live.shown = 0; live.t0 = performance.now();
   }
@@ -436,35 +523,30 @@ $("#zebraLevel").oninput = (e) => { live.view.zebraLevel = e.target.value / 100;
 $("#optGrid").onchange = (e) => { $("#gridOverlay").classList.toggle("hidden", !e.target.checked); store.set("grid", e.target.checked); };
 $("#optHisto").onchange = (e) => { $("#histo").classList.toggle("hidden", !e.target.checked); store.set("histo", e.target.checked); };
 
-$("#lvSize").onchange = async (e) => {
-  const v = e.target.value;
-  if (!v) return;
-  const r = await api("/api/setting", { type: "liveviewsize", values: [v] });
-  if (r.ok) {
-    toast("Qualité du direct changée. Redémarrage du direct…");
-    if (live.on) { await stopLive(); await startLive(); }
-  } else {
-    toast("Ta caméra n'accepte pas de changer la qualité du direct par Wi-Fi.");
-    e.target.value = "";
-  }
-};
+async function setLiveQuality(q) {
+  q = q || "auto";
+  store.set("liveQuality", q);
+  $("#lvSize").value = q;
+  const p = $("#pLiveSize"); if (p) p.value = q;
+  try { await api("/api/live/quality", { quality: q }); } catch (e) { /* le réglage sera appliqué au prochain direct */ }
+}
+$("#lvSize").onchange = (e) => setLiveQuality(e.target.value);
 
 $("#btnRec").onclick = async () => {
   const on = (STATUS.state || {}).rec === "on";
   const r = await api("/api/cmd", { mode: "camcmd", value: on ? "video_recstop" : "video_recstart" });
-  toast(r.result === "ok" ? (on ? "Enregistrement arrêté." : "Enregistrement lancé.") : "La caméra a refusé (" + (r.result || r.error) + ").");
+  toast(r.result === "ok" ? (on ? "Enregistrement arrêté." : "Enregistrement lancé.") : I18N.t("La caméra a refusé ({0}).", r.result || r.error));
   setTimeout(refreshStatus, 400);
 };
 $("#btnPhoto").onclick = async () => {
   const r = await api("/api/cmd", { mode: "camcmd", value: "capture" });
-  toast(r.result === "ok" ? "Photo prise." : "La caméra a refusé (" + (r.result || r.error) + ").");
+  toast(r.result === "ok" ? "Photo prise." : I18N.t("La caméra a refusé ({0}).", r.result || r.error));
 };
 $("#btnSnap").onclick = async () => {
-  if (!live.bitmap) { toast("Démarre le direct d'abord."); return; }
-  const c = document.createElement("canvas");
-  c.width = live.bitmap.width; c.height = live.bitmap.height;
-  c.getContext("2d").drawImage(live.bitmap, 0, 0);
-  editor.view.setImage(await createImageBitmap(c));
+  if (!live.on || !live.hasImage) { toast("Démarre le direct d'abord."); return; }
+  const r = await fetch("/api/frame", { cache: "no-store" });
+  if (r.status !== 200) { toast("Pas encore d'image du direct."); return; }
+  editor.view.setImage(await createImageBitmap(await r.blob()));
   showPage("editor");
   toast("Image envoyée à l'éditeur.");
 };
@@ -515,7 +597,7 @@ function renderPresets() {
         text = r.ok ? "Réglages envoyés." : "Refusés : " + bad.join(", ") + ".";
       }
       await setLiveLut(p.lut);
-      toast(`« ${p.name} » — ${text} LUT : ${p.lut || "aucune"}.${p.manual ? " À la main : " + p.manual : ""}`);
+      toast(I18N.t("« {0} » — {1} LUT : {2}.", p.name, I18N.t(text), p.lut || I18N.t("aucune")) + (p.manual ? " " + I18N.t("À la main : {0}", p.manual) : ""));
     };
     box.appendChild(card);
   }
@@ -527,7 +609,7 @@ $("#btnNewPreset").onclick = () => { PRESETS.push({ id: "p" + Date.now(), name: 
 // ---------------------------------------------------------------------------
 const SLIDERS = [
   ["exposure", "Exposition", -2, 2, 0.05], ["contrast", "Contraste", 0.6, 1.6, 0.01], ["saturation", "Saturation", 0, 1.8, 0.01],
-  ["temperature", "Température", -1, 1, 0.01], ["tint", "Teinte", -1, 1, 0.01], ["shadowsTeal", "Ombres bleu-vert", 0, 2, 0.01],
+  ["temperature", "Température", -1, 1, 0.01], ["tint", "Teinte (vert ↔ magenta)", -1, 1, 0.01], ["shadowsTeal", "Ombres bleu-vert", 0, 2, 0.01],
   ["highlightsWarm", "Hautes lumières chaudes", 0, 2, 0.01], ["fade", "Noirs délavés", 0, 0.15, 0.001], ["whites", "Niveau des blancs", 0.8, 1, 0.001],
 ];
 const editor = { view: new LutView($("#edCanvas")), params: Object.assign({}, LutMath.DEFAULTS), current: null, timer: null };
@@ -639,7 +721,7 @@ async function refreshDrives() {
   for (const dr of list) {
     const d = document.createElement("div");
     d.className = "item";
-    d.innerHTML = `<span class="grow"><b>${esc(dr.path)}</b> ${esc(dr.label)}</span><span class="muted small">${esc(dr.kind)}</span>`;
+    d.innerHTML = `<span class="grow"><b>${esc(dr.path)}</b> ${esc(dr.label)}</span><span class="muted small">${esc(I18N.t(dr.kind))}</span>`;
     d.onclick = () => { $$("#drives .item").forEach((x) => x.classList.remove("sel")); d.classList.add("sel"); $("#sdPath").value = dr.path; };
     box.appendChild(d);
   }
@@ -699,7 +781,9 @@ $("#fontSize").oninput = (e) => { store.set("fs", +e.target.value); applyLook();
   scheduleEditor();
   const ll = store.get("liveLut", "");
   if (ll) setLiveLut(ll);
-  const lvs = store.get("liveSize", ""); if (lvs) $("#lvSize").value = lvs;
+  // ancien réglage (3.x) : « VGA » ou « HD » → automatique (la caméra ne fait pas de HD en Wi-Fi)
+  if (store.get("liveSize", null) !== null) { if (store.get("liveSize") === "qvga") store.set("liveQuality", "qvga"); store.set("liveSize", null); }
+  $("#lvSize").value = store.get("liveQuality", "auto");
   const sp = store.get("startPage", "auto");
   const cam = window.Cameras && Cameras.current();
   const page = sp === "auto" ? (STATUS.connected ? "control" : cam && !Cameras.controllable(cam) ? "photos" : "connect") : sp === "last" ? store.get("lastPage", "connect") : sp;

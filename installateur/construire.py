@@ -220,6 +220,7 @@ def build(opts):
                "--icon", os.path.join(ROOT, "assets", "icon.ico"),
                *add_data(payload, "."), *add_data(os.path.join(HERE, "setup.html"), "."), *add_data(os.path.join(HERE, "ui.css"), "."),
                *add_data(os.path.join(ROOT, "assets", "icon.png"), "."),
+               *add_data(os.path.join(ROOT, "web", "i18n"), "i18n"), *add_data(os.path.join(ROOT, "web", "i18n.js"), "."),
                "--hidden-import", "webview", "--distpath", DIST, "--workpath", os.path.join(BUILD, "setup_work"), "--specpath", BUILD,
                os.path.join(HERE, "setup_lumix.py")]
         run(cmd, 76, 97, pyinstaller_parser())

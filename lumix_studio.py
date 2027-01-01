@@ -31,8 +31,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import exif
 import media
+import miseajour
 
-VERSION = "3.9.1"
+VERSION = "4.0.0"
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 FROZEN = bool(getattr(sys, "frozen", False))          # True dans le .exe (PyInstaller)
 RES_DIR = getattr(sys, "_MEIPASS", APP_DIR)            # fichiers fournis (interface, LUT d'origine, demo)
@@ -60,6 +61,9 @@ CHANGELOG_FILE = os.path.join(RES_DIR, "CHANGELOG.md")
 
 UI_PORT = 8765
 STREAM_PORT = 49152
+# En Wi-Fi, les Lumix envoient le direct en deux tailles seulement (S5, G9, GH5...) :
+LIVE_SIZES = {"vga": (640, 360), "qvga": (320, 184)}
+LIVE_RCVBUF = 8 * 1024 * 1024     # gros tampon UDP : celui de Windows est tout petit par defaut (images perdues)
 DEFAULT_CAMERA_IP = "192.168.54.1"  # IP de la camera quand elle cree son propre Wi-Fi
 
 # Reglages que l'on essaie de lire/ecrire. La camera repond "err_param" pour ceux
@@ -126,6 +130,23 @@ def local_ip_towards(host):
         return "127.0.0.1"
 
 
+def jpeg_size(data):
+    """(largeur, hauteur) d'un JPEG, en lisant seulement ses en-tetes (rapide)."""
+    i, n = 2, len(data)
+    while i + 9 < n:
+        if data[i] != 0xFF:
+            i += 1
+            continue
+        m = data[i + 1]
+        if m in (0xC0, 0xC1, 0xC2):
+            return (data[i + 7] << 8) | data[i + 8], (data[i + 5] << 8) | data[i + 6]
+        if m in (0xD8, 0x01, 0xFF) or 0xD0 <= m <= 0xD7:
+            i += 1 if m == 0xFF else 2
+            continue
+        i += 2 + ((data[i + 2] << 8) | data[i + 3])
+    return None
+
+
 def parse_xml(text):
     try:
         return ET.fromstring(text)
@@ -174,8 +195,60 @@ def save_prefs(changes):
     return prefs
 
 
+UI_LANGS = ("fr", "en", "de", "it", "es", "pt")
+
+
+def ui_language(accept=None):
+    """Langue de l'interface : choisie dans Parametres (ou a l'installation), sinon celle de Windows,
+    sinon l'anglais."""
+    lang = load_prefs().get("lang")
+    if lang in UI_LANGS:
+        return lang
+    cands = []
+    if os.name == "nt":
+        try:
+            import ctypes
+            import locale
+            cands.append(locale.windows_locale.get(ctypes.windll.kernel32.GetUserDefaultUILanguage(), ""))
+        except Exception:  # noqa
+            pass
+    cands += [p.split(";")[0].strip() for p in (accept or "").split(",")]
+    for c in cands:
+        c = (c or "").lower()[:2]
+        if c in UI_LANGS:
+            return c
+    return "en"
+
+
+_TR_CACHE = {}
+
+
+def tr(text):
+    """Traduit un texte affiche par Windows (boites « Enregistrer sous »...) dans la langue de l'interface."""
+    lang = ui_language()
+    if lang == "fr":
+        return text
+    d = _TR_CACHE.get(lang)
+    if d is None:
+        try:
+            with open(os.path.join(WEB_DIR, "i18n", lang + ".json"), "r", encoding="utf-8") as f:
+                d = json.load(f)
+        except (OSError, ValueError):
+            d = {}
+        _TR_CACHE[lang] = d
+    return d.get(text, text)
+
+
+media.TR = tr
+
+
 def apply_prefs(prefs):
     """Reglages qui agissent cote serveur."""
+    cam = STATE.get("camera") if "STATE" in globals() else None
+    if cam is not None:
+        q = prefs.get("liveQuality")
+        if q in ("auto", "vga", "qvga") and q != cam.live_quality:
+            cam.set_live_quality(q)
     d = prefs.get("photosDir")
     media.PHOTOS_DIR = d if isinstance(d, str) and d and os.path.isdir(d) else media.DEFAULT_PHOTOS_DIR
     if media.PHOTOS_DIR != media.DEFAULT_PHOTOS_DIR:
@@ -329,11 +402,61 @@ class Camera:
         self.frame_times = []
         self.frame_cond = threading.Condition()
         self._sock = None
+        self.frame_size = None              # (largeur, hauteur) des images recues
+        self.frame_bytes = []               # (heure, octets) pour le debit
+        self.live_quality = "auto"          # auto | vga | qvga (Parametres)
+        self.live_level = "vga"             # taille demandee a la camera en ce moment
+        self.live_note = ""                 # "wifi_weak" si le mode automatique a baisse la taille
+        self._slow_since = None
+        self._level_since = 0.0
 
     def camera_fps(self):
         now = time.time()
         recent = [t for t in self.frame_times if now - t < 2.0]
         return round(len(recent) / 2.0, 1)
+
+    def live_info(self):
+        now = time.time()
+        kb = sum(b for t, b in self.frame_bytes if now - t < 2.0) / 2.0 / 1024
+        w, h = self.frame_size or (0, 0)
+        return {"w": w, "h": h, "quality": self.live_quality, "level": self.live_level, "note": self.live_note,
+                "kbps": round(kb)}
+
+    def apply_live_level(self, level, restart=True):
+        """Demande une taille de direct a la camera (vga = 640 x 360, qvga = 320 x 184)."""
+        self.live_level = level
+        self._level_since = time.time()
+        self._slow_since = None
+        r = self.set_setting("liveviewsize", level)
+        if restart and self.stream_running:     # certaines Lumix ne changent de taille qu'en relancant le flux
+            self.cmd("startstream", value=str(STREAM_PORT), timeout=2)
+        return r
+
+    def set_live_quality(self, q):
+        q = q if q in ("auto", "vga", "qvga") else "auto"
+        self.live_quality = q
+        self.live_note = ""
+        if self.stream_running:
+            self.apply_live_level("qvga" if q == "qvga" else "vga")
+        return self.live_info()
+
+    def _auto_adapt(self):
+        """Mode automatique : 640 x 360 tant que le Wi-Fi suit ; si le direct s'effondre, 320 x 184,
+        puis nouvel essai en 640 x 360 un peu plus tard."""
+        if self.live_quality != "auto" or not self.stream_running:
+            return
+        now, fps = time.time(), self.camera_fps()
+        if self.live_level == "vga":
+            if 0 < fps < 10:
+                self._slow_since = self._slow_since or now
+                if now - self._slow_since > 10:
+                    self.apply_live_level("qvga")
+                    self.live_note = "wifi_weak"
+            else:
+                self._slow_since = None
+        elif now - self._level_since > 90 and fps >= 20:
+            self.apply_live_level("vga")
+            self.live_note = ""
 
     # --- HTTP vers cam.cgi ---
     def url(self, params):
@@ -428,11 +551,18 @@ class Camera:
         try:
             self._sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
             self._sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+            try:
+                self._sock.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, LIVE_RCVBUF)
+            except OSError:
+                pass
             self._sock.bind(("0.0.0.0", STREAM_PORT))
             self._sock.settimeout(1.0)
         except OSError as e:
             return {"ok": False, "error": "Port UDP %d indisponible : %s" % (STREAM_PORT, e)}
         self.cmd("camcmd", value="recmode")
+        self.frame_size = None
+        self.live_note = ""
+        self.apply_live_level("qvga" if self.live_quality == "qvga" else "vga", restart=False)
         r = self.cmd("startstream", value=str(STREAM_PORT))
         if not r["ok"]:
             self._sock.close()
@@ -460,16 +590,21 @@ class Camera:
                 continue
             except OSError:
                 break
-            start = data.find(b"\xff\xd8")
+            # [en-tete Panasonic][JPEG] : une image par paquet
+            start = data.find(b"\xff\xd8\xff")
             end = data.rfind(b"\xff\xd9")
             if start != -1 and end > start:
                 now = time.time()
+                frame = data[start:end + 2]
                 with self.frame_cond:
-                    self.frame = data[start:end + 2]
+                    self.frame = frame
                     self.frame_id += 1
                     self.frame_time = now
                     self.frame_times = [t for t in self.frame_times if now - t < 2.0] + [now]
+                    self.frame_bytes = [x for x in self.frame_bytes if now - x[0] < 2.0] + [(now, len(frame))]
                     self.frame_cond.notify_all()
+                if self.frame_id % 15 == 1:
+                    self.frame_size = jpeg_size(frame) or self.frame_size
 
     def monitor_loop(self):
         # Hors direct : lit l'etat (batterie, REC) toutes les 4 s quand la camera est connectee.
@@ -482,11 +617,17 @@ class Camera:
 
     def _keepalive_loop(self):
         # Sans "getstate" regulier, la camera coupe le flux au bout de quelques secondes.
+        # Peu de requetes pendant le direct : chaque requete HTTP ralentit un peu l'envoi des images.
+        last_state = 0.0
         while self.stream_running:
-            self.cmd("getstate", timeout=2)
-            if time.time() - self.frame_time > 6 and self.stream_running:
+            now = time.time()
+            if now - last_state >= 4:
+                last_state = now
+                self.cmd("getstate", timeout=2)
+            if now - self.frame_time > 2.5 and self.stream_running:     # flux arrete : on relance vite
                 self.cmd("startstream", value=str(STREAM_PORT), timeout=2)
-            time.sleep(3)
+            self._auto_adapt()
+            time.sleep(1)
 
 
 def discover(timeout=2.5):
@@ -525,8 +666,8 @@ def discover(timeout=2.5):
             if "panasonic" in blob or "lumix" in blob:
                 model = re.search(r"<modelName>([^<]+)</modelName>", desc)
                 name = re.search(r"<friendlyName>([^<]+)</friendlyName>", desc)
-                found[ip] = {"ip": ip, "model": model.group(1) if model else "Lumix",
-                             "name": name.group(1) if name else ""}
+                found[ip] = {"ip": ip, "model": model.group(1) if model else "",
+                             "name": name.group(1) if name else "", "how": "network"}
     except OSError:
         pass
     # Balayage de toutes les adresses du reseau du PC (+ l'IP par defaut de la camera)
@@ -548,9 +689,21 @@ def discover(timeout=2.5):
     with ThreadPoolExecutor(max_workers=96) as pool:
         results = list(pool.map(is_lumix, cand))
     for ip, ok in zip(cand, results):
-        if ok:
-            found.setdefault(ip, {"ip": ip, "model": "Lumix", "name": "Wi-Fi de la caméra" if ip == DEFAULT_CAMERA_IP else "trouvée sur le réseau"})
+        if ok and ip not in found:
+            info = camera_identity(ip)     # modele exact (ex. DC-S5D) lu dans la description DLNA de la camera
+            found[ip] = {"ip": ip, "model": info.get("model", ""), "name": info.get("name", ""),
+                         "how": "camera_wifi" if ip == DEFAULT_CAMERA_IP else "network"}
     return list(found.values())
+
+
+_PC_IPS = {"t": 0.0, "v": []}
+
+
+def pc_ips_cached():
+    """Adresses du PC, recalculees au plus toutes les 15 s (la recherche peut etre lente sous Windows)."""
+    if time.time() - _PC_IPS["t"] > 15:
+        _PC_IPS["v"], _PC_IPS["t"] = local_ipv4_addresses(), time.time()
+    return _PC_IPS["v"]
 
 
 def local_ipv4_addresses():
@@ -620,7 +773,7 @@ def list_drives():
     drives = []
     if os.name == "nt":
         import ctypes
-        kinds = {2: "amovible", 3: "disque", 4: "reseau", 5: "CD"}
+        kinds = {2: "amovible", 3: "disque", 4: "réseau", 5: "CD"}
         for letter in string.ascii_uppercase:
             root = "%s:\\" % letter
             if os.path.exists(root):
@@ -767,6 +920,11 @@ class Handler(BaseHTTPRequestHandler):
 
     def stream_live(self, cam):
         """Pousse chaque image des qu'elle arrive : [4 octets taille][JPEG], en continu."""
+        try:   # envoi immediat de chaque image (sans attendre d'en avoir plusieurs)
+            self.connection.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+            self.connection.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, 1 << 20)
+        except OSError:
+            pass
         self.send_response(200)
         self.send_header("Content-Type", "application/octet-stream")
         self.send_header("Cache-Control", "no-store")
@@ -800,6 +958,24 @@ class Handler(BaseHTTPRequestHandler):
                  ".svg": "image/svg+xml"}
         if path == "/":
             return self.send_file(os.path.join(WEB_DIR, "index.html"), types[".html"])
+        if path == "/web/lang.js":
+            lang = ui_language(self.headers.get("Accept-Language"))
+            data = "{}"
+            if lang != "fr":
+                try:
+                    with open(os.path.join(WEB_DIR, "i18n", lang + ".json"), "r", encoding="utf-8") as f:
+                        data = f.read()
+                except OSError:
+                    lang, data = "fr", "{}"
+            js = "window.I18N_LANG=%s;window.I18N_DICT=%s;" % (json.dumps(lang), data)
+            out = js.encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/javascript; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(out)))
+            self.end_headers()
+            self.wfile.write(out)
+            return
         if path.startswith("/web/"):
             fn = os.path.basename(path)
             return self.send_file(os.path.join(WEB_DIR, fn), types.get(os.path.splitext(fn)[1], "application/octet-stream"))
@@ -809,13 +985,18 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_file(os.path.join(LUT_DIR, fn), "text/plain; charset=utf-8")
             return self.send_json({"error": "type refusé"}, 400)
         if path == "/api/status":
+            STATE["ui_seen"] = time.time()
             return self.send_json({"host": cam.host, "connected": cam.connected, "demo": STATE["demo"], "version": VERSION,
                                    "streaming": cam.stream_running, "frame_id": cam.frame_id,
                                    "last_error": cam.last_error, "pc_ip": local_ip_towards(cam.host), "device": STATE.get("device"),
-                                   "pc_ips": local_ipv4_addresses(), "camera_fps": cam.camera_fps(),
+                                   "pc_ips": pc_ips_cached(), "camera_fps": cam.camera_fps(), "live": cam.live_info(),
                                    "state": cam.state})
         if path == "/api/live":
             return self.stream_live(cam)
+        if path == "/api/update":
+            up = STATE["updater"]
+            return self.send_json(dict(up.status(), download=up.progress(),
+                                       enabled=load_prefs().get("checkUpdates", True) is not False))
         if path == "/api/frame":
             if not cam.frame:
                 self.send_response(204)
@@ -933,9 +1114,13 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json({"ok": media.open_folder(body.get("path"))})
 
         if path == "/api/discover":
-            found = discover()
+            if STATE["demo"]:
+                found = [{"ip": cam.host, "model": "DC-S5D", "name": "Caméra de démonstration", "how": "demo"}]
+            else:
+                found = discover()
             for c in found:
-                DISCOVERED[c["ip"]] = {"model": c.get("model", ""), "name": c.get("name", "")}
+                if c.get("model"):
+                    DISCOVERED[c["ip"].split(":")[0]] = {"model": c.get("model", ""), "name": c.get("name", "")}
             return self.send_json(found)
         if path == "/api/host":
             host = (body.get("host") or "").strip()
@@ -1008,6 +1193,21 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json(cam.start_stream())
         if path == "/api/stream/stop":
             return self.send_json(cam.stop_stream())
+        if path == "/api/update/check":
+            return self.send_json(STATE["updater"].check())
+        if path == "/api/update/install":
+            return self.send_json(STATE["updater"].install(quit_app))
+        if path == "/api/open-url":
+            return self.send_json(miseajour.open_release_page(str(body.get("url") or "")))
+        if path == "/api/quit":           # une version plus recente de LensForge demande la place
+            threading.Timer(0.3, quit_app).start()
+            return self.send_json({"ok": True})
+        if path == "/api/show":           # LensForge relance alors qu'il est deja ouvert : on montre la fenetre
+            return self.send_json({"ok": show_window()})
+        if path == "/api/live/quality":
+            q = str(body.get("quality") or "auto")
+            save_prefs({"liveQuality": q})
+            return self.send_json(cam.set_live_quality(q))
 
         # presets
         if path == "/api/presets/save":
@@ -1119,7 +1319,7 @@ def pick_save_dialog(out_path, arg):
         root = tk.Tk()
         root.withdraw()
         root.attributes("-topmost", True)
-        path = filedialog.asksaveasfilename(title="Enregistrer sous", initialdir=o.get("dir"), initialfile=o.get("name"),
+        path = filedialog.asksaveasfilename(title=tr("Enregistrer sous"), initialdir=o.get("dir"), initialfile=o.get("name"),
                                             filetypes=[tuple(t) for t in o.get("types", [])] or None) or ""
         root.destroy()
     except Exception:  # noqa
@@ -1137,12 +1337,89 @@ def pick_folder_dialog(out_path):
         root = tk.Tk()
         root.withdraw()
         root.attributes("-topmost", True)
-        path = filedialog.askdirectory(title="Choisis la carte SD ou le dossier de photos") or ""
+        path = filedialog.askdirectory(title=tr("Choisis la carte SD ou le dossier de photos")) or ""
         root.destroy()
     except Exception:  # noqa - pas de tkinter : on renvoie vide
         path = ""
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(path)
+
+
+def quit_app():
+    """Ferme proprement LensForge (fenetre, direct, serveur)."""
+    cam = STATE.get("camera")
+    try:
+        if cam is not None and cam.stream_running:
+            cam.stop_stream()
+    except Exception:  # noqa
+        pass
+    w = STATE.get("window")
+    if w is not None:
+        try:
+            w.destroy()
+            return
+        except Exception:  # noqa
+            pass
+    os._exit(0)
+
+
+def show_window():
+    w = STATE.get("window")
+    if w is None:
+        return False
+    for fn in ("restore", "show"):
+        try:
+            getattr(w, fn)()
+        except Exception:  # noqa
+            pass
+    try:
+        w.on_top = True
+        time.sleep(0.2)
+        w.on_top = False
+    except Exception:  # noqa
+        pass
+    return True
+
+
+def other_instance():
+    """Un autre LensForge deja ouvert sur ce PC ? -> (port, version) ou None."""
+    for p in range(UI_PORT, UI_PORT + 4):
+        try:
+            with urllib.request.urlopen("http://127.0.0.1:%d/api/status" % p, timeout=0.6) as r:
+                data = json.loads(r.read(200000).decode("utf-8"))
+            if isinstance(data, dict) and "version" in data:
+                return p, str(data.get("version") or "0")
+        except (urllib.error.URLError, OSError, ValueError):
+            continue
+    return None
+
+
+def post_local(port, path):
+    try:
+        req = urllib.request.Request("http://127.0.0.1:%d%s" % (port, path), data=b"{}", method="POST",
+                                     headers={"X-Lumix-Studio": "1", "Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=2) as r:
+            return json.loads(r.read().decode("utf-8"))
+    except (urllib.error.URLError, OSError, ValueError):
+        return None
+
+
+def single_instance():
+    """True si ce lancement doit continuer. Meme version ou plus recente deja ouverte : on la montre et on
+    s'arrete ; version plus ancienne : on lui demande de se fermer (apres une mise a jour)."""
+    other = other_instance()
+    if not other:
+        return True
+    port, ver = other
+    if miseajour.vtuple(ver) >= miseajour.vtuple(VERSION):
+        post_local(port, "/api/show")
+        return False
+    post_local(port, "/api/quit")
+    for _ in range(30):
+        time.sleep(0.2)
+        if not other_instance():
+            break
+    return True
 
 
 def run_window(url, httpd, cam):
@@ -1152,11 +1429,27 @@ def run_window(url, httpd, cam):
     except ImportError:
         return False
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
-    webview.create_window("LensForge", url, width=1440, height=920, min_size=(980, 640))
+    window = webview.create_window("LensForge", url, width=1440, height=920, min_size=(980, 640),
+                                   background_color="#0e0f11")
+    STATE["window"] = window
+
+    def watchdog():
+        # Fenetre restee noire (page pas chargee) : on recharge l'interface, deux fois au plus.
+        t0 = time.time()
+        for delay in (7, 15):
+            while time.time() - t0 < delay:
+                time.sleep(0.5)
+                if STATE.get("ui_seen"):
+                    return
+            try:
+                window.load_url(url)
+            except Exception:  # noqa
+                return
+
     try:
-        webview.start(private_mode=False, storage_path=os.path.join(USER_DIR, "fenetre"))
+        webview.start(watchdog, private_mode=False, storage_path=os.path.join(USER_DIR, "fenetre"))
     except TypeError:          # anciennes versions de pywebview
-        webview.start()
+        webview.start(watchdog)
     if cam.stream_running:
         cam.stop_stream()
     httpd.shutdown()
@@ -1175,6 +1468,8 @@ def main():
             pick_folder_dialog(sys.argv[i + 1])
         return
     demo = "--demo" in sys.argv
+    if not demo and "--new-instance" not in sys.argv and not single_instance():
+        return
     media.load_export_dirs(os.path.join(USER_DIR, "dossiers.json"))
     apply_prefs(load_prefs())
     config = load_json(CONFIG_FILE, {})
@@ -1183,13 +1478,17 @@ def main():
         port = fake_camera.start()
         config = dict(config, camera_host="127.0.0.1:%d" % port)
     cam = Camera(config)
+    lq = load_prefs().get("liveQuality")
+    cam.live_quality = lq if lq in ("auto", "vga", "qvga") else "auto"
     dn = load_prefs().get("deviceName")
     if isinstance(dn, str) and safe_name(dn, 20):
         cam.device_name = safe_name(dn, 20)
     if not demo:
         save_json(CONFIG_FILE, config)
-    STATE.update(camera=cam, config=config, demo=demo)
+    STATE.update(camera=cam, config=config, demo=demo, updater=miseajour.Updater(VERSION, FROZEN))
     threading.Thread(target=cam.monitor_loop, daemon=True).start()
+    threading.Thread(target=STATE["updater"].loop, args=(lambda: load_prefs().get("checkUpdates", True) is not False,),
+                     daemon=True).start()
 
     port = UI_PORT
     for p in range(UI_PORT, UI_PORT + 20):

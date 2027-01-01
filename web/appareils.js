@@ -4,18 +4,18 @@
 const DEV_COLORS = ["#e8b931", "#ff6b3d", "#ef4f7a", "#9b7bff", "#3d9bff", "#2fd1c5", "#4fd16b", "#d9dde2"];
 
 function relTime(iso) {
-  if (!iso) return "jamais";
-  const t = new Date(iso), s = (Date.now() - t.getTime()) / 1000;
-  const hm = t.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
-  if (s < 60) return "à l'instant";
-  if (s < 3600) return `il y a ${Math.round(s / 60)} min`;
+  if (!iso) return t("jamais");
+  const when = new Date(iso), sec = (Date.now() - when.getTime()) / 1000, loc = I18N.locale;
+  const hm = when.toLocaleTimeString(loc, { hour: "2-digit", minute: "2-digit" });
+  if (sec < 60) return t("à l'instant");
+  if (sec < 3600) return t("il y a {0} min", Math.round(sec / 60));
   const today = new Date(); today.setHours(0, 0, 0, 0);
-  const day = new Date(t); day.setHours(0, 0, 0, 0);
+  const day = new Date(when); day.setHours(0, 0, 0, 0);
   const days = Math.round((today - day) / 86400000);
-  if (days === 0) return `aujourd'hui à ${hm}`;
-  if (days === 1) return `hier à ${hm}`;
-  if (days < 7) return `il y a ${days} jours`;
-  return "le " + t.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: t.getFullYear() === today.getFullYear() ? undefined : "numeric" });
+  if (days === 0) return t("aujourd'hui à {0}", hm);
+  if (days === 1) return t("hier à {0}", hm);
+  if (days < 7) return t("il y a {0} jours", days);
+  return t("le {0}", when.toLocaleDateString(loc, { day: "numeric", month: "long", year: when.getFullYear() === today.getFullYear() ? undefined : "numeric" }));
 }
 
 const Devices = {
@@ -36,7 +36,7 @@ const Devices = {
 
   render() {
     const box = $("#devList");
-    $("#devCount").textContent = this.list.length ? `${this.list.length} appareil${this.list.length > 1 ? "s" : ""}` : "";
+    $("#devCount").textContent = this.list.length ? I18N.t(this.list.length > 1 ? "{0} appareils" : "{0} appareil", this.list.length) : "";
     if (!this.list.length) {
       box.innerHTML = `<div class="dev-empty"><div class="big">📷</div><div><b>Aucun appareil pour l'instant</b><br><span class="muted small">Connecte ta caméra avec les étapes 1 et 2 ci-dessous : elle sera mémorisée ici avec son nom et sa date de connexion. Tu pourras ensuite t'y reconnecter en un clic.</span></div></div>`;
       return;
@@ -48,11 +48,11 @@ const Devices = {
       el.className = "dev" + (on ? " on" : "");
       el.style.setProperty("--dc", d.color || DEV_COLORS[0]);
       const cm = window.Cameras && Cameras.detect(d.model);
-      const sub = [cm ? cm.name : d.model, d.camera_name && d.camera_name !== d.label ? d.camera_name : "", d.demo ? "démo" : d.host].filter(Boolean).join(" · ");
+      const sub = [cm ? cm.name : d.model, d.camera_name && d.camera_name !== d.label ? I18N.t(d.camera_name) : "", d.demo ? I18N.t("démo") : d.host].filter(Boolean).join(" · ");
       el.innerHTML = `
         <div class="dev-top"><span class="dev-dot"></span><div class="grow"><div class="dev-name">${esc(d.label)}</div><div class="muted small">${esc(sub)}</div></div>
           ${on ? '<span class="dev-badge">Connectée</span>' : ""}</div>
-        <div class="dev-meta"><span>🕑 Dernière connexion : <b>${esc(relTime(d.last_seen))}</b></span><span>${d.connections || 0} connexion${(d.connections || 0) > 1 ? "s" : ""}</span></div>
+        <div class="dev-meta"><span>🕑 Dernière connexion : <b>${esc(relTime(d.last_seen))}</b></span><span>${esc(I18N.t((d.connections || 0) > 1 ? "{0} connexions" : "{0} connexion", d.connections || 0))}</span></div>
         ${d.liveLut ? `<div class="dev-meta"><span>🎨 Look du direct : <b>${esc(d.liveLut)}</b></span></div>` : ""}
         ${d.notes ? `<div class="dev-notes">${esc(d.notes)}</div>` : ""}
         <div class="row dev-actions">
@@ -122,14 +122,14 @@ const Devices = {
     const d = this.list[0];
     if (!d || (d.demo && !STATUS.demo) || (!d.demo && STATUS.demo)) return;
     const chip = $("#connText");
-    chip.textContent = "Reconnexion à " + d.label + "…";
+    chip.textContent = I18N.t("Reconnexion à {0}…", d.label);
     if (!d.demo && d.host && d.host !== STATUS.host) { try { await api("/api/host", { host: d.host }); } catch (e) { return; } }
     let r;
     try { r = await api("/api/connect", {}); } catch (e) { return; }
     await refreshStatus();
     if (!r.connected) return;
     await afterConnect(r);
-    toast("Reconnecté à " + d.label + ".");
+    toast(I18N.t("Reconnecté à {0}.", d.label));
     if (goControl) showPage("control");
     probe();
   },

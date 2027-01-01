@@ -425,7 +425,7 @@ const Editor = {
     if (!this.base) { box.innerHTML = '<div class="muted small">Ouvre une photo.</div>'; return; }
     const sum = Exif.summary(this.exifTiff);
     const rows = [["Fichier", this.name], ["Dimensions", `${this.baseW} × ${this.baseH} px (${(this.baseW * this.baseH / 1e6).toFixed(1)} Mpx)`]];
-    if (this.fileSize) rows.push(["Taille", (this.fileSize / 1048576).toFixed(1) + " Mo"]);
+    if (this.fileSize) rows.push(["Taille", I18N.t("{0} Mo", (this.fileSize / 1048576).toFixed(1))]);
     rows.push(...sum.rows);
     box.innerHTML = `<table class="tbl">${rows.map(([k, v]) => `<tr><td class="muted">${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</table>` +
       (sum.gps ? `<button class="small mt" id="edMap">Voir sur la carte</button>` : "") +
@@ -477,10 +477,10 @@ const Editor = {
     } finally { this.busy(null); }
   },
 };
-// compatibilite : la galerie et TimFocus ouvrent les photos ici
+// compatibilite : la galerie et LensFocus ouvrent les photos ici
 const Retouch = Editor;
 
-// ---- enregistrement commun (éditeur et TimFocus) ----
+// ---- enregistrement commun (éditeur et LensFocus) ----
 const SAVE_EXT = { jpeg: "jpg", png: "png", webp: "webp", heif: "heic", tiff: "tif", pdf: "pdf" };
 async function encodeCanvas(canvas, ctx, W, H, format, quality = 92) {
   const q = quality / 100;

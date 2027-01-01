@@ -13,8 +13,8 @@ const CAM_STATUS = {
   ok: { label: "Compatible", short: "Testé", cls: "ok", text: "LensForge pilote cet appareil en Wi-Fi : direct, réglages, photo, vidéo et lecture de la carte." },
   likely: { label: "Compatible", short: "Non testé", cls: "ok2", text: "Même protocole Wi-Fi que les Lumix testées (celui des applis Image App / LUMIX Sync). Le pilotage devrait fonctionner ; « Détecter les réglages » montre ce que ton modèle accepte." },
   check: { label: "À vérifier", short: "À essayer", cls: "warn", text: "Modèle récent : Panasonic a pu changer la façon de se connecter. Essaie « Rechercher » puis « Connecter » ; si ça ne marche pas, dis-le pour qu'on l'adapte." },
-  possible: { label: "Pas encore géré", short: "À ajouter au logiciel", cls: "soon", text: "LensForge ne sait pas encore piloter cet appareil. Tu n'as rien à faire de ton côté : c'est au logiciel d'apprendre le « langage » de pilotage de cette marque, qui est connu et documenté. Ce n'est pas encore prévu à une date précise. En attendant, Photos, l'éditeur, TimFocus et les LUT .cube marchent." },
-  no: { label: "Non pilotable", short: "Appli de la marque seulement", cls: "no", text: "La marque ne publie pas le langage de pilotage de cet appareil : seule son appli officielle peut le piloter. LensForge ne peut donc pas le piloter de façon fiable. Photos, l'éditeur, TimFocus et les LUT .cube marchent quand même avec ses fichiers." },
+  possible: { label: "Pas encore géré", short: "À ajouter au logiciel", cls: "soon", text: "LensForge ne sait pas encore piloter cet appareil. Tu n'as rien à faire de ton côté : c'est au logiciel d'apprendre le « langage » de pilotage de cette marque, qui est connu et documenté. Ce n'est pas encore prévu à une date précise. En attendant, Photos, l'éditeur, LensFocus et les LUT .cube marchent." },
+  no: { label: "Non pilotable", short: "Appli de la marque seulement", cls: "no", text: "La marque ne publie pas le langage de pilotage de cet appareil : seule son appli officielle peut le piloter. LensForge ne peut donc pas le piloter de façon fiable. Photos, l'éditeur, LensFocus et les LUT .cube marchent quand même avec ses fichiers." },
 };
 
 const CAM_BRANDS = [
@@ -42,7 +42,7 @@ const CAM_BRANDS = [
   { id: "sigma", name: "Sigma", color: "#8d949c", app: "—", about: "Les Sigma fp et fp L n'ont pas de Wi-Fi : elles se pilotent par câble USB (logiciels Sigma)." },
   { id: "blackmagic", name: "Blackmagic Design", color: "#ff8c42", app: "Blackmagic Camera Control",
     about: "Les caméras Blackmagic se pilotent en Bluetooth ou par le réseau filaire (interfaces publiées par Blackmagic), pas par le Wi-Fi des appareils photo." },
-  { id: "other", name: "Autre marque", color: "#687078", app: "—", about: "Même sans pilotage, tu peux utiliser la galerie (carte SD ou dossier), l'éditeur photo et TimFocus avec les photos de n'importe quel appareil." },
+  { id: "other", name: "Autre marque", color: "#687078", app: "—", about: "Même sans pilotage, tu peux utiliser la galerie (carte SD ou dossier), l'éditeur photo et LensFocus avec les photos de n'importe quel appareil." },
 ];
 
 // [nom, code modèle (détection automatique), série, année, statut, note]
@@ -124,9 +124,9 @@ const CAM_MODELS = {
     ["α5100", "ILCE-5100", "Alpha APS-C", 2014, "possible", "Camera Remote API, avec l'appli « Smart Remote Control »."],
     ["α5000", "ILCE-5000", "Alpha APS-C", 2014, "possible", "Camera Remote API."],
     ["NEX-6 / NEX-5R / NEX-5T", "NEX-6", "Alpha APS-C", 2012, "possible", "Camera Remote API, avec l'appli « Smart Remote Control »."],
-    ["FX6", "ILME-FX6", "Cinéma Line", 2020, "possible", "Camera Remote SDK (officiel)."],
-    ["FX3", "ILME-FX3", "Cinéma Line", 2021, "possible", "Camera Remote SDK (officiel)."],
-    ["FX30", "ILME-FX30", "Cinéma Line", 2022, "possible", "Camera Remote SDK (officiel)."],
+    ["FX6", "ILME-FX6", "Cinema Line", 2020, "possible", "Camera Remote SDK (officiel)."],
+    ["FX3", "ILME-FX3", "Cinema Line", 2021, "possible", "Camera Remote SDK (officiel)."],
+    ["FX30", "ILME-FX30", "Cinema Line", 2022, "possible", "Camera Remote SDK (officiel)."],
     ["ZV-E1", "ZV-E1", "ZV (vlog)", 2023, "possible", "Camera Remote SDK (officiel)."],
     ["ZV-E10 II", "ZV-E10M2", "ZV (vlog)", 2024, "possible", "Camera Remote SDK (officiel)."],
     ["ZV-E10", "ZV-E10", "ZV (vlog)", 2021, "possible", "Camera Remote SDK (officiel)."],
@@ -326,7 +326,7 @@ const Cameras = {
       ["Lire la carte en Wi-Fi (Photos)", pana ? pilot : st === "possible" ? "soon" : "no"],
       ["Carte SD ou dossier (Photos)", "yes"],
       ["Éditeur photo", "yes"],
-      ["TimFocus (empilement)", "yes"],
+      ["LensFocus (empilement)", "yes"],
       ["LUT .vlt dans la caméra", pana ? (m.year >= 2019 ? "yes" : "warn") : "no"],
       ["LUT .cube pour le montage", "yes"],
     ];

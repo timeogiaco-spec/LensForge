@@ -2,12 +2,23 @@
 "use strict";
 
 // ---- son et notification Windows à la fin d'un long calcul ----
+// Trois petits sons différents, chacun désactivable dans Paramètres → Sons et confort.
+const SOUNDS = {
+  done: [[880, 0], [1318.5, 0.12]],                       // fin d'un calcul : deux notes qui montent
+  camera: [[659.3, 0], [987.8, 0.09], [1318.5, 0.18]],    // caméra trouvée / connectée : trois notes
+  update: [[1046.5, 0], [783.99, 0.14], [1046.5, 0.28]],  // nouvelle version : petit appel
+};
+const SOUND_PREF = { done: "sound", camera: "soundCamera", update: "soundUpdate" };
 const Notify = {
-  chime() {
+  play(kind) {
+    if (!store.get(SOUND_PREF[kind] || "sound", true)) return;
+    this.chime(SOUNDS[kind] || SOUNDS.done);
+  },
+  chime(notes = SOUNDS.done) {
     try {
       const ctx = new (window.AudioContext || window.webkitAudioContext)();
       const now = ctx.currentTime;
-      [[880, 0], [1318.5, 0.12]].forEach(([f, t]) => {
+      notes.forEach(([f, t]) => {
         const o = ctx.createOscillator(), g = ctx.createGain();
         o.type = "sine"; o.frequency.value = f;
         g.gain.setValueAtTime(0.0001, now + t);
@@ -20,7 +31,7 @@ const Notify = {
     } catch (e) { /* pas de son disponible */ }
   },
   done(title, text) {
-    if (store.get("sound", true)) this.chime();
+    this.play("done");
     if (store.get("notify", false) && "Notification" in window && Notification.permission === "granted" && document.hidden) {
       try { new Notification(title, { body: text, icon: "/web/icon.png" }); } catch (e) { /* ignore */ }
     }
@@ -72,7 +83,7 @@ const PrefsPage = {
       this.showPhotosDir(SERVER_PREFS.defaultPhotosDir);
       toast("Dossier des photos : par défaut.");
     };
-    const syncExport = () => {   // l'éditeur et TimFocus repartent sur ces réglages
+    const syncExport = () => {   // l'éditeur et LensFocus repartent sur ces réglages
       const e = store.get("edExport", {});
       store.set("edExport", Object.assign({}, e, { format: store.get("exportFormat", "jpeg"), quality: store.get("exportQuality", 92), meta: store.get("exportMeta", "keep") }));
       store.set("tfFmt", store.get("exportFormat", "jpeg"));
@@ -82,6 +93,8 @@ const PrefsPage = {
     this.bindValue("pQuality", "exportQuality", 92, () => { qv(); syncExport(); }, "input"); qv();
     this.bindValue("pMeta", "exportMeta", "keep", syncExport);
     this.bindSwitch("pAlwaysAsk", "alwaysAsk", false);
+    const tfp = store.get("tfNamePattern", "");   // nom choisi avant la 4.0 : TimFocus s'appelle maintenant LensFocus
+    if (typeof tfp === "string" && tfp.startsWith("TimFocus")) store.set("tfNamePattern", tfp.replace(/^TimFocus/, "LensFocus"));
     this.bindValue("pTfName", "tfNamePattern", "", null, "change");
 
     // performances
@@ -89,17 +102,19 @@ const PrefsPage = {
     const th = $("#pThreads");
     th.max = cpu;
     th.value = Math.min(cpu, +$("#cfThreads").value || cpu);
-    const tv = () => ($("#pThreadsVal").textContent = `${th.value} sur ${cpu} cœurs logiques` + (+th.value === cpu ? " (tous)" : " — PC plus frais, calcul plus long"));
+    const tv = () => ($("#pThreadsVal").textContent = I18N.t("{0} sur {1} cœurs logiques", th.value, cpu) + " " + I18N.t(+th.value === cpu ? "(tous)" : "— PC plus frais, calcul plus long"));
     th.oninput = () => { tv(); $("#cfThreads").value = th.value; $("#cfThreads").dispatchEvent(new Event("input")); $("#cfThreads").dispatchEvent(new Event("change")); };
     tv();
     document.addEventListener("pagechange", (e) => { if (e.detail === "prefs") { th.value = +$("#cfThreads").value || cpu; tv(); } });
     this.bindValue("pTfProfile", "cfProfile", "balanced", (v) => { const b = $(`#cfProfile button[data-p="${v}"]`); if (b) b.click(); });
-    this.bindValue("pLiveSize", "liveSize", "", (v) => { $("#lvSize").value = v; });
+    this.bindValue("pLiveSize", "liveQuality", "auto", (v) => setLiveQuality(v));
     this.bindSwitch("pPauseHidden", "pauseHidden", true);
 
     // sons et confort
     this.bindSwitch("pSound", "sound", true);
-    $("#pSoundTest").onclick = () => Notify.chime();
+    this.bindSwitch("pSoundCamera", "soundCamera", true);
+    this.bindSwitch("pSoundUpdate", "soundUpdate", true);
+    $$("[data-test]").forEach((b) => (b.onclick = () => Notify.chime(SOUNDS[b.dataset.test])));
     this.bindSwitch("pNotify", "notify", false, async (on) => {
       if (on && "Notification" in window && Notification.permission === "default") {
         const p = await Notification.requestPermission();
@@ -132,7 +147,7 @@ const PrefsPage = {
       const b = $("#pReset");
       if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Confirmer ?"; setTimeout(() => { delete b.dataset.sure; b.textContent = "Réinitialiser"; }, 4000); return; }
       for (const k of ["startPage", "autoReconnect", "autoLive", "deviceName", "theme", "accent", "fs", "compactNav", "noAnim", "exportFormat",
-        "exportQuality", "exportMeta", "alwaysAsk", "tfNamePattern", "cfProfile", "liveSize", "pauseHidden", "sound", "notify", "tips", "edExport", "tfFmt"]) store.set(k, null);
+        "exportQuality", "exportMeta", "alwaysAsk", "tfNamePattern", "cfProfile", "liveQuality", "pauseHidden", "sound", "soundCamera", "soundUpdate", "notify", "tips", "edExport", "tfFmt"]) store.set(k, null);
       try { localStorage.clear(); } catch (err) { /* ignore */ }
       store.flush();
       msg($("#pDataMsg"), "Paramètres réinitialisés. Redémarrage de l'interface…", true);
@@ -151,3 +166,19 @@ const PrefsPage = {
 };
 PrefsPage.init();
 window.Notify = Notify; window.PrefsPage = PrefsPage;
+
+// ---- langue de l'interface ----
+(function () {
+  const sel = $("#pLang");
+  if (!sel) return;
+  const chosen = store.get("lang", null);
+  sel.value = chosen && I18N.langs.some((l) => l.id === chosen) ? chosen : "auto";
+  sel.onchange = async () => {
+    const v = sel.value === "auto" ? null : sel.value;
+    store.data.lang = v;
+    if (v === null) delete store.data.lang;
+    store.flush();
+    await api("/api/prefs", { set: { lang: v } });
+    location.reload();
+  };
+})();

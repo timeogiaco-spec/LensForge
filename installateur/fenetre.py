@@ -31,6 +31,7 @@ class UiApp:
     def __init__(self, page, title, size=(860, 600), files=None):
         self.page, self.title, self.size = page, title, size
         self.files = files or {}          # url -> chemin (icone, css...)
+        self.dynamic = {}                 # url -> fonction() -> (octets, type) : contenu calcule a chaque demande
         self.api = {}                     # nom -> fonction(body) -> dict
         self.token = secrets.token_hex(16)
         self.last_ping = None
@@ -67,6 +68,9 @@ class UiApp:
                     with open(os.path.join(res_dir(), app.page), "r", encoding="utf-8") as f:
                         html = f.read().replace("__TOKEN__", app.token).replace("__TITLE__", app.title)
                     return self._send(200, html.encode("utf-8"), "text/html; charset=utf-8")
+                if path in app.dynamic:
+                    data, ctype = app.dynamic[path]()
+                    return self._send(200, data, ctype)
                 if path in app.files and os.path.isfile(app.files[path]):
                     ext = os.path.splitext(path)[1].lower()
                     ctype = {".png": "image/png", ".css": "text/css; charset=utf-8", ".ico": "image/x-icon", ".js": "text/javascript"}.get(ext, "application/octet-stream")
@@ -165,8 +169,23 @@ class UiApp:
             return False
         try:
             w, h = self.size
-            webview.create_window(self.title, url, width=w, height=h, resizable=False, background_color="#0e0f11")
-            webview.start(private_mode=True)
+            win = webview.create_window(self.title, url, width=w, height=h, resizable=False, background_color="#0e0f11")
+
+            def watchdog():
+                # Fenetre restee noire (page pas chargee, par exemple pendant qu'un autre LensForge demarre) :
+                # on recharge la page, deux fois au plus.
+                t0 = time.time()
+                for delay in (5, 12):
+                    while time.time() - t0 < delay:
+                        time.sleep(0.3)
+                        if self.last_ping is not None:
+                            return
+                    try:
+                        win.load_url(url)
+                    except Exception:  # noqa
+                        return
+
+            webview.start(watchdog, private_mode=True)
             return True
         except Exception:  # noqa - pas de WebView2 : on passe a Edge
             return False

@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>__TITLE__</title>
+<title>LensForge</title>
 <link rel="icon" href="/icon.png">
 <link rel="stylesheet" href="/ui.css">
 </head>
@@ -10,6 +10,11 @@
 <header>
   <img src="/icon.png" alt="">
   <div><div class="t">LensForge</div><div class="s" id="hSub">Installation</div></div>
+  <div class="grow"></div>
+  <select id="langSel" class="langsel" title="Langue / Language" translate="no">
+    <option value="fr">🇫🇷 Français</option><option value="en">🇬🇧 English</option><option value="de">🇩🇪 Deutsch</option>
+    <option value="it">🇮🇹 Italiano</option><option value="es">🇪🇸 Español</option><option value="pt">🇵🇹 Português</option>
+  </select>
 </header>
 
 <main>
@@ -17,11 +22,11 @@
   <section id="pWelcome" class="hidden">
     <span class="badge" id="wBadge">Version</span>
     <h1 id="wTitle">Installer LensForge</h1>
-    <p class="muted" id="wText">Pilote ta Lumix en Wi-Fi, retouche tes photos et empile tes mises au point avec TimFocus.</p>
+    <p class="muted" id="wText">Pilote ta Lumix en Wi-Fi, retouche tes photos et empile tes mises au point avec LensFocus.</p>
     <div class="feat">
       <div><i>📷</i><b>Caméra</b><span>Réglages, presets, LUT et retour vidéo en direct</span></div>
       <div><i>✎</i><b>Éditeur photo</b><span>Réglages, filtres, recadrage, correction, export</span></div>
-      <div><i>◎</i><b>TimFocus</b><span>Empilement de mise au point, net de près comme de loin</span></div>
+      <div><i>◎</i><b>LensFocus</b><span>Empilement de mise au point, net de près comme de loin</span></div>
     </div>
     <div class="card">
       <div class="path"><span class="muted small">Dossier</span><code id="wDir"></code><button class="link" id="wPick">Changer…</button></div>
@@ -78,8 +83,11 @@
   <button id="bMain" class="primary">Installer</button>
 </footer>
 
+<script src="/lang.js"></script>
+<script src="/i18n.js"></script>
 <script>
 "use strict";
+const t = window.t || ((s, ...v) => String(s).replace(/\{(\d)\}/g, (_, n) => v[+n]));
 const TOKEN = "__TOKEN__";
 const $ = (s) => document.querySelector(s);
 async function call(name, body = {}) {
@@ -103,19 +111,23 @@ function buttons(main, alt, cancel) {
 }
 const quit = () => call("quit");
 function fmtEta(s) {
-  if (s == null) return "calcul…";
-  if (s < 3) return "quelques secondes";
-  if (s < 60) return "environ " + Math.ceil(s) + " s";
-  return "environ " + Math.floor(s / 60) + " min " + String(Math.round(s % 60)).padStart(2, "0") + " s";
+  if (s == null) return t("calcul…");
+  if (s < 3) return t("quelques secondes");
+  if (s < 60) return t("environ {0} s", Math.ceil(s));
+  return t("environ {0} min {1} s", Math.floor(s / 60), String(Math.round(s % 60)).padStart(2, "0"));
 }
 
 async function init() {
   INFO = await call("info");
+  const ls = $("#langSel");
+  ls.value = INFO.lang || "fr";
+  ls.onchange = async () => { await call("set_lang", { lang: ls.value }); location.reload(); };
+  ls.classList.toggle("hidden", !!INFO.auto);
   const v = INFO.version;
   if (INFO.mode === "uninstall") {
     $("#hSub").textContent = "Désinstallation";
-    $("#uBadge").textContent = INFO.existing ? "Version " + INFO.existing.version + " installée" : "LensForge";
-    $("#uData").textContent = "Presets, LUT, préférences : " + INFO.userdata;
+    $("#uBadge").textContent = INFO.existing ? t("Version {0} installée", INFO.existing.version) : "LensForge";
+    $("#uData").textContent = t("Presets, LUT, préférences : {0}", INFO.userdata);
     show("pUninstall");
     buttons(["Désinstaller", startUninstall, "danger"], null, ["Annuler", quit]);
     return;
@@ -128,18 +140,27 @@ async function init() {
     $("#wText").textContent = "L'ancienne version « Lumix Studio » sera retirée après l'installation. Tes presets, LUT, réglages et appareils sont conservés.";
   } else if (INFO.existing) {
     const same = INFO.existing.version === v;
-    $("#wBadge").textContent = same ? "Version " + v + " déjà installée" : "Mise à jour " + INFO.existing.version + " → " + v;
+    $("#wBadge").textContent = same ? t("Version {0} déjà installée", v) : t("Mise à jour {0} → {1}", INFO.existing.version, v);
     $("#wTitle").textContent = same ? "Réinstaller LensForge" : "Mettre à jour LensForge";
     $("#wText").textContent = "Tes presets, LUT et réglages sont conservés.";
   } else {
-    $("#wBadge").textContent = "Version " + v;
+    $("#wBadge").textContent = t("Version {0}", v);
   }
   const space = () => {
     const p = INFO.payload;
-    $("#wSpace").textContent = p.missing ? "Fichiers d'installation introuvables." :
-      `Espace nécessaire : ${Math.round(p.size_mb * 1.1)} Mo` + (INFO.free_mb != null ? ` · disponible : ${(INFO.free_mb / 1024).toFixed(1)} Go` : "") + " · aucun droit administrateur requis";
+    $("#wSpace").textContent = p.missing ? t("Fichiers d'installation introuvables.") :
+      t("Espace nécessaire : {0} Mo", Math.round(p.size_mb * 1.1)) + (INFO.free_mb != null ? " · " + t("disponible : {0} Go", (INFO.free_mb / 1024).toFixed(1)) : "") + " · " + t("aucun droit administrateur requis");
   };
   space();
+  if (INFO.running) {
+    const p = document.createElement("span");
+    p.textContent = " " + t("LensForge est ouvert : il sera fermé pendant l'installation, puis tu pourras le rouvrir.");
+    $("#wText").appendChild(p);
+  }
+  if (INFO.auto) {   // mise à jour lancée depuis LensForge : on installe directement
+    $("#oDesk").checked = !!INFO.desktop_had; $("#oStart").checked = true; $("#oAuto").checked = !!INFO.autostart_was_on;
+    return startInstall();
+  }
   show("pWelcome");
   if (INFO.autostart_was_on) $("#oAuto").checked = true;
   buttons([INFO.existing ? (INFO.existing.old || INFO.existing.version !== v ? "Mettre à jour" : "Réinstaller") : "Installer", startInstall], null, ["Annuler", quit]);
@@ -173,7 +194,7 @@ async function progressLoop(kind) {
     $("#pStep").textContent = s.step || "…";
     $("#pDetail").textContent = s.detail || "";
     if (s.eta != null) etaShown = etaShown == null ? s.eta : etaShown * 0.8 + s.eta * 0.2;
-    $("#pEta").textContent = s.status === "done" ? "terminé" : fmtEta(etaShown);
+    $("#pEta").textContent = s.status === "done" ? t("terminé") : fmtEta(etaShown);
     setStep(s.pct < 3 ? 0 : s.pct < 95 ? 1 : s.pct < 100 ? 2 : 3);
     if (s.status === "done") { running = false; return kind === "install" ? doneInstall(s.result) : doneUninstall(); }
     if (s.status === "error" || s.status === "cancelled") { running = false; return failed(s, kind); }
@@ -187,6 +208,7 @@ async function doneInstall(res) {
   $("#dAuto").onchange = async () => { const r = await call("autostart", { on: $("#dAuto").checked }); $("#dAuto").checked = !!r.on; };
   $("#fNote").textContent = res.dir || "";
   buttons(["Ouvrir LensForge", () => { $("#bMain").disabled = true; call("launch"); }], null, ["Fermer", quit]);
+  if (INFO.auto) { $("#dTitle").textContent = "LensForge est à jour"; setTimeout(() => { $("#bMain").disabled = true; call("launch"); }, 1200); }
 }
 async function doneUninstall() {
   await new Promise((r) => setTimeout(r, 300));

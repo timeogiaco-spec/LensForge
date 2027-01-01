@@ -41,7 +41,7 @@ async function fillDrives() {
   const list = await api("/api/drives");
   const sel = $("#localDrive");
   const saved = store.get("photoFolder", "");
-  sel.innerHTML = list.map((d) => `<option value="${esc(d.path)}">${esc(d.path)} ${esc(d.label)} (${esc(d.kind)})</option>`).join("");
+  sel.innerHTML = list.map((d) => `<option value="${esc(d.path)}">${esc(d.path)} ${esc(d.label)} (${esc(I18N.t(d.kind))})</option>`).join("");
   if (saved && !list.some((d) => d.path === saved)) sel.insertAdjacentHTML("afterbegin", `<option value="${esc(saved)}">${esc(saved)}</option>`);
   const removable = list.find((d) => d.removable);
   sel.value = saved || (removable ? removable.path : sel.value);
@@ -97,7 +97,7 @@ $("#gSize").oninput = (e) => { $("#gallery").style.setProperty("--tile", e.targe
 function renderGallery() {
   const g = $("#gallery");
   Photos.shown = Photos.items.filter((it) => Photos.kind === "all" || it.kind === Photos.kind);
-  $("#gCount").textContent = `${Photos.shown.length} élément${Photos.shown.length > 1 ? "s" : ""}`;
+  $("#gCount").textContent = I18N.t(Photos.shown.length > 1 ? "{0} éléments" : "{0} élément", Photos.shown.length);
   if (!Photos.shown.length) { g.innerHTML = '<div class="empty muted">Aucune photo ici.</div>'; updateSel(); return; }
   const frag = document.createDocumentFragment();
   Photos.shown.forEach((it, i) => {
@@ -107,7 +107,7 @@ function renderGallery() {
     const badges = [];
     if (it.src === "local" && it.jpg && it.raw) badges.push("RAW+JPG");
     else if (it.kind === "raw") badges.push("RAW");
-    if (it.kind === "video") badges.push("VIDÉO");
+    if (it.kind === "video") badges.push(I18N.t("VIDÉO"));
     const tu = thumbUrl(it);
     t.innerHTML = `${tu ? `<img loading="lazy" src="${tu}" alt="">` : ""}${it.kind === "video" ? '<div class="vid">▶</div>' : ""}
       <div class="ck"></div><div class="badges">${badges.map((b) => `<span>${b}</span>`).join("")}</div><div class="nm">${esc(it.name)}</div>`;
@@ -149,7 +149,7 @@ function selectedItems() { return Photos.items.filter((it) => Photos.sel.has(it.
 function updateSel() {
   const n = Photos.sel.size;
   $("#gActions").classList.toggle("show", n > 0);
-  $("#gSelCount").textContent = `${n} sélectionnée${n > 1 ? "s" : ""}`;
+  $("#gSelCount").textContent = I18N.t(n > 1 ? "{0} sélectionnées" : "{0} sélectionnée", n);
 }
 
 // --- actions ---
@@ -197,7 +197,7 @@ function showLb() {
   const it = Photos.shown[lb.i];
   if (!it) return;
   $("#lbName").textContent = it.name;
-  $("#lbInfo").textContent = [it.kind === "raw" ? "RAW (aperçu intégré)" : "", it.size ? (it.size / 1048576).toFixed(1) + " Mo" : "",
+  $("#lbInfo").textContent = [it.kind === "raw" ? "RAW (aperçu intégré)" : "", it.size ? I18N.t("{0} Mo", (it.size / 1048576).toFixed(1)) : "",
     `${lb.i + 1} / ${Photos.shown.length}`].filter(Boolean).join(" · ");
   if (it.kind === "video") { lb.viewer.clear(); $("#lbInfo").textContent += " · vidéo : copie-la sur le PC pour la lire"; return; }
   lb.viewer.setSrc(viewUrl(it));

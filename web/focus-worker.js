@@ -1,4 +1,4 @@
-// TimFocus v2 - empilement de mise au point (Web Worker)
+// LensFocus v2 - empilement de mise au point (Web Worker)
 //
 //  1. Alignement : chaque image est recalee (echelle + rotation + decalage) sur sa voisine,
 //     de proche en proche jusqu'a l'image de reference, en multi-echelle, avec un estimateur

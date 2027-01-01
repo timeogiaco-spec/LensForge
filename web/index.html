@@ -36,7 +36,7 @@
     <div class="navlbl">Photos</div>
     <button data-page="photos"><svg><use href="#i-photo"/></svg><span>Photos</span></button>
     <button data-page="retouch"><svg><use href="#i-retouch"/></svg><span>Éditeur photo</span></button>
-    <button data-page="focus"><svg><use href="#i-focus"/></svg><span>TimFocus</span></button>
+    <button data-page="focus"><svg><use href="#i-focus"/></svg><span>LensFocus</span></button>
     <div class="navlbl">Outils</div>
     <button data-page="editor"><svg><use href="#i-lut"/></svg><span>LUT</span></button>
     <button data-page="sd"><svg><use href="#i-sd"/></svg><span>Carte SD</span></button>
@@ -45,7 +45,7 @@
     <button data-page="help"><svg><use href="#i-help"/></svg><span>Aide</span></button>
     <button data-page="about"><svg><use href="#i-info"/></svg><span>À propos</span></button>
   </nav>
-  <div class="side-foot muted small"><span id="sideFoot">version 3.7.0</span> · <a href="#" id="lnkNews">Nouveautés</a></div>
+  <div class="side-foot muted small"><span id="sideFoot">version</span> · <a href="#" id="lnkNews">Nouveautés</a></div>
 </aside>
 
 <div class="main">
@@ -58,6 +58,8 @@
     <div class="chip muted" id="chipHost"></div>
     <button class="iconbtn" id="btnHelpTop" title="Aide (F1)"><svg><use href="#i-help"/></svg></button>
   </div>
+  <div class="updbar hidden" id="updBar"><span class="upd-dot"></span><span class="grow" id="updBarText"></span>
+    <button class="primary small" id="updBarOpen">Voir et mettre à jour</button><button class="iconbtn small" id="updBarClose" title="Masquer">×</button></div>
 
   <main>
   <!-- CONNEXION -->
@@ -127,8 +129,10 @@
           <div class="kv"><span>Reçu de la caméra</span><b id="kvCam">—</b></div>
           <div class="kv"><span>Affiché</span><b id="kvShow">—</b></div>
           <div class="kv"><span>Taille</span><b id="kvSize">—</b></div>
-          <label class="lbl">Qualité demandée</label>
-          <select id="lvSize"><option value="">Par défaut</option><option value="vga">Normale (VGA)</option><option value="hd">Haute (HD)</option></select>
+          <div class="kv"><span>Débit</span><b id="kvRate">—</b></div>
+          <label class="lbl">Qualité du direct</label>
+          <select id="lvSize"><option value="auto">Automatique (recommandé)</option><option value="vga">Haute : 640 × 360, le maximum en Wi-Fi</option><option value="qvga">Légère : 320 × 184, pour un Wi-Fi faible</option></select>
+          <div class="muted small mt" id="lvNote">En Wi-Fi, les Lumix envoient le direct en 640 × 360 au maximum.</div>
           <button id="btnSnap" class="mt w100">Image → éditeur de LUT</button>
         </div>
       </div>
@@ -239,7 +243,7 @@
       <b id="gSelCount">0 sélectionnée</b>
       <button id="gImport" class="primary">⬇ Copier sur le PC</button>
       <button id="gRetouch">✎ Éditer</button>
-      <button id="gStack">Empiler avec TimFocus</button>
+      <button id="gStack">Empiler avec LensFocus</button>
       <button id="gOpenDir" class="small">Ouvrir le dossier LensForge</button>
     </div>
     <div id="gProgress" class="progress hidden"><i></i><span></span></div>
@@ -282,7 +286,7 @@
 
   <!-- TIMFOCUS -->
   <section id="page-focus" class="page">
-    <div class="head-row"><h1>TimFocus</h1><span class="muted">Empilement de mise au point</span></div>
+    <div class="head-row"><h1>LensFocus</h1><span class="muted">Empilement de mise au point</span></div>
     <div class="control">
       <div>
         <div class="stage zstage" id="cfStage"><div class="stage-empty" id="cfEmpty"><div><div class="big">Ajoute une série de photos prises à des mises au point différentes, puis lance l'empilement.</div><div class="muted small">Molette pour zoomer, glisser pour te déplacer, double-clic pour 100 %.</div></div></div></div>
@@ -299,7 +303,7 @@
           <div class="head-row"><h3>Images de la pile <span id="cfCount" class="muted"></span></h3>
             <label class="btn small">+ Fichiers du PC<input type="file" id="cfFiles" accept="image/jpeg,image/png" multiple hidden></label>
             <button id="cfClear" class="small">Vider</button></div>
-          <div class="strip" id="cfStrip"><span class="muted small">Sélectionne des photos dans l'onglet Photos puis « Empiler avec TimFocus », ou ajoute des fichiers.</span></div>
+          <div class="strip" id="cfStrip"><span class="muted small">Sélectionne des photos dans l'onglet Photos puis « Empiler avec LensFocus », ou ajoute des fichiers.</span></div>
         </div>
       </div>
       <div class="panel card cf-panel">
@@ -372,6 +376,7 @@
   <section id="page-about" class="page">
     <h1>À propos</h1>
     <p class="muted">LensForge <span id="aboutVer"></span> (anciennement « Lumix Studio ») — logiciel libre et non officiel pour piloter une Panasonic Lumix, gérer ses photos et empiler des mises au point.</p>
+    <p class="muted small" id="aboutUpd"></p>
     <div class="card" id="aboutNews">
       <div class="head-row"><h2 style="margin:0">Nouveautés</h2><span class="muted small" id="aboutNewsVer"></span></div>
       <div id="aboutNewsList"></div>
@@ -390,7 +395,7 @@
           <tr><td>Photos — lecture de la carte en Wi-Fi</td><td class="ok-t">Oui</td><td class="bad-t">Non</td></tr>
           <tr><td>Photos — carte SD / dossier (USB, lecteur)</td><td class="ok-t">Oui (JPEG, RAW .RW2, vidéos)</td><td class="ok-t">Oui (JPEG, vidéos)<br><span class="muted small">RAW des autres marques non affichés</span></td></tr>
           <tr><td>Éditeur photo</td><td class="ok-t">Oui</td><td class="ok-t">Oui (JPEG, PNG, WebP…)</td></tr>
-          <tr><td>TimFocus (empilement)</td><td class="ok-t">Oui</td><td class="ok-t">Oui (JPEG, PNG, même un téléphone)</td></tr>
+          <tr><td>LensFocus (empilement)</td><td class="ok-t">Oui</td><td class="ok-t">Oui (JPEG, PNG, même un téléphone)</td></tr>
           <tr><td>LUT (.vlt) et copie sur la carte</td><td class="ok-t">Oui (V-Log, 4 emplacements sur S5/S5D)</td><td class="bad-t">Non<br><span class="muted small">les .cube servent au montage, pour des vidéos en V-Log</span></td></tr>
         </tbody>
       </table>
@@ -434,13 +439,15 @@
           <h2>Démarrage et connexion</h2>
           <div class="prow"><div><b>Lancer LensForge au démarrage du PC</b><small id="autoStartNote"></small></div><label class="switch"><input type="checkbox" id="autoStart"><span></span></label></div>
           <div class="prow"><div><b>Page à l'ouverture</b><small>Ce que tu vois en lançant le logiciel.</small></div>
-            <select id="pStartPage"><option value="auto">Automatique (Contrôle si la caméra est connectée)</option><option value="last">La dernière page utilisée</option><option value="connect">Connexion</option><option value="control">Contrôle</option><option value="photos">Photos</option><option value="retouch">Éditeur photo</option><option value="focus">TimFocus</option><option value="editor">LUT</option></select></div>
+            <select id="pStartPage"><option value="auto">Automatique (Contrôle si la caméra est connectée)</option><option value="last">La dernière page utilisée</option><option value="connect">Connexion</option><option value="control">Contrôle</option><option value="photos">Photos</option><option value="retouch">Éditeur photo</option><option value="focus">LensFocus</option><option value="editor">LUT</option></select></div>
           <div class="prow"><div><b>Se reconnecter à la dernière caméra</b><small>Au lancement, si elle est allumée et que le PC est sur son Wi-Fi.</small></div><label class="switch"><input type="checkbox" id="pAutoReconnect"><span></span></label></div>
           <div class="prow"><div><b>Démarrer le direct après la connexion</b><small>Le retour vidéo se lance tout seul sur la page Contrôle.</small></div><label class="switch"><input type="checkbox" id="pAutoLive"><span></span></label></div>
           <div class="prow"><div><b>Nom du PC vu par la caméra</b><small>Apparaît sur l'écran de la caméra lors de la demande de connexion.</small></div><input id="pDeviceName" maxlength="20" style="max-width:200px"></div>
+          <div class="prow"><div><b>Chercher les mises à jour</b><small id="pUpdStatus">Pas encore vérifié.</small></div><div class="row"><label class="switch"><input type="checkbox" id="pCheckUpdates"><span></span></label><button id="pCheckNow" class="small">Vérifier maintenant</button></div></div>
         </div>
         <div class="card pref-sec" data-s="look">
           <h2>Apparence</h2>
+          <div class="prow"><div><b>Langue</b><small>Français, English, Deutsch, Italiano, Español, Português. « Automatique » suit la langue de Windows.</small></div><select id="pLang" translate="no"><option value="auto">Automatique · Auto</option><option value="fr">Français</option><option value="en">English</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="es">Español</option><option value="pt">Português</option></select></div>
           <div class="prow"><div><b>Thème</b></div><select id="themeSel"><option value="dark">Graphite</option><option value="oled">Noir OLED</option><option value="light">Clair</option><option value="auto">Comme Windows</option></select></div>
           <div class="prow col"><div><b>Couleur d'accent</b></div><div class="row wrap" id="accents"></div><input type="color" id="accentCustom" value="#ff7a0a"></div>
           <div class="prow"><div><b>Taille du texte</b><small id="fsVal"></small></div><input type="range" id="fontSize" min="12" max="18" value="14" style="max-width:220px"></div>
@@ -451,26 +458,28 @@
         <div class="card pref-sec" data-s="files">
           <h2>Dossiers et fichiers</h2>
           <div class="prow"><div><b>Dossier des photos</b><small id="pPhotosDir"></small></div><div class="row"><button id="pPickPhotos" class="small">Changer…</button><button id="pResetPhotos" class="small">Par défaut</button></div></div>
-          <div class="prow"><div><b>Format d'enregistrement par défaut</b><small>Éditeur photo et TimFocus.</small></div>
+          <div class="prow"><div><b>Format d'enregistrement par défaut</b><small>Éditeur photo et LensFocus.</small></div>
             <select id="pExportFormat"><option value="jpeg">JPEG</option><option value="png">PNG</option><option value="webp">WebP</option><option value="tiff">TIFF</option><option value="heif">HEIF</option><option value="pdf">PDF</option></select></div>
           <div class="prow"><div><b>Qualité JPEG / WebP</b><small id="pQualityVal"></small></div><input type="range" id="pQuality" min="60" max="100" value="92" style="max-width:220px"></div>
           <div class="prow"><div><b>Infos de la photo à l'enregistrement</b><small>Appareil, réglages, date, position GPS.</small></div>
             <select id="pMeta"><option value="keep">Tout garder</option><option value="nogps">Tout sauf le GPS</option><option value="none">Tout retirer</option></select></div>
           <div class="prow"><div><b>« Enregistrer » demande toujours où</b><small>Sinon, il range dans le dernier dossier choisi.</small></div><label class="switch"><input type="checkbox" id="pAlwaysAsk"><span></span></label></div>
-          <div class="prow"><div><b>Nom des fichiers TimFocus</b><small>{nom} = première photo, {n} = nombre d'images, {date} = aujourd'hui.</small></div><input id="pTfName" style="max-width:240px" placeholder="TimFocus_{nom}_{n}img"></div>
+          <div class="prow"><div><b>Nom des fichiers LensFocus</b><small>{nom} = première photo, {n} = nombre d'images, {date} = aujourd'hui.</small></div><input id="pTfName" style="max-width:240px" placeholder="LensFocus_{nom}_{n}img"></div>
         </div>
         <div class="card pref-sec" data-s="perf">
           <h2>Performances</h2>
-          <div class="prow"><div><b>Cœurs pour TimFocus</b><small id="pThreadsVal"></small></div><input type="range" id="pThreads" min="1" max="8" value="8" style="max-width:220px"></div>
-          <div class="prow"><div><b>Profil TimFocus par défaut</b></div>
+          <div class="prow"><div><b>Cœurs pour LensFocus</b><small id="pThreadsVal"></small></div><input type="range" id="pThreads" min="1" max="8" value="8" style="max-width:220px"></div>
+          <div class="prow"><div><b>Profil LensFocus par défaut</b></div>
             <select id="pTfProfile"><option value="fast">Rapide</option><option value="balanced">Équilibré</option><option value="max">Qualité max</option></select></div>
-          <div class="prow"><div><b>Qualité du direct demandée à la caméra</b><small>Plus haut = plus net mais peut saccader en Wi-Fi.</small></div>
-            <select id="pLiveSize"><option value="">Par défaut</option><option value="vga">Normale (VGA)</option><option value="hd">Haute (HD)</option></select></div>
+          <div class="prow"><div><b>Qualité du direct</b><small>Automatique : 640 × 360 (le maximum des Lumix en Wi-Fi), et 320 × 184 seulement si le Wi-Fi n'arrive plus à suivre.</small></div>
+            <select id="pLiveSize"><option value="auto">Automatique (recommandé)</option><option value="vga">Haute : 640 × 360, le maximum en Wi-Fi</option><option value="qvga">Légère : 320 × 184, pour un Wi-Fi faible</option></select></div>
           <div class="prow"><div><b>Économie d'énergie</b><small>Arrête le direct quand la fenêtre est réduite ou cachée.</small></div><label class="switch"><input type="checkbox" id="pPauseHidden"><span></span></label></div>
         </div>
         <div class="card pref-sec" data-s="other">
           <h2>Sons et confort</h2>
-          <div class="prow"><div><b>Son à la fin d'un long calcul</b><small>TimFocus, import de photos.</small></div><div class="row"><label class="switch"><input type="checkbox" id="pSound"><span></span></label><button id="pSoundTest" class="small">Écouter</button></div></div>
+          <div class="prow"><div><b>Son quand la caméra est trouvée ou connectée</b><small>Trois petites notes.</small></div><div class="row"><label class="switch"><input type="checkbox" id="pSoundCamera"><span></span></label><button data-test="camera" class="small">Écouter</button></div></div>
+          <div class="prow"><div><b>Son quand une nouvelle version est disponible</b><small>Avec le message « Mise à jour disponible ».</small></div><div class="row"><label class="switch"><input type="checkbox" id="pSoundUpdate"><span></span></label><button data-test="update" class="small">Écouter</button></div></div>
+          <div class="prow"><div><b>Son à la fin d'un long calcul</b><small>LensFocus, export, import de photos.</small></div><div class="row"><label class="switch"><input type="checkbox" id="pSound"><span></span></label><button id="pSoundTest" data-test="done" class="small">Écouter</button></div></div>
           <div class="prow"><div><b>Notification Windows à la fin</b><small>Utile quand le logiciel est en arrière-plan.</small></div><label class="switch"><input type="checkbox" id="pNotify"><span></span></label></div>
           <div class="prow"><div><b>Astuces et bulles d'aide</b><small>Petites explications au survol des boutons.</small></div><label class="switch"><input type="checkbox" id="pTips"><span></span></label></div>
           <div class="prow"><div><b>Visite guidée</b><small>Refaire le tour du logiciel.</small></div><button id="pTour" class="small">Lancer la visite</button></div>
@@ -505,6 +514,8 @@
     <div class="tour-dots" id="tourDots"></div>
     <div class="row"><button id="tourSkip" class="small">Passer</button><div class="grow"></div><button id="tourPrev" class="small">Précédent</button><button id="tourNext" class="primary small">Suivant</button></div></div></div>
 <div id="modal" class="modal hidden"><div class="modal-card"><button class="modal-x" id="modalX">×</button><div id="modalBody"></div></div></div>
+<script src="/web/lang.js"></script>
+<script src="/web/i18n.js"></script>
 <script src="/web/lutmath.js"></script>
 <script src="/web/catalog.js"></script>
 <script src="/web/viewer.js"></script>
@@ -520,5 +531,6 @@
 <script src="/web/appareils.js"></script>
 <script src="/web/aide.js"></script>
 <script src="/web/choix-appareil.js"></script>
+<script src="/web/maj.js"></script>
 </body>
 </html>

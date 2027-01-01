@@ -62,6 +62,59 @@ def default_dir():
     return os.path.join(base, "Programs", APP_NAME)
 
 
+UI_LANGS = ("fr", "en", "de", "it", "es", "pt")
+
+
+def prefs_path():
+    if DRY:
+        return os.path.join(tempfile.gettempdir(), "LensForge-test", "donnees", "preferences.json")
+    return os.path.join(user_data_dir(), "donnees", "preferences.json")
+
+
+def read_prefs():
+    for p in (prefs_path(), os.path.join(os.environ.get("APPDATA") or "", OLD_APP_NAME, "donnees", "preferences.json")):
+        try:
+            with open(p, "r", encoding="utf-8") as f:
+                d = json.load(f)
+            if isinstance(d, dict):
+                return d
+        except (OSError, ValueError):
+            continue
+    return {}
+
+
+def windows_language():
+    if os.name == "nt":
+        try:
+            import ctypes
+            import locale
+            code = locale.windows_locale.get(ctypes.windll.kernel32.GetUserDefaultUILanguage(), "")
+            if code[:2].lower() in UI_LANGS:
+                return code[:2].lower()
+        except Exception:  # noqa
+            pass
+    env = (os.environ.get("LANG") or "")[:2].lower()
+    return env if env in UI_LANGS else "en"
+
+
+def save_language(lang):
+    """La langue choisie dans l'installateur devient celle de LensForge."""
+    p = prefs_path()
+    d = {}
+    try:
+        with open(p, "r", encoding="utf-8") as f:
+            d = json.load(f)
+        if not isinstance(d, dict):
+            d = {}
+    except (OSError, ValueError):
+        d = {}
+    d["lang"] = lang
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(d, f, ensure_ascii=False, indent=1)
+    os.replace(p + ".tmp", p)
+
+
 def user_data_dir():
     return os.path.join(os.environ.get("APPDATA") or os.path.expanduser("~"), APP_NAME)
 
@@ -217,6 +270,14 @@ def shortcut_paths():
     return start, (os.path.join(desk, APP_NAME + ".lnk") if desk else "")
 
 
+def desktop_shortcut_exists():
+    if not IS_WIN:
+        return True
+    desk = shortcut_paths()[1]
+    old = os.path.join(os.path.dirname(desk), OLD_APP_NAME + ".lnk") if desk else ""
+    return bool(desk and (os.path.isfile(desk) or os.path.isfile(old)))
+
+
 def make_shortcuts(d, desktop, startmenu):
     if not IS_WIN:
         return
@@ -254,6 +315,39 @@ def app_running(d, exe_name=EXE_NAME):
         return True
     except OSError:
         return False
+
+
+def ask_app_to_quit():
+    """Demande poliment a LensForge (4.0 et plus) de se fermer : il enregistre tout avant de quitter."""
+    if DRY:
+        return
+    import urllib.request
+    for port in range(8765, 8769):
+        try:
+            req = urllib.request.Request("http://127.0.0.1:%d/api/quit" % port, data=b"{}", method="POST",
+                                         headers={"X-Lumix-Studio": "1", "Content-Type": "application/json"})
+            urllib.request.urlopen(req, timeout=1).read()
+        except Exception:  # noqa - pas de LensForge sur ce port
+            pass
+
+
+def ensure_closed(dirs):
+    """LensForge (ou l'ancien Lumix Studio) est ouvert : on le ferme, d'abord poliment, puis de force."""
+    running = lambda: any(app_running(d, e) for d, e in dirs if d)   # noqa: E731
+    if not running():
+        return True
+    PROG.set(1, "Fermeture de LensForge…")
+    ask_app_to_quit()
+    for _ in range(25):
+        time.sleep(0.4)
+        if not running():
+            return True
+    close_app()
+    for _ in range(10):
+        time.sleep(0.3)
+        if not running():
+            return True
+    return False
 
 
 def close_app():
@@ -297,11 +391,9 @@ def do_install(opts):
     created_parent = not os.path.exists(os.path.dirname(d))
     try:
         PROG.set(1, "Préparation…")
-        if app_running(d):
-            raise RuntimeError("LensForge est ouvert. Ferme-le puis clique sur « Réessayer ».")
         oldi = reg_read_old_install()
-        if oldi and app_running(oldi.get("dir") or "", OLD_EXE_NAME):
-            raise RuntimeError("Lumix Studio (l'ancienne version) est ouvert. Ferme-le puis clique sur « Réessayer ».")
+        if not ensure_closed([(d, EXE_NAME), ((oldi or {}).get("dir"), OLD_EXE_NAME)]):
+            raise RuntimeError("LensForge est ouvert et n'a pas pu être fermé. Ferme-le puis clique sur « Réessayer ».")
         need = payload_info()["size_mb"] * 1.1 + 20
         free = free_space_mb(d)
         if free is not None and free < need:
@@ -367,6 +459,10 @@ def do_install(opts):
         size_kb = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(d) for f in fs) // 1024
         reg_write_install(d, payload_version(), size_kb)
         autostart_set(bool(opts.get("autostart")), d)
+        try:
+            save_language(STATE.get("lang") or "fr")
+        except OSError:
+            pass
         if reg_read_old_install():
             PROG.set(99, "Retrait de l'ancienne version Lumix Studio…")
             remove_old_install(d)
@@ -441,6 +537,14 @@ def do_uninstall(opts):
             PROG.status, PROG.error = "error", str(e)
 
 
+def i18n_file(rel):
+    """Fichiers de traduction : dans l'installateur (.exe) ou dans web/ (code source)."""
+    p = os.path.join(res_dir(), rel)
+    if os.path.exists(p):
+        return p
+    return os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "web", rel)
+
+
 def relaunch_from_temp_if_needed():
     """Le desinstallateur est dans le dossier a supprimer : il se copie dans %TEMP% et se relance."""
     if not (getattr(sys, "frozen", False) and "--uninstall" in sys.argv and "--from-temp" not in sys.argv):
@@ -465,6 +569,7 @@ def main():
     if relaunch_from_temp_if_needed():
         return
     uninstall = "--uninstall" in sys.argv
+    auto = "--auto" in sys.argv and not uninstall      # lance par LensForge (« Mettre a jour ») : aucune question
     existing = reg_read_install()
     target = arg_value("--target") or (existing or {}).get("dir")
     if not existing and not uninstall:
@@ -473,14 +578,35 @@ def main():
     icon = os.path.join(res_dir(), "icon.png")
     if not os.path.isfile(icon):   # lance depuis le code source
         icon = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "icon.png")
-    ui = UiApp("setup.html", title, size=(840, 640), files={"/icon.png": icon, "/ui.css": os.path.join(res_dir(), "ui.css")})
+    ui = UiApp("setup.html", title, size=(840, 640), files={"/icon.png": icon, "/ui.css": os.path.join(res_dir(), "ui.css"),
+                                                           "/i18n.js": i18n_file("i18n.js")})
+    lang = read_prefs().get("lang")
+    STATE["lang"] = lang if lang in UI_LANGS else windows_language()
+
+    def lang_js():
+        data = "{}"
+        if STATE["lang"] != "fr":
+            try:
+                with open(i18n_file(os.path.join("i18n", STATE["lang"] + ".json")), "r", encoding="utf-8") as f:
+                    data = f.read()
+            except OSError:
+                pass
+        return ("window.I18N_LANG=%s;window.I18N_DICT=%s;" % (json.dumps(STATE["lang"]), data)).encode("utf-8"), \
+            "text/javascript; charset=utf-8"
+    ui.dynamic["/lang.js"] = lang_js
+
+    def set_lang(body):
+        if body.get("lang") in UI_LANGS:
+            STATE["lang"] = body["lang"]
+        return {"lang": STATE["lang"]}
 
     def info(_):
         d = target or default_dir()
         return {"mode": "uninstall" if uninstall else "install", "version": payload_version(), "existing": existing,
                 "dir": d, "payload": payload_info(), "free_mb": free_space_mb(d), "dry": DRY,
                 "running": (app_running(d) or app_running((existing or {}).get("dir"), OLD_EXE_NAME)) if existing else False,
-                "userdata": user_data_dir(), "autostart_was_on": autostart_get() or old_autostart_on()}
+                "userdata": user_data_dir(), "autostart_was_on": autostart_get() or old_autostart_on(),
+                "auto": auto, "desktop_had": desktop_shortcut_exists(), "lang": STATE.get("lang")}
 
     def start(body):
         if PROG.status == "running":
@@ -512,6 +638,7 @@ def main():
 
     ui.api.update({
         "info": info,
+        "set_lang": set_lang,
         "start": start,
         "progress": lambda b: PROG.snapshot(),
         "cancel": lambda b: STATE.update(cancel=True) or {"ok": True},

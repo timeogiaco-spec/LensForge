@@ -19,7 +19,7 @@ const HELP = [
       <li><b>À vérifier</b> : Lumix très récentes (S9, S1 II…) dont la connexion a peut-être changé. Essaie, et dis-nous si ça marche.</li>
       <li><b>Pas encore géré</b> : Sony, Canon, OM System, Ricoh/Pentax, GoPro ont un langage de pilotage connu, différent de celui de Panasonic. Tu n'as rien à faire : c'est au logiciel de l'apprendre, dans une future version (pas encore de date).</li>
       <li><b>Non pilotable</b> : Nikon, Fujifilm, Leica, DJI… ne publient pas leur langage de pilotage ; seule leur appli pilote l'appareil.</li></ul>
-      <p>Quel que soit l'appareil, <b>Photos</b> (carte SD ou dossier), l'<b>Éditeur photo</b>, <b>TimFocus</b> et les LUT <b>.cube</b> marchent. Quand une Lumix se connecte, elle est reconnue toute seule.</p>` },
+      <p>Quel que soit l'appareil, <b>Photos</b> (carte SD ou dossier), l'<b>Éditeur photo</b>, <b>LensFocus</b> et les LUT <b>.cube</b> marchent. Quand une Lumix se connecte, elle est reconnue toute seule.</p>` },
   { id: "devices", icon: "📷", title: "Mes appareils (plusieurs caméras)", page: "connect", keys: "profil profils appareil camera plusieurs nom derniere connexion notes",
     body: `<p>Chaque caméra connectée apparaît en haut de la page Connexion avec <b>son nom, son modèle, la date de sa dernière connexion</b> et le nombre de connexions.</p>
     <ul><li><b>Modifier</b> : donne-lui un nom (« S5D de Timéo », « Caméra B du tournage »), une couleur et des notes (objectif, réglages habituels, propriétaire…).</li>
@@ -49,14 +49,14 @@ const HELP = [
     body: `<ul><li>Lis la carte <b>en Wi-Fi</b> (caméra connectée) ou un <b>dossier</b> (lecteur de carte, câble USB).</li>
     <li>Clic pour sélectionner, Maj+clic pour une plage. « Copier sur le PC » range les photos dans le dossier choisi dans Paramètres.</li>
     <li>Double-clic : visionneuse avec zoom à la molette (clic sur le % pour voir les pixels).</li>
-    <li>Sélectionne plusieurs photos puis « TimFocus » pour les empiler.</li></ul>` },
+    <li>Sélectionne plusieurs photos puis « LensFocus » pour les empiler.</li></ul>` },
   { id: "editor", icon: "✎", title: "Éditeur photo", page: "retouch", keys: "editeur retouche reglages filtres recadrer redresser correction effacer texte cadre export",
     body: `<ul><li><b>Outils</b> : réglages (avec bouton Auto), détails, courbes, balance des blancs, couleurs, recadrage (et recadrage auto), rotation et redressement auto, perspective, agrandir, sélectif, pinceau, correction, effet de focus, vignettage, portrait, texte, cadres, looks, double exposition.</li>
     <li><b>Filtres</b> : HDR, film, noir et blanc, drama… ils se combinent.</li>
     <li><b>Correction</b> : peins sur un objet ou une personne, au relâchement le décor est reconstruit.</li>
     <li>Maintiens <b>« Avant »</b> (ou la barre d'espace) pour comparer avec l'original. Ctrl+Z annule.</li></ul>` },
-  { id: "focus", icon: "◎", title: "TimFocus : empiler des mises au point", page: "focus", keys: "timfocus empilement focus stacking macro net bracketing trepied fantomes coeurs",
-    body: `<p>TimFocus assemble plusieurs photos faites avec une mise au point différente pour obtenir une image <b>nette de près comme de loin</b> (macro, produits, paysages avec premier plan).</p>
+  { id: "focus", icon: "◎", title: "LensFocus : empiler des mises au point", page: "focus", keys: "lensfocus timfocus empilement focus stacking macro net bracketing trepied fantomes coeurs",
+    body: `<p>LensFocus assemble plusieurs photos faites avec une mise au point différente pour obtenir une image <b>nette de près comme de loin</b> (macro, produits, paysages avec premier plan).</p>
     <p><b>Pour réussir :</b></p>
     <ul><li>Appareil sur <b>trépied</b>, même cadrage, même exposition.</li>
     <li>Sur la S5D : <b>bracketing de mise au point</b> (10 à 30 photos en macro, 3 à 5 en paysage).</li>
@@ -72,7 +72,7 @@ const HELP = [
   { id: "keys", icon: "⌨", title: "Raccourcis clavier", page: null, keys: "raccourcis clavier ctrl touche f1 espace",
     body: `<table class="tbl"><tbody>
       <tr><td><kbd>F1</kbd></td><td>Ouvrir l'aide</td></tr>
-      <tr><td><kbd>Ctrl</kbd> + <kbd>S</kbd></td><td>Enregistrer (éditeur, TimFocus)</td></tr>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>S</kbd></td><td>Enregistrer (éditeur, LensFocus)</td></tr>
       <tr><td><kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>S</kbd></td><td>Enregistrer sous…</td></tr>
       <tr><td><kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Ctrl</kbd> + <kbd>Y</kbd></td><td>Annuler / rétablir (éditeur)</td></tr>
       <tr><td><kbd>Espace</kbd> (maintenu)</td><td>Voir l'original (éditeur)</td></tr>
@@ -80,16 +80,16 @@ const HELP = [
     </tbody></table>` },
   { id: "trouble", icon: "🛠", title: "Dépannage", page: null, keys: "probleme marche pas introuvable saccade noir pare-feu smartscreen heif lent memoire erreur",
     body: `<ul>
-    <li><b>Caméra introuvable</b> : le PC doit être sur le Wi-Fi de la caméra (adresse 192.168.54.x). Coupe Lumix Sync et le Bluetooth du téléphone, puis entre 192.168.54.1 et « Utiliser ».</li>
+    <li><b>Caméra introuvable</b> : le PC et la caméra doivent être sur le même Wi-Fi (celui de la caméra, en 192.168.54.x, ou celui de ta box). Coupe Lumix Sync et le Bluetooth du téléphone, puis relance la recherche ou entre l'adresse de la caméra et « Utiliser ».</li>
     <li><b>Pas de direct</b> : autorise LensForge dans le pare-feu Windows (réseaux privés) ; le retour vidéo arrive par le réseau.</li>
-    <li><b>Direct saccadé</b> : Paramètres → Performances → qualité du direct « Normale », rapproche le PC de la caméra.</li>
+    <li><b>Direct saccadé</b> : rapproche le PC de la caméra (ou de la box) et éloigne-le des autres appareils Wi-Fi. Si ça ne suffit pas : Paramètres → Performances → qualité du direct « Légère ».</li>
     <li><b>« Windows a protégé votre ordinateur »</b> : le logiciel n'est pas signé ; « Informations complémentaires » → « Exécuter quand même ».</li>
     <li><b>HEIF grisé</b> : il faut la version installée (module pillow-heif).</li>
-    <li><b>TimFocus très lent ou qui s'arrête</b> : choisis « Rapide » ou une taille plus petite, ferme les autres logiciels.</li>
+    <li><b>LensFocus très lent ou qui s'arrête</b> : choisis « Rapide » ou une taille plus petite, ferme les autres logiciels.</li>
     <li><b>Image noire / éditeur vide</b> : mets à jour Windows et le pilote de la carte graphique (WebGL2 nécessaire).</li></ul>` },
   { id: "versions", icon: "★", title: "Versions et mises à jour", page: "about", keys: "version mise a jour nouveautes installer numero",
     body: `<p>Chaque mise à jour a un numéro <code>X.Y.Z</code> : <b>Y</b> augmente avec de nouvelles fonctions, <b>Z</b> pour les petites corrections. La liste des changements est dans <b>À propos → Nouveautés</b>.</p>
-    <p>Pour mettre à jour : lance le nouveau <b>LensForge_Setup.exe</b>. Tes presets, LUT, appareils et paramètres sont conservés.</p>` },
+    <p>Quand une nouvelle version existe, LensForge te prévient (message et petit son) : « Mettre à jour » la télécharge et l'installe toute seule. Tes presets, LUT, appareils et paramètres sont conservés.</p>` },
 ];
 
 const PAGE_TIPS = {
@@ -97,7 +97,7 @@ const PAGE_TIPS = {
   control: "Tourne la molette de la souris sur un réglage sous l'image pour le changer. Le look choisi est retenu pour cette caméra.",
   settings: "Clique sur « Détecter les réglages » pour afficher tout ce que ta caméra accepte en Wi-Fi.",
   presets: "Règle la caméra, « Capturer », puis « Appliquer » pour tout remettre en un clic.",
-  photos: "Sélectionne plusieurs photos d'une même scène puis « TimFocus » pour les empiler.",
+  photos: "Sélectionne plusieurs photos d'une même scène puis « LensFocus » pour les empiler.",
   retouch: "Maintiens la barre d'espace pour comparer avec l'original. Ctrl+S pour enregistrer.",
   focus: "Trépied, même cadrage, bracketing de mise au point : c'est la recette d'un empilement parfait.",
   editor: "L'image d'exemple est en V-Log : la LUT s'affiche comme sur la caméra. Regarde la gamme de gris pour les ombres et les hautes lumières.",
@@ -120,7 +120,7 @@ const Help = {
       d.id = "help-" + h.id;
       if (words.length || this.open === h.id) d.open = true;
       d.innerHTML = `<summary><span class="hi">${h.icon}</span>${esc(h.title)}</summary><div class="help-body">${h.body}
-        ${h.page ? `<button class="small mt" data-go="${h.page}">Aller à « ${esc(($(`nav button[data-page="${h.page}"] span`) || {}).textContent || h.page)} »</button>` : ""}</div>`;
+        ${h.page ? `<button class="small mt" data-go="${h.page}">${esc(I18N.t("Aller à « {0} »", ($(`nav button[data-page="${h.page}"] span`) || {}).textContent || h.page))}</button>` : ""}</div>`;
       const go = $("[data-go]", d);
       if (go) go.onclick = () => showPage(go.dataset.go);
       list.appendChild(d);
@@ -167,7 +167,7 @@ const TOUR = [
   { sel: 'nav button[data-page="presets"]', t: "Presets", x: "Garde tes réglages préférés et rappelle-les en un clic." },
   { sel: 'nav button[data-page="photos"]', t: "Photos", x: "La carte SD en Wi-Fi ou dans un lecteur : aperçu, zoom et copie sur le PC." },
   { sel: 'nav button[data-page="retouch"]', t: "Éditeur photo", x: "Réglages, filtres, recadrage automatique, correction d'objets, texte… puis Enregistrer dans tous les formats." },
-  { sel: 'nav button[data-page="focus"]', t: "TimFocus", x: "Empile plusieurs mises au point pour une photo nette de près comme de loin." },
+  { sel: 'nav button[data-page="focus"]', t: "LensFocus", x: "Empile plusieurs mises au point pour une photo nette de près comme de loin." },
   { sel: 'nav button[data-page="editor"]', t: "LUT", x: "Crée tes looks pour le V-Log et copie-les sur la carte SD avec « Carte SD »." },
   { sel: 'nav button[data-page="prefs"]', t: "Paramètres", x: "Démarrage, apparence, dossiers, performances, sons et sauvegarde de tous tes réglages." },
   { sel: "#btnHelpTop", t: "L'aide, toujours là", x: "Ce bouton (ou la touche F1) ouvre l'aide : guides par fonction, raccourcis et dépannage." },
@@ -239,9 +239,13 @@ const News = {
   list: [],
   async load() { try { this.list = await api("/api/changelog"); } catch (e) { this.list = []; } return this.list; },
   html(entry) { return `<ul class="news">${entry.items.map((i) => `<li>${md(i)}</li>`).join("")}</ul>`; },
+  translated(e) { return I18N.isFr || e.items.every((i) => I18N.has(md(i))); },
   renderAbout() {
-    $("#aboutNewsVer").textContent = this.list[0] ? "version " + this.list[0].version : "";
-    $("#aboutNewsList").innerHTML = this.list.map((e, k) => `<details class="news-v"${k === 0 ? " open" : ""}><summary><b>${esc(e.version)}</b> <span class="muted small">${esc(e.date)}</span></summary>${this.html(e)}</details>`).join("");
+    $("#aboutNewsVer").textContent = this.list[0] ? I18N.t("version {0}", this.list[0].version) : "";
+    const one = (e, k, raw) => `<details class="news-v"${k === 0 ? " open" : ""}${raw ? ' translate="no"' : ""}><summary><b>${esc(e.version)}</b> <span class="muted small">${esc(raw ? e.date : I18N.date(e.date))}</span></summary>${this.html(e)}</details>`;
+    const shown = this.list.filter((e) => this.translated(e)), rest = this.list.filter((e) => !this.translated(e));
+    $("#aboutNewsList").innerHTML = shown.map((e, k) => one(e, k, false)).join("") +
+      (rest.length ? `<details class="news-v"><summary class="muted small">${esc(I18N.t("Versions précédentes (en français)"))}</summary>${rest.map((e) => one(e, 1, true)).join("")}</details>` : "");
   },
   showCurrent() {
     const e = this.list[0];
