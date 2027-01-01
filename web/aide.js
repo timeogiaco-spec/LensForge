@@ -13,6 +13,13 @@ const HELP = [
     </ol>
     <p>La caméra est ensuite mémorisée dans <b>Mes appareils</b> : la prochaine fois, un clic suffit (ou rien du tout si « Se reconnecter à la dernière caméra » est activé dans Paramètres).</p>
     <p class="muted">Astuce : coupe le Bluetooth du téléphone et ferme Lumix Sync, sinon la caméra reste occupée avec le téléphone.</p>` },
+  { id: "camera", icon: "📷", title: "Choisir son appareil photo (compatibilité)", page: "connect", keys: "appareil marque modele compatible compatibilite sony canon nikon fujifilm olympus om system gopro ricoh pentax leica s5 s5d gh6 choisir changer",
+    body: `<p>Lumix Studio s'adapte à ton appareil. Choisis-le dans <b>Connexion</b> (bandeau « Mon appareil ») ou <b>Paramètres → Mon appareil photo</b> : d'abord la <b>marque</b>, puis le <b>modèle</b>. Une fiche indique ce qui marche, fonction par fonction.</p>
+      <ul><li><b>Compatible (testé ou non testé)</b> : les Panasonic Lumix qui se pilotent avec les applis Image App ou LUMIX Sync. Lumix Studio parle leur protocole Wi-Fi.</li>
+      <li><b>À vérifier</b> : Lumix très récentes (S9, S1 II…) dont la connexion a peut-être changé. Essaie, et dis-nous si ça marche.</li>
+      <li><b>Pas encore</b> : Sony, Canon, OM System, Ricoh/Pentax, GoPro ont un protocole connu, différent de celui de Panasonic. Leur pilotage pourra être ajouté.</li>
+      <li><b>Non pilotable</b> : Nikon, Fujifilm, Leica, DJI… ne publient pas leur protocole ; seule leur appli pilote l'appareil.</li></ul>
+      <p>Quel que soit l'appareil, <b>Photos</b> (carte SD ou dossier), l'<b>Éditeur photo</b>, <b>TimFocus</b> et les LUT <b>.cube</b> marchent. Quand une Lumix se connecte, elle est reconnue toute seule.</p>` },
   { id: "devices", icon: "📷", title: "Mes appareils (plusieurs caméras)", page: "connect", keys: "profil profils appareil camera plusieurs nom derniere connexion notes",
     body: `<p>Chaque caméra connectée apparaît en haut de la page Connexion avec <b>son nom, son modèle, la date de sa dernière connexion</b> et le nombre de connexions.</p>
     <ul><li><b>Modifier</b> : donne-lui un nom (« S5D de Timéo », « Caméra B du tournage »), une couleur et des notes (objectif, réglages habituels, propriétaire…).</li>
@@ -153,6 +160,7 @@ const Help = {
 const TOUR = [
   { t: "Bienvenue dans Lumix Studio 👋", x: "En une minute, voici où se trouve chaque chose. Tu peux passer la visite et la relancer quand tu veux depuis Aide." },
   { sel: 'nav button[data-page="connect"]', page: "connect", t: "Connexion", x: "Commence ici : connecte le PC au Wi-Fi de la caméra, puis « Rechercher » et « Connecter »." },
+  { sel: "#camBar", page: "connect", t: "Mon appareil", x: "Ton appareil photo choisi, avec sa compatibilité. « Changer » pour en prendre un autre : les pages s'adaptent." },
   { sel: "#devicesCard", page: "connect", t: "Mes appareils", x: "Chaque caméra connectée est mémorisée avec son nom, son modèle et sa dernière connexion. Donne-lui un nom et des notes avec « Modifier »." },
   { sel: 'nav button[data-page="control"]', t: "Contrôle", x: "Le retour vidéo en direct avec ta LUT, l'histogramme, le zébra, et les boutons Photo et REC." },
   { sel: 'nav button[data-page="settings"]', t: "Réglages caméra", x: "ISO, vitesse, ouverture, balance des blancs… à la molette de la souris." },
@@ -255,8 +263,11 @@ document.addEventListener("lumix-ready", async () => {
   const ver = STATUS.version || (News.list[0] && News.list[0].version);
   const last = store.get("lastVersion", null);
   store.set("lastVersion", ver);
-  if (!store.get("tourDone", false) && !last) setTimeout(() => Tour.start(), 600);     // tout premier lancement
+  const noCam = !store.get("camera", null);
+  if (!store.get("tourDone", false) && !last) setTimeout(() => CamWelcome.open(() => Tour.start(), "Bienvenue dans Lumix Studio"), 500);   // tout premier lancement
+  else if (last && last !== ver && noCam) setTimeout(() => CamWelcome.open(() => News.showCurrent(), `Nouveau dans la version ${ver}`), 500);
   else if (last && last !== ver) setTimeout(() => News.showCurrent(), 500);             // après une mise à jour
+  else if (store.get("askCamera", false) || noCam && !STATUS.connected && store.get("camAsked", 0) < 1) { store.set("camAsked", 1); setTimeout(() => CamWelcome.open(), 500); }
   Help.renderTip(currentPage);
 });
 window.Help = Help; window.Tour = Tour; window.News = News; window.Modal = Modal;

@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-3.7.0-e8b931" alt="version 3.7.0">
+  <img src="https://img.shields.io/badge/version-3.8.0-e8b931" alt="version 3.8.0">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-3d9bff" alt="Windows 10 et 11">
   <img src="https://img.shields.io/badge/langue-fran%C3%A7ais-4fd16b" alt="français">
 </p>
@@ -34,6 +34,8 @@ Sans installation : télécharge `LumixStudio_portable.zip`, décompresse-le et 
 | **Éditeur photo** : outils, filtres, correction, export | **TimFocus** : une photo nette de près comme de loin |
 | ![Photos](docs/photos.png) | ![Paramètres](docs/parametres.png) |
 | **Photos** : la carte SD en Wi-Fi ou dans un lecteur | **Paramètres** : démarrage, apparence, fichiers, performances |
+| ![Choix de la marque](docs/appareil-marques.png) | ![Fiche de compatibilité](docs/appareil.png) |
+| **Mon appareil photo** : la marque, puis le modèle | **Compatibilité** : ce qui marche, fonction par fonction |
 
 ## Fonctions
 
@@ -54,6 +56,7 @@ Sans installation : télécharge `LumixStudio_portable.zip`, décompresse-le et 
 - **Carte SD** : copie des LUT sur la carte, prêtes à charger dans la caméra.
 
 ### ⚙ Logiciel
+- **Mon appareil photo** : choisis ta marque puis ton modèle (plus de 200 appareils Wi-Fi recensés) ; une fiche montre ce qui marche fonction par fonction, et le logiciel s'adapte. Une Lumix connectée est reconnue toute seule.
 - **Paramètres** : lancement avec Windows, page d'ouverture, reconnexion automatique, thèmes clair / sombre / OLED, couleur d'accent, taille du texte, barre compacte, dossier des photos, formats par défaut, performances, sons et notifications, **sauvegarde et restauration** de tous tes réglages.
 - **Aide** : visite guidée, guide complet avec recherche (touche F1), conseils sur chaque page, raccourcis clavier et dépannage.
 - **Nouveautés** affichées après chaque mise à jour.
@@ -71,15 +74,28 @@ La caméra apparaît ensuite dans **Mes appareils**. Si Windows le demande, auto
 
 ## Compatibilité
 
+Choisis ton appareil dans Lumix Studio (**Connexion → Mon appareil**, ou **Paramètres → Mon appareil photo**) : une fiche indique ce qui marche avec ton modèle.
+
+| Marque | Pilotage par Lumix Studio | Comment l'appareil se pilote |
+|---|---|---|
+| **Panasonic Lumix** (S5, S5D, S5 II, S1, GH5, GH6, GH7, G9, G9 II, GX, LX100, TZ…) | ✅ Oui (S5D et S5 testées) | Protocole Wi-Fi des applis Image App et LUMIX Sync |
+| Lumix les plus récentes (S9, S1 II, S1R II) | ⚠️ À vérifier | La connexion a peut-être changé |
+| **Sony** (α7 / α1 / α9 / α6000, FX, ZV, RX) | ⏳ Pas encore | Camera Remote API (anciens modèles) ou Camera Remote SDK officiel |
+| **Canon** (EOS R, M, reflex récents, PowerShot) | ⏳ Pas encore | CCAPI officielle, à activer sur l'appareil |
+| **OM System / Olympus**, **Ricoh / Pentax**, **GoPro** | ⏳ Pas encore | Protocoles Wi-Fi HTTP connus (OI.Share, Image Sync, Open GoPro) |
+| **Nikon, Fujifilm, Leica, Hasselblad, DJI, Insta360** | ❌ Non | Seulement par l'appli du fabricant |
+
+Quel que soit l'appareil, ces fonctions marchent :
+
 | Fonction | Panasonic Lumix | Autres marques |
 |---|---|---|
-| Connexion, Contrôle, Réglages caméra, Presets, direct | ✅ Wi-Fi | ❌ |
+| Connexion, Contrôle, Réglages caméra, Presets, direct | ✅ Wi-Fi | voir ci-dessus |
 | Photos — carte en Wi-Fi | ✅ | ❌ |
 | Photos — carte SD ou dossier | ✅ JPEG, RAW .RW2, vidéos | ✅ JPEG, vidéos |
-| Éditeur photo, TimFocus | ✅ | ✅ JPEG, PNG, WebP… |
-| LUT `.vlt` et copie sur la carte | ✅ | ❌ |
+| Éditeur photo, TimFocus, LUT `.cube` | ✅ | ✅ JPEG, PNG, WebP… |
+| LUT `.vlt` dans la caméra | ✅ | ❌ |
 
-Chaque marque a son propre protocole de pilotage : Lumix Studio parle celui de Panasonic. Les autres Lumix récentes avec Wi-Fi devraient fonctionner en grande partie ; « Détecter les réglages » montre ce que ton modèle accepte.
+Chaque marque a son propre protocole de pilotage : Lumix Studio parle celui de Panasonic. « Pas encore » veut dire que le protocole est connu et qu'il pourra être ajouté dans une prochaine version.
 
 ## Versions
 

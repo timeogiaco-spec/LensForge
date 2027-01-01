@@ -63,7 +63,7 @@
   <!-- CONNEXION -->
   <section id="page-connect" class="page">
     <h1>Connexion</h1>
-    <div class="note small"><b>Compatibilité :</b> le pilotage (Connexion, Contrôle, Réglages, Presets, Photos en Wi-Fi) fonctionne avec les <b>Panasonic Lumix</b>. Photos depuis une carte SD, Éditeur photo et TimFocus fonctionnent avec <b>toutes les marques</b> (JPEG). <a href="#" id="lnkAbout">Détails</a></div>
+    <div class="cambar" id="camBar"></div>
     <div id="demoBanner" class="banner hidden">Mode démo : caméra simulée. Lance <code>Lancer.bat</code> pour ta vraie caméra.</div>
     <div class="card" id="devicesCard">
       <div class="head-row"><h2 style="margin:0">Mes appareils</h2><span class="muted small" id="devCount"></span></div>
@@ -377,6 +377,11 @@
       <div id="aboutNewsList"></div>
     </div>
     <div class="card">
+      <div class="head-row"><h2 style="margin:0">Ton appareil est-il compatible ?</h2><span class="muted small" id="camCount"></span></div>
+      <p class="muted small">Cherche n'importe quel appareil photo Wi-Fi pour voir ce que Lumix Studio peut faire avec (ça ne change pas ton appareil enregistré).</p>
+      <div id="camPickAbout"></div>
+    </div>
+    <div class="card">
       <h2>Compatibilité par fonction</h2>
       <table class="tbl">
         <thead><tr><th>Fonction</th><th>Panasonic Lumix</th><th>Autres marques</th></tr></thead>
@@ -410,7 +415,8 @@
     <p class="muted">Réglages du logiciel. Tout est enregistré automatiquement.</p>
     <div class="prefs-layout">
       <div class="prefs-nav" id="prefsNav">
-        <button data-s="start" class="on">🚀 Démarrage et connexion</button>
+        <button data-s="camera" class="on">📷 Mon appareil photo</button>
+        <button data-s="start">🚀 Démarrage et connexion</button>
         <button data-s="look">🎨 Apparence</button>
         <button data-s="files">📁 Dossiers et fichiers</button>
         <button data-s="perf">⚡ Performances</button>
@@ -418,6 +424,12 @@
         <button data-s="data">💾 Sauvegarde et données</button>
       </div>
       <div class="prefs-body">
+        <div class="card pref-sec" data-s="camera">
+          <h2>Mon appareil photo</h2>
+          <p class="muted small">Lumix Studio adapte ses pages à ton appareil : les pages de pilotage sont signalées si ton modèle ne peut pas être piloté. Quand une Lumix se connecte, elle est reconnue toute seule.</p>
+          <div id="camPickPrefs"></div>
+          <div class="prow"><div><b>Demander l'appareil à chaque lancement</b><small>Pratique si tu alternes entre plusieurs appareils.</small></div><label class="switch"><input type="checkbox" id="pAskCamera"><span></span></label></div>
+        </div>
         <div class="card pref-sec" data-s="start">
           <h2>Démarrage et connexion</h2>
           <div class="prow"><div><b>Lancer Lumix Studio au démarrage du PC</b><small id="autoStartNote"></small></div><label class="switch"><input type="checkbox" id="autoStart"><span></span></label></div>
@@ -504,7 +516,9 @@
 <script src="/web/editor-tools.js"></script>
 <script src="/web/focus.js"></script>
 <script src="/web/parametres.js"></script>
+<script src="/web/cameras.js"></script>
 <script src="/web/appareils.js"></script>
 <script src="/web/aide.js"></script>
+<script src="/web/choix-appareil.js"></script>
 </body>
 </html>

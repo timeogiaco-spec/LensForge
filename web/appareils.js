@@ -25,7 +25,11 @@ const Devices = {
 
   async refresh() {
     try { this.list = await api("/api/devices"); } catch (e) { this.list = []; }
-    if (STATUS.connected && STATUS.device) this.current = STATUS.device;
+    if (STATUS.connected && STATUS.device) {
+      this.current = STATUS.device;
+      const d = this.list.find((x) => x.id === this.current);
+      if (d && d.model && window.CamAdapt) CamAdapt.detected(d.model);
+    }
     this.showBrand();
     this.render();
   },
@@ -43,7 +47,8 @@ const Devices = {
       const el = document.createElement("div");
       el.className = "dev" + (on ? " on" : "");
       el.style.setProperty("--dc", d.color || DEV_COLORS[0]);
-      const sub = [d.model, d.camera_name && d.camera_name !== d.label ? d.camera_name : "", d.demo ? "démo" : d.host].filter(Boolean).join(" · ");
+      const cm = window.Cameras && Cameras.detect(d.model);
+      const sub = [cm ? cm.name : d.model, d.camera_name && d.camera_name !== d.label ? d.camera_name : "", d.demo ? "démo" : d.host].filter(Boolean).join(" · ");
       el.innerHTML = `
         <div class="dev-top"><span class="dev-dot"></span><div class="grow"><div class="dev-name">${esc(d.label)}</div><div class="muted small">${esc(sub)}</div></div>
           ${on ? '<span class="dev-badge">Connectée</span>' : ""}</div>
@@ -95,6 +100,7 @@ const Devices = {
     if (!dev) return;
     this.current = dev.id;
     store.set("lastDevice", dev.id);
+    if (dev.model && window.CamAdapt) CamAdapt.detected(dev.model);
     this.refresh().then(() => this.showBrand());
   },
 
@@ -108,7 +114,7 @@ const Devices = {
 
   showBrand() {
     const d = this.list.find((x) => x.id === this.current);
-    $("#brandSub").textContent = d && STATUS.connected ? d.label : "S5 · S5D";
+    $("#brandSub").textContent = d && STATUS.connected ? d.label : window.CamAdapt ? CamAdapt.brandText() : "";
   },
 
   async autoReconnect(goControl) {
@@ -132,4 +138,5 @@ const Devices = {
 setInterval(() => { if (currentPage === "connect" && Devices.list.length) Devices.render(); }, 60000);   // « il y a 5 min » à jour
 document.addEventListener("pagechange", (e) => { if (e.detail === "connect") Devices.refresh(); });
 Devices.refresh();
+document.addEventListener("lumix-ready", () => Devices.refresh());
 window.Devices = Devices;

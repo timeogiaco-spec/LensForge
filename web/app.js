@@ -80,7 +80,7 @@ function showPage(name) {
   document.dispatchEvent(new CustomEvent("pagechange", { detail: name }));
 }
 $$("nav button").forEach((b) => b.addEventListener("click", () => showPage(b.dataset.page)));
-$("#lnkAbout").addEventListener("click", (e) => { e.preventDefault(); showPage("about"); });
+const lnkAbout = $("#lnkAbout"); if (lnkAbout) lnkAbout.addEventListener("click", (e) => { e.preventDefault(); showPage("about"); });
 
 let STATUS = {};
 async function refreshStatus() {
@@ -701,7 +701,8 @@ $("#fontSize").oninput = (e) => { store.set("fs", +e.target.value); applyLook();
   if (ll) setLiveLut(ll);
   const lvs = store.get("liveSize", ""); if (lvs) $("#lvSize").value = lvs;
   const sp = store.get("startPage", "auto");
-  const page = sp === "auto" ? (STATUS.connected ? "control" : "connect") : sp === "last" ? store.get("lastPage", "connect") : sp;
+  const cam = window.Cameras && Cameras.current();
+  const page = sp === "auto" ? (STATUS.connected ? "control" : cam && !Cameras.controllable(cam) ? "photos" : "connect") : sp === "last" ? store.get("lastPage", "connect") : sp;
   showPage(page);
   if (STATUS.connected) refreshValues();
   else if (store.get("autoReconnect", true) && window.Devices) Devices.autoReconnect(sp === "auto");

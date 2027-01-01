@@ -2,6 +2,15 @@
 
 Numéro de version : `X.Y.Z`. **Y** augmente à chaque ajout de fonctions, **Z** pour les petites corrections, **X** pour les grands changements.
 
+## 3.8.0 — 1er janvier 2027
+- **Choisis ton appareil photo** : un menu par marque, puis par modèle, avec recherche. Il apparaît au premier lancement, et reste disponible dans Connexion et dans Paramètres → Mon appareil photo.
+- **Fiche de compatibilité** pour chaque modèle : ce qui marche fonction par fonction (pilotage, direct, photos en Wi-Fi, éditeur, TimFocus, LUT).
+- **Recensement des appareils Wi-Fi** : plus de 200 modèles de 14 marques (Panasonic, Sony, Canon, Nikon, Fujifilm, OM System, Ricoh/Pentax, Leica, GoPro, DJI…), avec la façon dont chacun se pilote.
+- **Le logiciel s'adapte** : avec un appareil qui ne peut pas être piloté, les pages Contrôle, Réglages, Presets et Carte SD sont signalées, et Lumix Studio s'ouvre sur Photos.
+- Ta Lumix est **reconnue toute seule** à la connexion (ex. DC-S5D → LUMIX S5D).
+- Dans À propos : « Ton appareil est-il compatible ? » pour vérifier n'importe quel modèle.
+- Option « Demander l'appareil à chaque lancement ».
+
 ## 3.7.0 — 1er janvier 2027
 - Nouvelle page **Paramètres** : démarrage et connexion, apparence, dossiers et fichiers, performances, sons, sauvegarde de tous tes réglages.
 - **Mes appareils** : chaque caméra connectée est mémorisée avec son nom, son modèle, sa date de dernière connexion, tes notes et son look du direct. Un clic pour s'y reconnecter.
