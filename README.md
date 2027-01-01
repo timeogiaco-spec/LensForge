@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-3.8.0-e8b931" alt="version 3.8.0">
+  <img src="https://img.shields.io/badge/version-3.8.1-e8b931" alt="version 3.8.1">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-3d9bff" alt="Windows 10 et 11">
   <img src="https://img.shields.io/badge/langue-fran%C3%A7ais-4fd16b" alt="français">
 </p>
@@ -80,9 +80,9 @@ Choisis ton appareil dans Lumix Studio (**Connexion → Mon appareil**, ou **Par
 |---|---|---|
 | **Panasonic Lumix** (S5, S5D, S5 II, S1, GH5, GH6, GH7, G9, G9 II, GX, LX100, TZ…) | ✅ Oui (S5D et S5 testées) | Protocole Wi-Fi des applis Image App et LUMIX Sync |
 | Lumix les plus récentes (S9, S1 II, S1R II) | ⚠️ À vérifier | La connexion a peut-être changé |
-| **Sony** (α7 / α1 / α9 / α6000, FX, ZV, RX) | ⏳ Pas encore | Camera Remote API (anciens modèles) ou Camera Remote SDK officiel |
-| **Canon** (EOS R, M, reflex récents, PowerShot) | ⏳ Pas encore | CCAPI officielle, à activer sur l'appareil |
-| **OM System / Olympus**, **Ricoh / Pentax**, **GoPro** | ⏳ Pas encore | Protocoles Wi-Fi HTTP connus (OI.Share, Image Sync, Open GoPro) |
+| **Sony** (α7 / α1 / α9 / α6000, FX, ZV, RX) | ⏳ Pas encore géré | Camera Remote API (anciens modèles) ou Camera Remote SDK officiel |
+| **Canon** (EOS R, M, reflex récents, PowerShot) | ⏳ Pas encore géré | CCAPI officielle, à activer sur l'appareil |
+| **OM System / Olympus**, **Ricoh / Pentax**, **GoPro** | ⏳ Pas encore géré | Protocoles Wi-Fi HTTP connus (OI.Share, Image Sync, Open GoPro) |
 | **Nikon, Fujifilm, Leica, Hasselblad, DJI, Insta360** | ❌ Non | Seulement par l'appli du fabricant |
 
 Quel que soit l'appareil, ces fonctions marchent :
@@ -95,7 +95,7 @@ Quel que soit l'appareil, ces fonctions marchent :
 | Éditeur photo, TimFocus, LUT `.cube` | ✅ | ✅ JPEG, PNG, WebP… |
 | LUT `.vlt` dans la caméra | ✅ | ❌ |
 
-Chaque marque a son propre protocole de pilotage : Lumix Studio parle celui de Panasonic. « Pas encore » veut dire que le protocole est connu et qu'il pourra être ajouté dans une prochaine version.
+Chaque marque a son propre protocole de pilotage : Lumix Studio parle celui de Panasonic. « Pas encore géré » veut dire que le langage de pilotage de la marque est connu et documenté, mais que Lumix Studio ne le parle pas encore : il faut l'ajouter au logiciel (rien à faire de ton côté).
 
 ## Versions
 

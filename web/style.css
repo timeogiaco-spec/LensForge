@@ -393,7 +393,7 @@ kbd { background: var(--panel3); border: 1px solid var(--line); border-bottom-wi
 body.noanim .cdd-pop { animation: none; }
 .cdd-search { padding: 8px; border-bottom: 1px solid var(--line); }
 .cdd-search input { width: 100%; }
-.cdd-list { max-height: 330px; overflow: auto; padding: 5px; }
+.cdd-list { max-height: 330px; overflow: auto; padding: 5px; overscroll-behavior: contain; position: relative; }
 .cdd-group { font-size: .72em; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding: 10px 10px 4px; position: sticky; top: -5px; background: var(--panel); }
 .cdd-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 9px; cursor: pointer; }
 .cdd-item:hover, .cdd-item.hi { background: var(--panel2); }
@@ -440,7 +440,7 @@ nav button.locked { opacity: .55; }
 nav button.locked::after { content: "🔒"; font-size: .7em; margin-left: auto; }
 body.compact nav button.locked::after { display: none; }
 .modal.wide .modal-card { width: min(780px, 94vw); overflow: visible; }
-.modal.wide .modal-card .cdd-list { max-height: min(330px, 40vh); }
+.cdd-pop.up { top: auto; bottom: calc(100% + 6px); }
 .cw-ask { display: flex; align-items: center; gap: 7px; cursor: pointer; }
 @media (max-width: 820px) { .cpick-row, .cfeats { grid-template-columns: 1fr; } }
 .modal.wide { overflow-y: auto; padding: 4vh 0; }

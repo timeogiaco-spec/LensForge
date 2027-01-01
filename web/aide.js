@@ -17,8 +17,8 @@ const HELP = [
     body: `<p>Lumix Studio s'adapte à ton appareil. Choisis-le dans <b>Connexion</b> (bandeau « Mon appareil ») ou <b>Paramètres → Mon appareil photo</b> : d'abord la <b>marque</b>, puis le <b>modèle</b>. Une fiche indique ce qui marche, fonction par fonction.</p>
       <ul><li><b>Compatible (testé ou non testé)</b> : les Panasonic Lumix qui se pilotent avec les applis Image App ou LUMIX Sync. Lumix Studio parle leur protocole Wi-Fi.</li>
       <li><b>À vérifier</b> : Lumix très récentes (S9, S1 II…) dont la connexion a peut-être changé. Essaie, et dis-nous si ça marche.</li>
-      <li><b>Pas encore</b> : Sony, Canon, OM System, Ricoh/Pentax, GoPro ont un protocole connu, différent de celui de Panasonic. Leur pilotage pourra être ajouté.</li>
-      <li><b>Non pilotable</b> : Nikon, Fujifilm, Leica, DJI… ne publient pas leur protocole ; seule leur appli pilote l'appareil.</li></ul>
+      <li><b>Pas encore géré</b> : Sony, Canon, OM System, Ricoh/Pentax, GoPro ont un langage de pilotage connu, différent de celui de Panasonic. Tu n'as rien à faire : c'est au logiciel de l'apprendre, dans une future version (pas encore de date).</li>
+      <li><b>Non pilotable</b> : Nikon, Fujifilm, Leica, DJI… ne publient pas leur langage de pilotage ; seule leur appli pilote l'appareil.</li></ul>
       <p>Quel que soit l'appareil, <b>Photos</b> (carte SD ou dossier), l'<b>Éditeur photo</b>, <b>TimFocus</b> et les LUT <b>.cube</b> marchent. Quand une Lumix se connecte, elle est reconnue toute seule.</p>` },
   { id: "devices", icon: "📷", title: "Mes appareils (plusieurs caméras)", page: "connect", keys: "profil profils appareil camera plusieurs nom derniere connexion notes",
     body: `<p>Chaque caméra connectée apparaît en haut de la page Connexion avec <b>son nom, son modèle, la date de sa dernière connexion</b> et le nombre de connexions.</p>

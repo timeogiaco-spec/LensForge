@@ -2,6 +2,11 @@
 
 Numéro de version : `X.Y.Z`. **Y** augmente à chaque ajout de fonctions, **Z** pour les petites corrections, **X** pour les grands changements.
 
+## 3.8.1 — 1er janvier 2027
+- Choix du modèle corrigé : la liste des modèles tient toujours dans la fenêtre (elle s'ouvre vers le haut s'il manque de place) et ne fait plus défiler la page.
+- Recherche plus souple : « nikon z6 », « z6ii », « z 6 ii » ou « a7 iv » trouvent le bon modèle.
+- Textes plus clairs : « Pas encore géré » (Lumix Studio doit encore apprendre à piloter cette marque, rien à faire de ton côté) et « Appli de la marque seulement ».
+
 ## 3.8.0 — 1er janvier 2027
 - **Choisis ton appareil photo** : un menu par marque, puis par modèle, avec recherche. Il apparaît au premier lancement, et reste disponible dans Connexion et dans Paramètres → Mon appareil photo.
 - **Fiche de compatibilité** pour chaque modèle : ce qui marche fonction par fonction (pilotage, direct, photos en Wi-Fi, éditeur, TimFocus, LUT).

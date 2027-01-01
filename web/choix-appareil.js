@@ -10,9 +10,12 @@ function brandSummary(id) {
   const n = ms.filter((m) => Cameras.controllable(m)).length;
   if (id === "other") return ["Photos, éditeur, TimFocus", "no"];
   if (n) return [`${n} modèle${n > 1 ? "s" : ""} pilotable${n > 1 ? "s" : ""}`, "ok"];
-  if (ms.some((m) => m.status === "possible")) return ["Pilotage possible plus tard", "soon"];
-  return ["Pilotage : appli du fabricant", "no"];
+  if (ms.some((m) => m.status === "possible")) return ["Pas encore géré", "soon"];
+  return ["Appli de la marque seulement", "no"];
 }
+
+// texte de recherche : minuscules, sans accents, « α7 » = « a7 »
+const norm = (t) => String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/α/g, "a").replace(/_/g, " ");
 
 // Un menu déroulant stylé, avec recherche et navigation au clavier.
 function Dropdown(root, { placeholder, searchPh, items, onPick }) {
@@ -27,11 +30,11 @@ function Dropdown(root, { placeholder, searchPh, items, onPick }) {
     value(v) { sel = v; const it = data.find((x) => x.value === v); root.querySelector(".cdd-val").innerHTML = it ? it.label : `<span class="muted">${placeholder}</span>`; root.querySelector(".cdd-dot").style.background = it && it.color ? it.color : "transparent"; root.classList.toggle("has-dot", !!(it && it.color)); root.classList.toggle("filled", !!it); },
     enable(on) { btn.disabled = !on; root.classList.toggle("off", !on); },
     draw() {
-      const f = q.value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      const f = norm(q.value.trim()), toks = f.split(/\s+/).filter(Boolean);
       list.innerHTML = "";
       let lastGroup = null, k = 0;
       for (const it of data) {
-        if (f && !it.search.includes(f)) continue;
+        if (f && !toks.every((t) => it.search.includes(t) || it.search.replace(/\s+/g, "").includes(t))) continue;
         if (it.group && it.group !== lastGroup) { lastGroup = it.group; list.insertAdjacentHTML("beforeend", `<div class="cdd-group">${esc(it.group)}</div>`); }
         const el = document.createElement("div");
         el.className = "cdd-item" + (it.value === sel ? " sel" : "");
@@ -46,7 +49,8 @@ function Dropdown(root, { placeholder, searchPh, items, onPick }) {
       if (f) {   // met en avant le meilleur résultat : un mot qui commence par la recherche
         const a = items_(), words = (x) => x._it.search.split(/[\s/·()\-]+/);
         const nm = (x) => (x._it.key || "");
-        let best = a.findIndex((x) => nm(x) === f || nm(x).endsWith(" " + f));
+        const fc = f.replace(/\s+/g, "");
+        let best = a.findIndex((x) => nm(x) === f || nm(x).replace(/\s+/g, "") === fc || nm(x).endsWith(" " + f));
         if (best < 0) best = a.findIndex((x) => x._it.search.startsWith(f));
         if (best < 0) best = a.findIndex((x) => words(x).some((w) => w.startsWith(f)));
         light(best < 0 ? 0 : best);
@@ -54,11 +58,25 @@ function Dropdown(root, { placeholder, searchPh, items, onPick }) {
     },
   };
   const items_ = () => [...list.querySelectorAll(".cdd-item")];
-  const light = (n) => { const a = items_(); if (!a.length) return; hi = (n + a.length) % a.length; a.forEach((x, i) => x.classList.toggle("hi", i === hi)); a[hi].scrollIntoView({ block: "nearest" }); };
+  // fait défiler la liste seule (jamais la page ni la fenêtre)
+  const reveal = (el, center) => {
+    const top = el.offsetTop, h = el.offsetHeight;   // la liste est « position: relative »
+    if (center) list.scrollTop = top - list.clientHeight / 2 + h / 2;
+    else if (top < list.scrollTop + 28) list.scrollTop = top - 28;
+    else if (top + h > list.scrollTop + list.clientHeight) list.scrollTop = top + h - list.clientHeight;
+  };
+  const light = (n) => { const a = items_(); if (!a.length) return; hi = (n + a.length) % a.length; a.forEach((x, i) => x.classList.toggle("hi", i === hi)); reveal(a[hi]); };
+  // la liste tient toujours dans la fenêtre : elle s'ouvre vers le haut s'il manque de place en bas
+  const fit = () => {
+    const r = btn.getBoundingClientRect(), below = innerHeight - r.bottom - 14, above = r.top - 14;
+    const up = below < 300 && above > below;
+    pop.classList.toggle("up", up);
+    list.style.maxHeight = Math.max(140, Math.min(360, (up ? above : below) - 70)) + "px";
+  };
   const open = () => {
     document.querySelectorAll(".cdd.open").forEach((o) => o !== root && o._close && o._close());
-    root.classList.add("open"); pop.classList.remove("hidden"); q.value = ""; api_.draw();
-    const s = list.querySelector(".sel"); if (s) s.scrollIntoView({ block: "center" });
+    root.classList.add("open"); pop.classList.remove("hidden"); q.value = ""; fit(); api_.draw();
+    const s = list.querySelector(".sel"); if (s) reveal(s, true); else list.scrollTop = 0;
     setTimeout(() => q.focus(), 0);
   };
   const close = () => { root.classList.remove("open"); pop.classList.add("hidden"); };
@@ -112,12 +130,12 @@ function CameraPicker(el, opts = {}) {
   const res = el.querySelector(".cp-res");
   const brandItems = CAM_BRANDS.map((b) => {
     const [txt, cls] = brandSummary(b.id);
-    return { value: b.id, key: b.name.toLowerCase(), label: esc(b.name), color: b.color, search: (b.name + " " + b.id).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""), right: `<span class="cdd-right ${cls}">${txt}</span>` };
+    return { value: b.id, key: b.name.toLowerCase(), label: esc(b.name), color: b.color, search: norm(b.name + " " + b.id), right: `<span class="cdd-right ${cls}">${txt}</span>` };
   });
   const modelItems = (id) => Cameras.models(id).map((m) => ({
-    value: m.name, label: esc(m.name), group: m.series, key: m.name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""),
+    value: m.name, label: esc(m.name), group: m.series, key: norm(m.name),
     sub: [m.year || "", m.code && id !== "other" ? m.code : ""].filter(Boolean).join(" · "),
-    search: (m.name + " " + m.code + " " + m.series).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""),
+    search: norm(m.name + " " + m.code + " " + m.series + " " + Cameras.brand(id).name),
     right: statusPill(m.status),
   }));
   const show = () => {

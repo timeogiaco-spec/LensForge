@@ -7,14 +7,14 @@
 //   ok       compatible, testé avec Lumix Studio
 //   likely   même protocole Wi-Fi que les Lumix testées (Image App / LUMIX Sync) : devrait marcher, non testé
 //   check    protocole Panasonic peut-être différent sur ce modèle : à essayer
-//   possible protocole ouvert ou officiel connu : pas encore dans Lumix Studio, pourra être ajouté
+//   possible protocole ouvert ou officiel connu : pas encore géré par Lumix Studio (code à ajouter)
 //   no       pilotage seulement par l'appli du fabricant (protocole fermé), ou pas de Wi-Fi
 const CAM_STATUS = {
   ok: { label: "Compatible", short: "Testé", cls: "ok", text: "Lumix Studio pilote cet appareil en Wi-Fi : direct, réglages, photo, vidéo et lecture de la carte." },
   likely: { label: "Compatible", short: "Non testé", cls: "ok2", text: "Même protocole Wi-Fi que les Lumix testées (celui des applis Image App / LUMIX Sync). Le pilotage devrait fonctionner ; « Détecter les réglages » montre ce que ton modèle accepte." },
   check: { label: "À vérifier", short: "À essayer", cls: "warn", text: "Modèle récent : Panasonic a pu changer la façon de se connecter. Essaie « Rechercher » puis « Connecter » ; si ça ne marche pas, dis-le pour qu'on l'adapte." },
-  possible: { label: "Pas encore", short: "Prévu possible", cls: "soon", text: "Cet appareil se pilote avec un protocole connu, mais différent de celui des Lumix. Il pourra être ajouté dans une prochaine version. En attendant, toutes les fonctions photo marchent." },
-  no: { label: "Non pilotable", short: "Appli du fabricant", cls: "no", text: "Le fabricant ne publie pas son protocole de pilotage : seule son appli peut piloter l'appareil. Les fonctions photo de Lumix Studio marchent quand même avec ses fichiers." },
+  possible: { label: "Pas encore géré", short: "À ajouter au logiciel", cls: "soon", text: "Lumix Studio ne sait pas encore piloter cet appareil. Tu n'as rien à faire de ton côté : c'est au logiciel d'apprendre le « langage » de pilotage de cette marque, qui est connu et documenté. Ce n'est pas encore prévu à une date précise. En attendant, Photos, l'éditeur, TimFocus et les LUT .cube marchent." },
+  no: { label: "Non pilotable", short: "Appli de la marque seulement", cls: "no", text: "La marque ne publie pas le langage de pilotage de cet appareil : seule son appli officielle peut le piloter. Lumix Studio ne peut donc pas le piloter de façon fiable. Photos, l'éditeur, TimFocus et les LUT .cube marchent quand même avec ses fichiers." },
 };
 
 const CAM_BRANDS = [
