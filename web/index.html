@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumix Studio</title>
+<link rel="icon" href="/web/icon.png">
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="i-dial" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v4M12 16v4M4 12h4M16 12h4"/></symbol>
+  <symbol id="i-stack" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></symbol>
+  <symbol id="i-lut" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z"/></symbol>
+  <symbol id="i-sd" viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM10 7v3M13 7v3M16 8v2"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></symbol>
+  <symbol id="i-retouch" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></symbol>
+  <symbol id="i-focus" viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+  <symbol id="i-brush" viewBox="0 0 24 24"><path d="M14 4l6 6-8 8H6v-6zM4 20l2-2"/></symbol>
+</svg>
+
+<aside class="side">
+  <div class="brand"><div class="logo">L</div><div><div class="bname">Lumix Studio</div><div class="bsub">S5 · S5D</div></div></div>
+  <nav>
+    <button data-page="connect"><svg><use href="#i-link"/></svg>Connexion</button>
+    <button data-page="control"><svg><use href="#i-cam"/></svg>Contrôle</button>
+    <button data-page="settings"><svg><use href="#i-dial"/></svg>Réglages</button>
+    <button data-page="presets"><svg><use href="#i-stack"/></svg>Presets</button>
+    <div class="navsep"></div>
+    <button data-page="photos"><svg><use href="#i-photo"/></svg>Photos</button>
+    <button data-page="retouch"><svg><use href="#i-retouch"/></svg>Éditeur photo</button>
+    <button data-page="focus"><svg><use href="#i-focus"/></svg>TimFocus</button>
+    <div class="navsep"></div>
+    <button data-page="editor"><svg><use href="#i-lut"/></svg>LUT</button>
+    <button data-page="sd"><svg><use href="#i-sd"/></svg>Carte SD</button>
+    <button data-page="look"><svg><use href="#i-brush"/></svg>Apparence</button>
+    <button data-page="about"><svg><use href="#i-info"/></svg>À propos</button>
+  </nav>
+  <div class="side-foot muted small" id="sideFoot">version 3.6</div>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <div class="chip" id="chipConn"><span class="led"></span><span id="connText">Non connectée</span></div>
+    <div class="chip hidden" id="chipBatt">🔋 <span></span></div>
+    <div class="chip hidden" id="chipCard">💾 <span></span></div>
+    <div class="chip rec hidden" id="chipRec">● REC</div>
+    <div class="grow"></div>
+    <div class="chip muted" id="chipHost"></div>
+  </div>
+
+  <main>
+  <!-- CONNEXION -->
+  <section id="page-connect" class="page">
+    <h1>Connexion</h1>
+    <div class="note small"><b>Compatibilité :</b> le pilotage (Connexion, Contrôle, Réglages, Presets, Photos en Wi-Fi) fonctionne avec les <b>Panasonic Lumix</b>. Photos depuis une carte SD, Éditeur photo et TimFocus fonctionnent avec <b>toutes les marques</b> (JPEG). <a href="#" id="lnkAbout">Détails</a></div>
+    <div id="demoBanner" class="banner hidden">Mode démo : caméra simulée. Lance <code>Lancer.bat</code> pour ta vraie caméra.</div>
+    <div class="grid2">
+      <div class="card">
+        <div class="step">1</div><h2>Trouver la caméra</h2>
+        <p class="muted small">Caméra : [Wi-Fi] → [Fonction Wi-Fi] → [Nouvelle connexion] → <b>Prise de vue et affichage à distance</b>. Puis connecte le PC au Wi-Fi affiché par la caméra.</p>
+        <button id="btnDiscover" class="primary">Rechercher la caméra</button>
+        <div id="discoverList" class="list"></div>
+        <label class="lbl">Ou son adresse IP</label>
+        <div class="row"><input id="hostInput" placeholder="192.168.54.1"><button id="btnHost">Utiliser</button></div>
+      </div>
+      <div class="card">
+        <div class="step">2</div><h2>Se connecter</h2>
+        <p class="muted small">Accepte la demande sur l'écran de la caméra si elle apparaît.</p>
+        <div class="row"><button id="btnConnect" class="primary">Connecter</button><button id="btnProbe">Détecter les réglages</button></div>
+        <div id="connectMsg" class="msg"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTROLE -->
+  <section id="page-control" class="page">
+    <div class="control">
+      <div class="viewer">
+        <div class="stage" id="stage">
+          <canvas id="liveCanvas" width="640" height="360"></canvas>
+          <div class="grid-overlay hidden" id="gridOverlay"></div>
+          <div class="ov tl"><span id="ovLut" class="tag">V-Log brut</span></div>
+          <div class="ov tr"><span id="ovFps" class="tag">—</span></div>
+          <canvas id="histo" class="histo hidden" width="256" height="90"></canvas>
+          <div id="liveEmpty" class="stage-empty">
+            <div><div class="big">Direct arrêté</div><button id="btnLiveStart2" class="primary">▶ Démarrer le direct</button></div>
+          </div>
+        </div>
+        <div class="dialbar" id="dialBar"></div>
+        <div class="actions">
+          <button id="btnLiveToggle">▶ Démarrer</button>
+          <button id="btnPhoto">◉ Photo</button>
+          <button id="btnRec" class="recbtn">● REC</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="card">
+          <h3>Look</h3>
+          <select id="liveLut"></select>
+          <label class="lbl">Avant / après <span id="splitVal" class="muted"></span></label>
+          <input type="range" id="liveSplit" min="0" max="100" value="0">
+        </div>
+        <div class="card">
+          <h3>Aides</h3>
+          <label class="switch"><input type="checkbox" id="optHisto"><span></span>Histogramme</label>
+          <label class="switch"><input type="checkbox" id="optZebra"><span></span>Zébra</label>
+          <input type="range" id="zebraLevel" min="70" max="100" value="95" title="Seuil du zébra">
+          <label class="switch"><input type="checkbox" id="optGrid"><span></span>Grille des tiers</label>
+        </div>
+        <div class="card">
+          <h3>Direct</h3>
+          <div class="kv"><span>Reçu de la caméra</span><b id="kvCam">—</b></div>
+          <div class="kv"><span>Affiché</span><b id="kvShow">—</b></div>
+          <div class="kv"><span>Taille</span><b id="kvSize">—</b></div>
+          <label class="lbl">Qualité demandée</label>
+          <select id="lvSize"><option value="">Par défaut</option><option value="vga">Normale (VGA)</option><option value="hd">Haute (HD)</option></select>
+          <button id="btnSnap" class="mt w100">Image → éditeur de LUT</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGLAGES -->
+  <section id="page-settings" class="page">
+    <div class="head-row"><h1>Réglages</h1><button id="btnProbe2">Détecter les réglages</button><button id="btnRefresh">Relire</button></div>
+    <p class="muted">Molette de la souris sur une carte, flèches, ou clic pour choisir dans la liste. Seuls les réglages que ta caméra accepte en Wi-Fi apparaissent.</p>
+    <div class="dialgrid" id="dialGrid"><div class="muted">Clique sur « Détecter les réglages ».</div></div>
+    <div class="muted small mt" id="notRemote"></div>
+    <details class="card mt">
+      <summary>Console avancée</summary>
+      <div class="row wrap mt">
+        <input id="cMode" placeholder="mode" value="getstate"><input id="cType" placeholder="type"><input id="cValue" placeholder="value"><input id="cValue2" placeholder="value2">
+        <button id="btnCmd">Envoyer</button>
+      </div>
+      <pre id="cOut" class="pre"></pre>
+    </details>
+  </section>
+
+  <!-- PRESETS -->
+  <section id="page-presets" class="page">
+    <div class="head-row"><h1>Presets</h1><button id="btnNewPreset" class="primary">+ Nouveau</button><span class="muted small" id="presetSaved"></span></div>
+    <p class="muted">Règle la caméra, « Capturer », puis « Appliquer » en un clic. Chaque preset active aussi sa LUT dans Contrôle.</p>
+    <div id="presetList" class="presets"></div>
+  </section>
+
+  <!-- LUT -->
+  <section id="page-editor" class="page">
+    <div class="head-row"><h1>LUT</h1></div>
+    <div class="control">
+      <div>
+        <div class="stage"><canvas id="edCanvas" width="640" height="360"></canvas></div>
+        <div class="row wrap mt">
+          <button id="edImgDemo">Image d'exemple</button>
+          <label class="btn">Ouvrir une image V-Log<input type="file" id="edImgFile" accept="image/*" hidden></label>
+          <label class="switch"><input type="checkbox" id="edCompare"><span></span>Avant / après</label>
+        </div>
+        <div class="card mt">
+          <div class="head-row"><h3>Mes LUT</h3><label class="btn small">Importer un .cube<input type="file" id="edImport" accept=".cube" hidden></label></div>
+          <div id="lutList" class="lutlist"></div>
+        </div>
+      </div>
+      <div class="panel card">
+        <label class="lbl">Modèle de départ</label>
+        <select id="edTemplate"></select>
+        <div id="sliders"></div>
+        <label class="lbl">Nom (8 lettres/chiffres)</label>
+        <input id="edName" maxlength="8" placeholder="MONLOOK">
+        <button id="edSave" class="primary mt w100">Enregistrer la LUT</button>
+        <div id="edMsg" class="msg"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SD -->
+  <section id="page-sd" class="page">
+    <h1>Carte SD</h1>
+    <div class="grid2">
+      <div class="card"><h2>LUT à copier (4 max)</h2><div id="sdLuts" class="list"></div></div>
+      <div class="card">
+        <div class="head-row"><h2>Carte</h2><button id="btnDrives" class="small">Actualiser</button></div>
+        <div id="drives" class="list"></div>
+        <label class="lbl">Ou un dossier</label><input id="sdPath" placeholder="E:\">
+        <button id="btnCopy" class="primary mt w100">Copier sur la carte</button>
+        <div id="sdMsg" class="msg"></div>
+      </div>
+    </div>
+    <div class="card small">
+      <h2>Ensuite, dans la caméra</h2>
+      <ol>
+        <li>Carte dans la caméra, style photo <b>V-Log</b>.</li>
+        <li>MENU → Personnalisé → [Monitor / Display (Video)] → <b>[V-Log View Assist]</b> → <b>[Read LUT File]</b>, choisis un fichier et un emplacement (1 à 4).</li>
+        <li>[LUT Select] puis [LUT View Assist (Monitor)] sur ON.</li>
+        <li>Pour lier une LUT à C1/C2/C3 : sélectionne-la, puis [Save to Custom Mode].</li>
+        <li class="muted">Noms du manuel anglais : en français, l'intitulé peut être un peu différent.</li>
+      </ol>
+    </div>
+  </section>
+
+
+  <!-- PHOTOS -->
+  <section id="page-photos" class="page">
+    <div class="head-row"><h1>Photos</h1>
+      <div class="seg" id="srcSeg"><button data-src="cam" class="on">Caméra (Wi-Fi)</button><button data-src="local">Carte SD / dossier</button></div>
+    </div>
+    <div class="card srcbar" id="srcCam">
+      <span class="muted small">Lit la carte de la caméra connectée en Wi-Fi. Pendant ce temps, la caméra passe en mode lecture.</span>
+      <button id="btnCamList" class="primary">Lire la carte</button>
+    </div>
+    <div class="card srcbar hidden" id="srcLocal">
+      <span class="muted small">Caméra branchée en USB (mode PC / stockage) ou carte dans un lecteur.</span>
+      <select id="localDrive"></select>
+      <button id="btnPick">Choisir un dossier…</button>
+      <button id="btnLocalList" class="primary">Afficher</button>
+    </div>
+    <div class="gtools">
+      <div class="seg small" id="kindSeg"><button data-k="all" class="on">Tout</button><button data-k="photo">Photos</button><button data-k="raw">RAW</button><button data-k="video">Vidéos</button></div>
+      <span class="muted small" id="gCount"></span>
+      <div class="grow"></div>
+      <input type="range" id="gSize" min="110" max="320" value="170" title="Taille des miniatures">
+      <button id="gAll" class="small">Tout sélectionner</button>
+      <button id="gNone" class="small">Aucune</button>
+    </div>
+    <div class="gactions" id="gActions">
+      <b id="gSelCount">0 sélectionnée</b>
+      <button id="gImport" class="primary">⬇ Copier sur le PC</button>
+      <button id="gRetouch">✎ Éditer</button>
+      <button id="gStack">Empiler avec TimFocus</button>
+      <button id="gOpenDir" class="small">Ouvrir le dossier Lumix Studio</button>
+    </div>
+    <div id="gProgress" class="progress hidden"><i></i><span></span></div>
+    <div class="gallery" id="gallery"><div class="empty muted">Choisis une source puis affiche les photos.</div></div>
+  </section>
+
+  <!-- EDITEUR PHOTO -->
+  <section id="page-retouch" class="page ed-page">
+    <div class="ed-top">
+      <label class="btn small primary-ghost">📂 Ouvrir<input type="file" id="edOpen" accept="image/*" hidden></label>
+      <div class="ed-title" id="edTitle">Éditeur photo</div>
+      <button id="edUndo" class="small" title="Annuler (Ctrl+Z)" disabled>↶</button>
+      <button id="edRedo" class="small" title="Rétablir (Ctrl+Y)" disabled>↷</button>
+      <button id="edBefore" class="small" title="Maintenir (ou barre d'espace) pour voir l'original">◧ Avant</button>
+      <button id="edExportBtn" class="small primary">Exporter</button>
+    </div>
+    <div class="ed-layout">
+      <div class="ed-stage" id="edStage">
+        <div class="ed-wrap" id="edWrap"><canvas id="edCanvasGL" width="10" height="10"></canvas><canvas id="edOverlay" width="10" height="10"></canvas></div>
+        <div class="stage-empty" id="edEmpty"><div><div class="big">Ouvre une photo pour commencer</div>
+          <div class="muted small">ou choisis-en une dans Photos · glisser-déposer accepté</div>
+          <label class="btn primary mt">Ouvrir une photo<input type="file" accept="image/*" hidden onchange="if(this.files[0])Editor.open(this.files[0],this.files[0].name)"></label></div></div>
+        <div class="ed-busy hidden" id="edBusy"></div>
+      </div>
+      <aside class="ed-side card">
+        <div class="seg ed-tabs" id="edTabs">
+          <button data-t="tools" class="on">Outils</button><button data-t="filters">Filtres</button><button data-t="info">Infos</button><button data-t="export">Exporter</button>
+        </div>
+        <div class="ed-grid" id="edGrid"></div>
+        <div class="ed-panel hidden" id="edPanel">
+          <div class="ed-phead"><button id="edBack" class="small" title="Retour">←</button><b id="edPTitle"></b><button id="edPReset" class="small">Réinitialiser</button></div>
+          <div id="edPBody"></div>
+        </div>
+        <div id="edInfo" class="hidden"></div>
+        <div id="edExport" class="hidden"></div>
+        <div id="edMods" class="ed-mods"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- TIMFOCUS -->
+  <section id="page-focus" class="page">
+    <div class="head-row"><h1>TimFocus</h1><span class="muted">Empilement de mise au point</span></div>
+    <div class="control">
+      <div>
+        <div class="stage zstage" id="cfStage"><div class="stage-empty" id="cfEmpty"><div><div class="big">Ajoute une série de photos prises à des mises au point différentes, puis lance l'empilement.</div><div class="muted small">Molette pour zoomer, glisser pour te déplacer, double-clic pour 100 %.</div></div></div></div>
+        <div class="row wrap mt">
+          <div class="seg small" id="cfView"><button data-v="result" class="on">Résultat</button><button data-v="depth">Carte de profondeur</button></div>
+          <div class="grow"></div>
+          <button id="cfSave" class="primary" disabled title="Ctrl+S">💾 Enregistrer</button>
+          <button id="cfSaveAs" disabled title="Ctrl+Maj+S">Enregistrer sous…</button>
+          <button id="cfRetouch" disabled>✎ Éditer</button>
+          <button id="cfOpenDir" class="small">📂 Ouvrir le dossier</button>
+        </div>
+        <div class="muted small cf-dest" id="cfDest"></div>
+        <div class="card mt">
+          <div class="head-row"><h3>Images de la pile <span id="cfCount" class="muted"></span></h3>
+            <label class="btn small">+ Fichiers du PC<input type="file" id="cfFiles" accept="image/jpeg,image/png" multiple hidden></label>
+            <button id="cfClear" class="small">Vider</button></div>
+          <div class="strip" id="cfStrip"><span class="muted small">Sélectionne des photos dans l'onglet Photos puis « Empiler avec TimFocus », ou ajoute des fichiers.</span></div>
+        </div>
+      </div>
+      <div class="panel card cf-panel">
+        <h3>Profil</h3>
+        <div class="seg small w100" id="cfProfile"><button data-p="fast">Rapide</button><button data-p="balanced" class="on">Équilibré</button><button data-p="max">Qualité max</button></div>
+
+        <label class="lbl">Méthode de fusion</label>
+        <select id="cfMethod">
+          <option value="depth">Profondeur (recommandé)</option>
+          <option value="pyramid">Pyramide (détail max)</option>
+          <option value="weighted">Pondérée (très doux)</option>
+        </select>
+        <div class="muted small" id="cfMethodHelp"></div>
+
+        <label class="lbl">Taille de travail</label>
+        <select id="cfSize"><option value="1600">Aperçu (1600 px)</option><option value="4000">Haute (4000 px)</option><option value="0">Originale</option></select>
+        <div class="muted small" id="cfRes"></div>
+
+        <details class="cf-sec" open>
+          <summary>Netteté et transitions</summary>
+          <div class="slider" data-for="depth"><div class="top"><span>Douceur des transitions</span><span class="v" id="cfTransV"></span></div><input type="range" id="cfTrans" min="0.5" max="2.5" step="0.25" value="1"></div>
+          <div class="slider" data-for="depth"><div class="top"><span>Lissage de la carte</span><span class="v" id="cfSmoothV"></span></div><input type="range" id="cfSmooth" min="1" max="10" value="5"></div>
+          <div class="slider" data-for="depth"><div class="top"><span>Seuil de détail</span><span class="v" id="cfThrV"></span></div><input type="range" id="cfThr" min="1" max="10" value="5"></div>
+          <div class="slider"><div class="top"><span>Accentuation finale</span><span class="v" id="cfSharpV"></span></div><input type="range" id="cfSharp" min="0" max="1" step="0.05" value="0"></div>
+        </details>
+
+        <details class="cf-sec">
+          <summary>Alignement</summary>
+          <label class="lbl">Correction</label>
+          <select id="cfAlign"><option value="full">Échelle + rotation + décalage</option><option value="scale">Échelle + décalage</option><option value="none">Aucune (images déjà alignées)</option></select>
+          <label class="lbl">Précision</label>
+          <select id="cfPrec"><option value="normal">Normale</option><option value="high">Élevée (plus lent)</option></select>
+          <label class="lbl">Image de référence</label>
+          <select id="cfRef"><option value="middle">Celle du milieu</option><option value="first">La première</option><option value="last">La dernière</option></select>
+          <label class="switch"><input type="checkbox" id="cfSort" checked><span></span>Trier par nom de fichier</label>
+          <label class="switch"><input type="checkbox" id="cfEq" checked><span></span>Égaliser la luminosité</label>
+          <label class="switch"><input type="checkbox" id="cfCrop" checked><span></span>Recadrer les bords</label>
+        </details>
+
+        <details class="cf-sec" open>
+          <summary>Mouvement</summary>
+          <label class="lbl">Protection anti-fantômes</label>
+          <select id="cfGhost"><option value="auto">Auto (conseillé)</option><option value="strong">Forte : paysage, mer, nuages, foule</option><option value="off">Désactivée</option></select>
+          <p class="muted small">Ce qui bouge entre les photos (vagues, nuages, personnes, feuilles au vent) est pris dans une seule photo, celle de référence, au lieu d'un mélange de plusieurs instants. « Forte » détecte aussi les mouvements lents ; à éviter en macro sur un sujet immobile. Méthode « Profondeur » uniquement.</p>
+        </details>
+
+        <details class="cf-sec">
+          <summary>Processeur</summary>
+          <div class="slider"><div class="top"><span>Cœurs utilisés</span><span class="v" id="cfThreadsV"></span></div><input type="range" id="cfThreads" min="1" max="8" step="1" value="8"></div>
+          <div class="muted small" id="cfCpu"></div>
+        </details>
+
+        <div class="row mt"><button id="cfRun" class="primary grow">Lancer l'empilement</button><button id="cfCancel" class="hidden">Annuler</button></div>
+        <div id="cfProgress" class="progress hidden"><i></i><span></span></div>
+        <div id="cfMsg" class="msg"></div>
+        <p class="muted small mt">Prise de vue : trépied, bracketing de mise au point, exposition et balance des blancs fixes. Les JPEG donnent le meilleur résultat (les RAW utilisent leur aperçu intégré).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIONNEUSE -->
+  <div id="lightbox" class="lightbox hidden">
+    <div class="lb-top"><b id="lbName"></b><span class="muted small" id="lbInfo"></span><div class="grow"></div>
+      <button id="lbRetouch" class="small">✎ Éditer</button><button id="lbImport" class="small">⬇ Copier sur le PC</button><button id="lbClose" class="small">✕</button></div>
+    <div class="lb-stage" id="lbStage"></div>
+    <button class="lb-nav prev" id="lbPrev">‹</button><button class="lb-nav next" id="lbNext">›</button>
+  </div>
+
+  <!-- A PROPOS -->
+  <section id="page-about" class="page">
+    <h1>À propos</h1>
+    <p class="muted">Lumix Studio <span id="aboutVer"></span> — logiciel libre et non officiel pour piloter une Panasonic Lumix, gérer ses photos et empiler des mises au point.</p>
+    <div class="card">
+      <h2>Démarrage</h2>
+      <label class="switch"><input type="checkbox" id="autoStart"><span></span>Lancer Lumix Studio au démarrage du PC</label>
+      <p class="muted small" id="autoStartNote"></p>
+    </div>
+    <div class="card">
+      <h2>Compatibilité par fonction</h2>
+      <table class="tbl">
+        <thead><tr><th>Fonction</th><th>Panasonic Lumix</th><th>Autres marques</th></tr></thead>
+        <tbody>
+          <tr><td>Connexion, Contrôle, Réglages, Presets, direct</td><td class="ok-t">Oui (Wi-Fi)</td><td class="bad-t">Non</td></tr>
+          <tr><td>Photos — lecture de la carte en Wi-Fi</td><td class="ok-t">Oui</td><td class="bad-t">Non</td></tr>
+          <tr><td>Photos — carte SD / dossier (USB, lecteur)</td><td class="ok-t">Oui (JPEG, RAW .RW2, vidéos)</td><td class="ok-t">Oui (JPEG, vidéos)<br><span class="muted small">RAW des autres marques non affichés</span></td></tr>
+          <tr><td>Éditeur photo</td><td class="ok-t">Oui</td><td class="ok-t">Oui (JPEG, PNG, WebP…)</td></tr>
+          <tr><td>TimFocus (empilement)</td><td class="ok-t">Oui</td><td class="ok-t">Oui (JPEG, PNG, même un téléphone)</td></tr>
+          <tr><td>LUT (.vlt) et copie sur la carte</td><td class="ok-t">Oui (V-Log, 4 emplacements sur S5/S5D)</td><td class="bad-t">Non<br><span class="muted small">les .cube servent au montage, pour des vidéos en V-Log</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid2">
+      <div class="card small">
+        <h2>Pourquoi le pilotage est réservé aux Lumix ?</h2>
+        <p>Canon, Sony, Nikon ou Fujifilm se pilotent aussi en Wi-Fi, chacun avec son appli. Mais chaque marque utilise <b>sa propre « langue »</b> de commandes. Lumix Studio parle celle de Panasonic : un appareil d'une autre marque ne comprendrait pas ses commandes.</p>
+        <p>Ajouter une marque demande d'écrire son pilotage à part (Canon et Sony proposent des outils officiels pour les développeurs) et de le tester avec l'appareil.</p>
+      </div>
+      <div class="card small">
+        <h2>Modèles Lumix</h2>
+        <p>Pensé et réglé pour la <b>S5 / S5D</b>. Les autres Lumix récentes avec Wi-Fi utilisent le même type de commandes : la plupart des fonctions devraient marcher. « Détecter les réglages » montre ce que ton modèle accepte.</p>
+        <p class="muted">Projet non officiel, non affilié à Panasonic. LUMIX est une marque de Panasonic.</p>
+      </div>
+    </div>
+  </section>
+  <!-- APPARENCE -->
+  <section id="page-look" class="page">
+    <h1>Apparence</h1>
+    <div class="card">
+      <label class="lbl">Couleur d'accent</label>
+      <div class="row wrap" id="accents"></div><input type="color" id="accentCustom" value="#e8b931">
+      <label class="lbl">Thème</label>
+      <select id="themeSel"><option value="dark">Graphite</option><option value="oled">Noir OLED</option><option value="light">Clair</option></select>
+      <label class="lbl">Taille du texte</label><input type="range" id="fontSize" min="13" max="18" value="14">
+      <p class="muted small">L'interface de la caméra elle-même ne peut pas être modifiée : seul Lumix Studio change.</p>
+    </div>
+  </section>
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="/web/lutmath.js"></script>
+<script src="/web/catalog.js"></script>
+<script src="/web/viewer.js"></script>
+<script src="/web/app.js"></script>
+<script src="/web/photos.js"></script>
+<script src="/web/editor-gl.js"></script>
+<script src="/web/exif.js"></script>
+<script src="/web/editor.js"></script>
+<script src="/web/editor-tools.js"></script>
+<script src="/web/focus.js"></script>
+</body>
+</html>

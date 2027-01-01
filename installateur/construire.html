@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>__TITLE__</title>
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/ui.css">
+</head>
+<body>
+<header>
+  <img src="/icon.png" alt="">
+  <div><div class="t">Lumix Studio</div><div class="s">Construction de l'installateur</div></div>
+</header>
+
+<main>
+  <section id="pWelcome" class="hidden">
+    <span class="badge" id="wBadge">Version</span>
+    <h1>Fabriquer LumixStudio_Setup.exe</h1>
+    <p class="muted">Crée l'installateur du logiciel (à double-cliquer, ou à publier sur GitHub) et une version portable. Rien n'est modifié sur ton PC : les outils sont installés dans le dossier « build ».</p>
+    <div class="card" style="margin-top:16px">
+      <div class="path" style="border:0;margin:0;padding:0"><span class="muted small" style="white-space:nowrap">Python utilisé</span>
+        <select id="wPy" style="flex:1"></select></div>
+      <p class="muted small" id="wPyNote" style="margin:8px 0 0"></p>
+    </div>
+    <p class="muted small" style="margin-top:12px">Durée : 2 à 5 minutes la première fois (téléchargement des outils), environ 1 à 2 minutes ensuite. Connexion Internet nécessaire la première fois.</p>
+  </section>
+
+  <section id="pProgress" class="hidden">
+    <div class="steps" id="steps"><span>Outils</span><span>Logiciel</span><span>Installateur</span><span>Terminé</span></div>
+    <div class="big"><span id="pPct">0</span><small>%</small></div>
+    <div class="bar"><i id="pBar"></i></div>
+    <div class="rowinfo"><span id="pStep">Préparation…</span><span>Temps restant : <b id="pEta">calcul…</b> · écoulé <b id="pEl">0 s</b></span></div>
+    <div class="detail" id="pDetail"></div>
+    <button class="link" id="pToggle" style="margin-top:8px">Afficher les détails</button>
+    <div class="log hidden" id="pLog"></div>
+  </section>
+
+  <section id="pDone" class="hidden">
+    <div class="done-ic">✓</div>
+    <h1>L'installateur est prêt</h1>
+    <p class="muted" id="dText"></p>
+    <div class="card" style="margin-top:14px">
+      <div class="path" style="border:0;margin:0;padding:0"><span class="muted small">Fichier</span><code id="dFile"></code></div>
+    </div>
+    <p class="muted small" id="dWarn" style="margin-top:10px"></p>
+  </section>
+
+  <section id="pError" class="hidden">
+    <div class="done-ic bad" style="margin-top:6px">!</div>
+    <h1 id="eTitle">La construction a échoué</h1>
+    <p class="err" id="eText"></p>
+    <p class="muted small" id="eHint"></p>
+    <div class="log" id="eLog"></div>
+  </section>
+</main>
+
+<footer>
+  <span class="muted small" id="fNote"></span>
+  <div class="grow"></div>
+  <button id="bCancel">Fermer</button>
+  <button id="bAlt" class="hidden"></button>
+  <button id="bMain" class="primary">Construire</button>
+</footer>
+
+<script>
+"use strict";
+const TOKEN = "__TOKEN__";
+const $ = (s) => document.querySelector(s);
+async function call(name, body = {}) {
+  const r = await fetch("/api/" + name, { method: "POST", headers: { "Content-Type": "application/json", "X-Token": TOKEN }, body: JSON.stringify(body) });
+  return r.json();
+}
+setInterval(() => call("ping").catch(() => {}), 1000);
+call("ping");
+let INFO = null, running = false, etaShown = null, showLog = false;
+const pages = ["pWelcome", "pProgress", "pDone", "pError"];
+function show(id) { pages.forEach((p) => $("#" + p).classList.toggle("hidden", p !== id)); }
+function buttons(main, alt, cancel) {
+  const set = (el, cfg) => {
+    el.classList.toggle("hidden", !cfg);
+    if (!cfg) return;
+    el.textContent = cfg[0]; el.onclick = cfg[1]; el.className = cfg[2] || (el === $("#bMain") ? "primary" : ""); el.disabled = false;
+  };
+  set($("#bMain"), main); set($("#bAlt"), alt); set($("#bCancel"), cancel);
+}
+const quit = () => call("quit");
+const fmt = (s) => s == null ? "calcul…" : s < 60 ? Math.max(1, Math.round(s)) + " s" : Math.floor(s / 60) + " min " + String(Math.round(s % 60)).padStart(2, "0") + " s";
+
+async function init() {
+  INFO = await call("info");
+  $("#wBadge").textContent = "Lumix Studio " + INFO.version;
+  const sel = $("#wPy");
+  sel.innerHTML = INFO.pythons.map((p) => `<option value="${p.path}">Python ${p.version}${p.recommended ? " (conseillé)" : ""} — ${p.path}</option>`).join("");
+  const note = () => {
+    const p = INFO.pythons.find((x) => x.path === sel.value) || {};
+    $("#wPyNote").textContent = p.recommended ? "Parfait pour construire." :
+      `Python ${p.version} est peut-être trop récent pour PyInstaller. Si la construction échoue, installe Python 3.12 depuis python.org (il peut cohabiter avec ta version actuelle) puis relance.`;
+  };
+  sel.onchange = note; note();
+  $("#fNote").textContent = INFO.existing ? "Un installateur existe déjà dans « dist » : il sera remplacé." : "";
+  show("pWelcome");
+  buttons(["Construire", start], null, ["Fermer", quit]);
+}
+async function start() {
+  $("#fNote").textContent = "";
+  await call("start", { python: $("#wPy").value });
+  loop();
+}
+$("#pToggle").onclick = () => { showLog = !showLog; $("#pLog").classList.toggle("hidden", !showLog); $("#pToggle").textContent = showLog ? "Masquer les détails" : "Afficher les détails"; };
+function setStep(p) { const i = p < 28 ? 0 : p < 70 ? 1 : p < 100 ? 2 : 3; [...$("#steps").children].forEach((s, k) => { s.className = k < i ? "ok" : k === i ? "on" : ""; }); }
+
+async function loop() {
+  running = true; etaShown = null;
+  show("pProgress");
+  buttons(null, null, ["Annuler", async () => { $("#bCancel").disabled = true; $("#bCancel").textContent = "Annulation…"; await call("cancel"); }]);
+  while (true) {
+    const s = await call("progress", { log: showLog ? 200 : 0 });
+    $("#pPct").textContent = Math.floor(s.pct);
+    $("#pBar").style.width = s.pct + "%";
+    $("#pStep").textContent = s.step;
+    $("#pDetail").textContent = s.detail || "";
+    $("#pEl").textContent = fmt(s.elapsed);
+    if (s.eta != null) etaShown = etaShown == null ? s.eta : etaShown * 0.85 + s.eta * 0.15;
+    $("#pEta").textContent = fmt(etaShown);
+    setStep(s.pct);
+    if (showLog) { const l = $("#pLog"), atEnd = l.scrollTop + l.clientHeight >= l.scrollHeight - 20; l.textContent = s.log.join("\n"); if (atEnd) l.scrollTop = l.scrollHeight; }
+    if (s.status === "done") { running = false; return done(s.result); }
+    if (s.status === "error" || s.status === "cancelled") { running = false; return failed(s); }
+    await new Promise((r) => setTimeout(r, 250));
+  }
+}
+function done(r) {
+  show("pDone");
+  $("#dText").textContent = `Construit en ${fmt(r.seconds)}. Double-clique sur l'installateur pour installer Lumix Studio ${r.version}, ou publie-le dans les Releases GitHub.`;
+  $("#dFile").textContent = r.setup + "  (" + r.setup_mb + " Mo)";
+  $("#dWarn").textContent = (r.warnings || []).join(" ") + " Une version sans installation est aussi prête : LumixStudio_portable.zip.";
+  buttons(["Installer maintenant", () => call("open", { path: r.setup, run: true })], ["Ouvrir le dossier", () => call("open", { path: r.dist })], ["Fermer", quit]);
+}
+async function failed(s) {
+  show("pError");
+  const full = await call("progress", { log: 120 });
+  if (s.status === "cancelled") {
+    $("#eTitle").textContent = "Construction annulée"; $("#eText").textContent = ""; $("#eHint").textContent = "";
+  } else {
+    $("#eTitle").textContent = "La construction a échoué";
+    $("#eText").textContent = s.error;
+    const txt = full.log.join("\n");
+    $("#eHint").textContent = /from versions: none/i.test(txt) ? "Impossible de télécharger les outils : vérifie ta connexion Internet. Si elle fonctionne, ta version de Python est sans doute trop récente : installe Python 3.12 et choisis-le dans la liste." :
+      /No matching distribution|Could not find a version|requires Python/i.test(txt) ? "Un outil n'existe pas encore pour cette version de Python : installe Python 3.12 et choisis-le dans la liste." :
+      /getaddrinfo|Failed to establish|ConnectionError|Temporary failure/i.test(txt) ? "Pas de connexion Internet : elle est nécessaire la première fois pour télécharger les outils." :
+      /PermissionError|Accès refusé|Access is denied/i.test(txt) ? "Un fichier est bloqué : ferme Lumix Studio et l'installateur s'ils sont ouverts, puis réessaie." : "";
+  }
+  $("#eLog").textContent = full.log.join("\n"); $("#eLog").scrollTop = 1e9;
+  buttons(["Réessayer", init], null, ["Fermer", quit]);
+}
+window.addEventListener("beforeunload", (e) => { if (running) { e.preventDefault(); e.returnValue = ""; } });
+init();
+</script>
+</body>
+</html>

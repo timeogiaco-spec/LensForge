@@ -1,0 +1,41 @@
+name: Construire l'installateur Lumix Studio
+
+# Se lance quand tu publies une version (tag "v3.6"...) ou a la main
+# depuis l'onglet "Actions" de GitHub.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Construire LumixStudio_Setup.exe et la version portable
+        run: python installateur/construire.py --ci
+
+      - name: Garder les fichiers (onglet Actions > Artifacts)
+        uses: actions/upload-artifact@v4
+        with:
+          name: LumixStudio-windows
+          path: |
+            dist/LumixStudio_Setup.exe
+            dist/LumixStudio_portable.zip
+
+      - name: Publier dans les Releases
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/LumixStudio_Setup.exe
+            dist/LumixStudio_portable.zip
+          generate_release_notes: true

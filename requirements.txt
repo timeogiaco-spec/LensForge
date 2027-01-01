@@ -1,0 +1,5 @@
+# Optionnel : ouvre Lumix Studio dans sa propre fenetre (python lumix_studio.py --window)
+pywebview>=5
+# Optionnel : export HEIF / HEIC dans l'editeur photo
+pillow
+pillow-heif

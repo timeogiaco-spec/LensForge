@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>__TITLE__</title>
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/ui.css">
+</head>
+<body>
+<header>
+  <img src="/icon.png" alt="">
+  <div><div class="t">Lumix Studio</div><div class="s" id="hSub">Installation</div></div>
+</header>
+
+<main>
+  <!-- installation : accueil -->
+  <section id="pWelcome" class="hidden">
+    <span class="badge" id="wBadge">Version</span>
+    <h1 id="wTitle">Installer Lumix Studio</h1>
+    <p class="muted" id="wText">Pilote ta Lumix en Wi-Fi, retouche tes photos et empile tes mises au point avec TimFocus.</p>
+    <div class="feat">
+      <div><i>📷</i><b>Caméra</b><span>Réglages, presets, LUT et retour vidéo en direct</span></div>
+      <div><i>✎</i><b>Éditeur photo</b><span>Réglages, filtres, recadrage, correction, export</span></div>
+      <div><i>◎</i><b>TimFocus</b><span>Empilement de mise au point, net de près comme de loin</span></div>
+    </div>
+    <div class="card">
+      <div class="path"><span class="muted small">Dossier</span><code id="wDir"></code><button class="link" id="wPick">Changer…</button></div>
+      <label class="opt"><input type="checkbox" id="oDesk" checked><span class="sw"></span><div>Raccourci sur le Bureau</div></label>
+      <label class="opt"><input type="checkbox" id="oStart" checked><span class="sw"></span><div>Raccourci dans le menu Démarrer</div></label>
+      <label class="opt"><input type="checkbox" id="oAuto"><span class="sw"></span><div>Lancer Lumix Studio au démarrage du PC<small>Tu pourras changer ça plus tard dans « À propos ».</small></div></label>
+    </div>
+    <p class="muted small" id="wSpace" style="margin-top:10px"></p>
+  </section>
+
+  <!-- desinstallation : confirmation -->
+  <section id="pUninstall" class="hidden">
+    <span class="badge" id="uBadge">Installé</span>
+    <h1>Désinstaller Lumix Studio ?</h1>
+    <p class="muted">Le logiciel, ses raccourcis et son lancement au démarrage seront supprimés.</p>
+    <div class="card" style="margin-top:16px">
+      <label class="opt"><input type="checkbox" id="oUserData"><span class="sw"></span><div>Supprimer aussi mes réglages<small id="uData">Presets, LUT, préférences</small></div></label>
+    </div>
+    <p class="muted small" style="margin-top:12px">Tes photos (Images\Lumix Studio) ne sont jamais supprimées.</p>
+  </section>
+
+  <!-- progression -->
+  <section id="pProgress" class="hidden">
+    <div class="steps" id="steps"><span>Préparation</span><span>Copie des fichiers</span><span>Raccourcis</span><span>Terminé</span></div>
+    <div class="big"><span id="pPct">0</span><small>%</small></div>
+    <div class="bar"><i id="pBar"></i></div>
+    <div class="rowinfo"><span id="pStep">Préparation…</span><span>Temps restant : <b id="pEta">calcul…</b></span></div>
+    <div class="detail" id="pDetail"></div>
+  </section>
+
+  <!-- termine -->
+  <section id="pDone" class="hidden">
+    <div class="done-ic">✓</div>
+    <h1 id="dTitle">Lumix Studio est installé</h1>
+    <p class="muted" id="dText">Tout est prêt. Tu le retrouveras aussi dans le menu Démarrer.</p>
+    <div class="card" id="dOpts" style="margin-top:16px">
+      <label class="opt"><input type="checkbox" id="dAuto"><span class="sw"></span><div>Lancer Lumix Studio au démarrage du PC</div></label>
+    </div>
+  </section>
+
+  <!-- erreur / annulation -->
+  <section id="pError" class="hidden">
+    <div class="done-ic bad">!</div>
+    <h1 id="eTitle">Un problème est survenu</h1>
+    <p class="err" id="eText"></p>
+  </section>
+</main>
+
+<footer>
+  <span class="muted small" id="fNote"></span>
+  <div class="grow"></div>
+  <button id="bCancel">Annuler</button>
+  <button id="bAlt" class="hidden"></button>
+  <button id="bMain" class="primary">Installer</button>
+</footer>
+
+<script>
+"use strict";
+const TOKEN = "__TOKEN__";
+const $ = (s) => document.querySelector(s);
+async function call(name, body = {}) {
+  const r = await fetch("/api/" + name, { method: "POST", headers: { "Content-Type": "application/json", "X-Token": TOKEN }, body: JSON.stringify(body) });
+  return r.json();
+}
+setInterval(() => call("ping").catch(() => {}), 1000);
+call("ping");
+
+let INFO = null, running = false, etaShown = null;
+const pages = ["pWelcome", "pUninstall", "pProgress", "pDone", "pError"];
+function show(id) { pages.forEach((p) => $("#" + p).classList.toggle("hidden", p !== id)); }
+function buttons(main, alt, cancel) {
+  const set = (el, cfg) => {
+    el.classList.toggle("hidden", !cfg);
+    if (!cfg) return;
+    el.textContent = cfg[0]; el.onclick = cfg[1]; el.className = cfg[2] || (el === $("#bMain") ? "primary" : "");
+    el.disabled = false;
+  };
+  set($("#bMain"), main); set($("#bAlt"), alt); set($("#bCancel"), cancel);
+}
+const quit = () => call("quit");
+function fmtEta(s) {
+  if (s == null) return "calcul…";
+  if (s < 3) return "quelques secondes";
+  if (s < 60) return "environ " + Math.ceil(s) + " s";
+  return "environ " + Math.floor(s / 60) + " min " + String(Math.round(s % 60)).padStart(2, "0") + " s";
+}
+
+async function init() {
+  INFO = await call("info");
+  const v = INFO.version;
+  if (INFO.mode === "uninstall") {
+    $("#hSub").textContent = "Désinstallation";
+    $("#uBadge").textContent = INFO.existing ? "Version " + INFO.existing.version + " installée" : "Lumix Studio";
+    $("#uData").textContent = "Presets, LUT, préférences : " + INFO.userdata;
+    show("pUninstall");
+    buttons(["Désinstaller", startUninstall, "danger"], null, ["Annuler", quit]);
+    return;
+  }
+  $("#hSub").textContent = INFO.dry ? "Installation (mode test : Windows n'est pas modifié)" : "Installation";
+  $("#wDir").textContent = INFO.dir; $("#wDir").title = INFO.dir;
+  if (INFO.existing) {
+    const same = INFO.existing.version === v;
+    $("#wBadge").textContent = same ? "Version " + v + " déjà installée" : "Mise à jour " + INFO.existing.version + " → " + v;
+    $("#wTitle").textContent = same ? "Réinstaller Lumix Studio" : "Mettre à jour Lumix Studio";
+    $("#wText").textContent = "Tes presets, LUT et réglages sont conservés.";
+  } else {
+    $("#wBadge").textContent = "Version " + v;
+  }
+  const space = () => {
+    const p = INFO.payload;
+    $("#wSpace").textContent = p.missing ? "Fichiers d'installation introuvables." :
+      `Espace nécessaire : ${Math.round(p.size_mb * 1.1)} Mo` + (INFO.free_mb != null ? ` · disponible : ${(INFO.free_mb / 1024).toFixed(1)} Go` : "") + " · aucun droit administrateur requis";
+  };
+  space();
+  show("pWelcome");
+  buttons([INFO.existing ? (INFO.existing.version === v ? "Réinstaller" : "Mettre à jour") : "Installer", startInstall], null, ["Annuler", quit]);
+  if (INFO.payload.missing) $("#bMain").disabled = true;
+}
+$("#wPick").onclick = async () => {
+  const r = await call("pick_dir", { dir: INFO.dir });
+  if (r.dir) { INFO.dir = r.dir; $("#wDir").textContent = r.dir; $("#wDir").title = r.dir; }
+};
+
+async function startInstall() {
+  await call("start", { dir: INFO.dir, desktop: $("#oDesk").checked, startmenu: $("#oStart").checked, autostart: $("#oAuto").checked });
+  progressLoop("install");
+}
+async function startUninstall() {
+  await call("start", { dir: INFO.dir, userdata: $("#oUserData").checked });
+  progressLoop("uninstall");
+}
+function setStep(i) { [...$("#steps").children].forEach((s, k) => { s.className = k < i ? "ok" : k === i ? "on" : ""; }); }
+
+async function progressLoop(kind) {
+  running = true; etaShown = null;
+  show("pProgress");
+  $("#steps").children[1].textContent = kind === "install" ? "Copie des fichiers" : "Suppression";
+  buttons(null, null, ["Annuler", async () => { $("#bCancel").disabled = true; $("#bCancel").textContent = "Annulation…"; await call("cancel"); }]);
+  if (kind === "uninstall") $("#bCancel").classList.add("hidden");
+  while (true) {
+    const s = await call("progress");
+    $("#pPct").textContent = Math.floor(s.pct);
+    $("#pBar").style.width = s.pct + "%";
+    $("#pStep").textContent = s.step || "…";
+    $("#pDetail").textContent = s.detail || "";
+    if (s.eta != null) etaShown = etaShown == null ? s.eta : etaShown * 0.8 + s.eta * 0.2;
+    $("#pEta").textContent = s.status === "done" ? "terminé" : fmtEta(etaShown);
+    setStep(s.pct < 3 ? 0 : s.pct < 95 ? 1 : s.pct < 100 ? 2 : 3);
+    if (s.status === "done") { running = false; return kind === "install" ? doneInstall(s.result) : doneUninstall(); }
+    if (s.status === "error" || s.status === "cancelled") { running = false; return failed(s, kind); }
+    await new Promise((r) => setTimeout(r, 150));
+  }
+}
+async function doneInstall(res) {
+  await new Promise((r) => setTimeout(r, 450));
+  show("pDone");
+  $("#dAuto").checked = !!res.autostart;
+  $("#dAuto").onchange = async () => { const r = await call("autostart", { on: $("#dAuto").checked }); $("#dAuto").checked = !!r.on; };
+  $("#fNote").textContent = res.dir || "";
+  buttons(["Ouvrir Lumix Studio", () => { $("#bMain").disabled = true; call("launch"); }], null, ["Fermer", quit]);
+}
+async function doneUninstall() {
+  await new Promise((r) => setTimeout(r, 300));
+  show("pDone");
+  $("#dTitle").textContent = "Lumix Studio a été désinstallé";
+  $("#dText").textContent = "Merci de l'avoir utilisé. Tes photos sont toujours dans Images\\Lumix Studio.";
+  $("#dOpts").classList.add("hidden");
+  buttons(["Fermer", quit], null, null);
+}
+function failed(s, kind) {
+  show("pError");
+  if (s.status === "cancelled") {
+    $("#eTitle").textContent = "Installation annulée";
+    $("#eText").textContent = "Rien n'a été modifié sur ton PC.";
+    $("#eText").className = "muted";
+    return buttons(["Recommencer", () => { init(); }], null, ["Fermer", quit]);
+  }
+  $("#eTitle").textContent = "Un problème est survenu";
+  $("#eText").textContent = s.error;
+  const open = /ouvert/.test(s.error || "");
+  buttons(["Réessayer", kind === "install" ? startInstall : startUninstall],
+    open ? ["Fermer Lumix Studio", async () => { await call("close_app"); (kind === "install" ? startInstall : startUninstall)(); }] : null,
+    ["Fermer", quit]);
+}
+window.addEventListener("beforeunload", (e) => { if (running) { e.preventDefault(); e.returnValue = ""; } });
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,976 @@
+# -*- coding: utf-8 -*-
+"""
+Lumix Studio - pilote ta Lumix S5 / S5D depuis ton PC (Wi-Fi), gere tes presets,
+tes LUT et prepare ta carte SD.
+
+Lancement :  python lumix_studio.py            (vraie camera, dans le navigateur)
+             python lumix_studio.py --demo     (camera simulee, pour essayer)
+             python lumix_studio.py --window   (dans sa propre fenetre, si pywebview est installe)
+             LumixStudio.exe [--demo]          (version application Windows)
+
+Aucune bibliotheque externe obligatoire : Python 3.8+ suffit. pywebview est
+optionnel (fenetre dediee) et inclus automatiquement dans le .exe.
+"""
+import json
+import os
+import re
+import shutil
+import socket
+import string
+import struct
+import sys
+import threading
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import uuid
+import webbrowser
+import xml.etree.ElementTree as ET
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+import exif
+import media
+
+VERSION = "3.6"
+APP_DIR = os.path.dirname(os.path.abspath(__file__))
+FROZEN = bool(getattr(sys, "frozen", False))          # True dans le .exe (PyInstaller)
+RES_DIR = getattr(sys, "_MEIPASS", APP_DIR)            # fichiers fournis (interface, LUT d'origine, demo)
+if FROZEN:
+    # le .exe ne peut pas ecrire a cote de lui-meme : donnees dans %APPDATA%\Lumix Studio
+    USER_DIR = os.path.join(os.environ.get("APPDATA") or os.path.expanduser("~"), "Lumix Studio")
+else:
+    USER_DIR = APP_DIR
+WEB_DIR = os.path.join(RES_DIR, "web")
+LUT_DIR = os.path.join(USER_DIR, "luts")
+DATA_DIR = os.path.join(USER_DIR, "donnees")
+PRESETS_FILE = os.path.join(DATA_DIR, "presets.json")
+CONFIG_FILE = os.path.join(DATA_DIR, "config.json")
+
+UI_PORT = 8765
+STREAM_PORT = 49152
+DEFAULT_CAMERA_IP = "192.168.54.1"  # IP de la camera quand elle cree son propre Wi-Fi
+
+# Reglages que l'on essaie de lire/ecrire. La camera repond "err_param" pour ceux
+# qu'elle ne connait pas : le bouton "Tester la camera" fait le tri.
+KNOWN_SETTINGS = [
+    "iso", "shtrspeed", "focal", "whitebalance", "wb_ctemp", "exposure",
+    "photostyle", "videoquality", "video_quality", "rec_quality", "movie_rec_quality",
+    "rec_format", "frame_rate", "vfr", "afmode", "focusmode", "mf_assist", "peaking",
+    "zebra", "drive_mode", "quality", "img_aspect", "stabilizer", "silent_mode",
+    "ex_tele_conv", "flash", "ae_mode", "metering", "liveviewsize",
+]
+
+LABELS = {
+    "iso": "ISO", "shtrspeed": "Vitesse d'obturation", "focal": "Ouverture",
+    "whitebalance": "Balance des blancs", "wb_ctemp": "Temperature (K)",
+    "exposure": "Correction d'exposition", "photostyle": "Style photo",
+    "videoquality": "Qualite video", "video_quality": "Qualite video",
+    "rec_quality": "Qualite d'enregistrement", "movie_rec_quality": "Qualite d'enregistrement",
+    "rec_format": "Format video", "frame_rate": "Cadence", "vfr": "Cadence variable",
+    "afmode": "Mode AF", "focusmode": "Mise au point", "mf_assist": "Assistance MF",
+    "peaking": "Peaking", "zebra": "Zebra", "drive_mode": "Mode d'entrainement",
+    "quality": "Qualite photo", "img_aspect": "Format d'image", "stabilizer": "Stabilisation",
+    "silent_mode": "Mode silencieux", "ex_tele_conv": "Teleconvertisseur",
+    "flash": "Flash", "ae_mode": "Mode d'exposition", "metering": "Mesure",
+    "liveviewsize": "Qualite du direct",
+}
+
+os.makedirs(DATA_DIR, exist_ok=True)
+if not os.path.isdir(LUT_DIR) or not os.listdir(LUT_DIR):
+    os.makedirs(LUT_DIR, exist_ok=True)
+    src_luts = os.path.join(RES_DIR, "luts")
+    if os.path.realpath(src_luts) != os.path.realpath(LUT_DIR) and os.path.isdir(src_luts):
+        for fn in os.listdir(src_luts):     # premier lancement du .exe : LUT d'origine
+            shutil.copyfile(os.path.join(src_luts, fn), os.path.join(LUT_DIR, fn))
+
+
+# --------------------------------------------------------------------------
+# Petits utilitaires
+# --------------------------------------------------------------------------
+def load_json(path, default):
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return default
+
+
+def save_json(path, data):
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+    os.replace(tmp, path)
+
+
+def local_ip_towards(host):
+    """IP du PC sur le reseau qui mene a la camera."""
+    try:
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.connect((host.split(":")[0], 80))
+        ip = s.getsockname()[0]
+        s.close()
+        return ip
+    except OSError:
+        return "127.0.0.1"
+
+
+def parse_xml(text):
+    try:
+        return ET.fromstring(text)
+    except ET.ParseError:
+        return None
+
+
+def xml_result(text):
+    root = parse_xml(text)
+    if root is None:
+        return None
+    node = root.find("result")
+    return node.text.strip() if node is not None and node.text else None
+
+
+def safe_name(name, maxlen=40):
+    name = re.sub(r"[^A-Za-z0-9_\- ]", "", name or "").strip()
+    return name[:maxlen]
+
+
+# --------------------------------------------------------------------------
+# Camera
+# --------------------------------------------------------------------------
+class Camera:
+    def __init__(self, config):
+        self.config = config
+        self.host = config.get("camera_host", DEFAULT_CAMERA_IP)
+        self.device_uuid = config.setdefault("device_uuid", str(uuid.uuid4()).upper())
+        self.device_name = config.get("device_name", "LumixStudio")
+        self.connected = False
+        self.last_error = ""
+        self.lock = threading.Lock()        # une seule requete HTTP a la fois vers la camera
+        self.state = {}                     # batterie, REC, carte...
+        # retour video
+        self.stream_running = False
+        self.frame = None
+        self.frame_id = 0
+        self.frame_time = 0.0
+        self.frame_times = []
+        self.frame_cond = threading.Condition()
+        self._sock = None
+
+    def camera_fps(self):
+        now = time.time()
+        recent = [t for t in self.frame_times if now - t < 2.0]
+        return round(len(recent) / 2.0, 1)
+
+    # --- HTTP vers cam.cgi ---
+    def url(self, params):
+        return "http://%s/cam.cgi?%s" % (self.host, urllib.parse.urlencode(params))
+
+    def cmd(self, mode, type_=None, value=None, value2=None, timeout=4.0):
+        params = [("mode", mode)]
+        if type_:
+            params.append(("type", type_))
+        if value is not None and value != "":
+            params.append(("value", value))
+        if value2 is not None and value2 != "":
+            params.append(("value2", value2))
+        url = self.url(params)
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "LumixStudio/1.0"})
+            with self.lock:
+                with urllib.request.urlopen(req, timeout=timeout) as r:
+                    text = r.read().decode("utf-8", "replace")
+            if mode == "getstate":
+                self._parse_state(text)
+            return {"ok": True, "url": url, "text": text, "result": xml_result(text)}
+        except (urllib.error.URLError, socket.timeout, OSError) as e:
+            self.last_error = str(e)
+            return {"ok": False, "url": url, "text": "", "result": None, "error": str(e)}
+
+    def _parse_state(self, text):
+        root = parse_xml(text)
+        st = root.find("state") if root is not None else None
+        if st is not None:
+            self.state = {child.tag: (child.text or "").strip() for child in st}
+
+    def connect(self):
+        """Demande l'autorisation a la camera (elle peut afficher un message a valider)."""
+        out = {}
+        out["accctrl"] = self.cmd("accctrl", "req_acc", self.device_uuid, self.device_name)
+        out["recmode"] = self.cmd("camcmd", value="recmode")
+        out["state"] = self.cmd("getstate")
+        self.connected = bool(out["state"]["ok"] and out["state"]["result"] == "ok")
+        return {"connected": self.connected, "details": out}
+
+    def set_with_variants(self, type_, values):
+        """Essaie plusieurs ecritures possibles d'une meme valeur (ex : 2389/256, 2390/256)
+        puis relit la valeur reellement prise par la camera."""
+        last = None
+        for v in values[:4]:
+            last = self.set_setting(type_, str(v))
+            if last["ok"]:
+                break
+        now = self.get_setting(type_)
+        last = last or {"ok": False}
+        last["current"] = now["value"] if now["ok"] else None
+        return last
+
+    def get_setting(self, type_):
+        r = self.cmd("getsetting", type_, timeout=2.5)
+        val = None
+        if r["ok"]:
+            root = parse_xml(r["text"])
+            if root is not None:
+                sv = root.find("settingvalue")
+                if sv is not None:
+                    if type_ in sv.attrib:
+                        val = sv.attrib[type_]
+                    elif sv.attrib:
+                        val = list(sv.attrib.values())[0]
+                    elif sv.text:
+                        val = sv.text.strip()
+        return {"type": type_, "ok": r["ok"] and r["result"] == "ok", "value": val,
+                "result": r["result"], "raw": r["text"][:400], "error": r.get("error")}
+
+    def set_setting(self, type_, value):
+        r = self.cmd("setsetting", type_, value)
+        return {"type": type_, "value": value, "ok": r["ok"] and r["result"] == "ok",
+                "result": r["result"], "error": r.get("error")}
+
+    def probe(self):
+        results = [self.get_setting(t) for t in KNOWN_SETTINGS]
+        for r in results:
+            r["label"] = LABELS.get(r["type"], r["type"])
+        info = {}
+        for t in ("capability", "curmenu"):
+            r = self.cmd("getinfo", t, timeout=3)
+            info[t] = {"ok": r["ok"] and r["result"] in (None, "ok") and bool(r["text"]),
+                       "size": len(r["text"])}
+        return {"settings": results, "info": info}
+
+    # --- retour video (la camera envoie des images JPEG en UDP) ---
+    def start_stream(self):
+        if self.stream_running:
+            return {"ok": True, "already": True}
+        try:
+            self._sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+            self._sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+            self._sock.bind(("0.0.0.0", STREAM_PORT))
+            self._sock.settimeout(1.0)
+        except OSError as e:
+            return {"ok": False, "error": "Port UDP %d indisponible : %s" % (STREAM_PORT, e)}
+        self.cmd("camcmd", value="recmode")
+        r = self.cmd("startstream", value=str(STREAM_PORT))
+        if not r["ok"]:
+            self._sock.close()
+            return {"ok": False, "error": r.get("error", "pas de reponse")}
+        self.stream_running = True
+        threading.Thread(target=self._recv_loop, daemon=True).start()
+        threading.Thread(target=self._keepalive_loop, daemon=True).start()
+        return {"ok": True, "result": r["result"]}
+
+    def stop_stream(self):
+        self.stream_running = False
+        self.cmd("stopstream", timeout=2)
+        try:
+            if self._sock:
+                self._sock.close()
+        except OSError:
+            pass
+        return {"ok": True}
+
+    def _recv_loop(self):
+        while self.stream_running:
+            try:
+                data, _addr = self._sock.recvfrom(65535)
+            except socket.timeout:
+                continue
+            except OSError:
+                break
+            start = data.find(b"\xff\xd8")
+            end = data.rfind(b"\xff\xd9")
+            if start != -1 and end > start:
+                now = time.time()
+                with self.frame_cond:
+                    self.frame = data[start:end + 2]
+                    self.frame_id += 1
+                    self.frame_time = now
+                    self.frame_times = [t for t in self.frame_times if now - t < 2.0] + [now]
+                    self.frame_cond.notify_all()
+
+    def monitor_loop(self):
+        # Hors direct : lit l'etat (batterie, REC) toutes les 4 s quand la camera est connectee.
+        while True:
+            if self.connected and not self.stream_running:
+                r = self.cmd("getstate", timeout=2)
+                if not r["ok"]:
+                    self.connected = False
+            time.sleep(4)
+
+    def _keepalive_loop(self):
+        # Sans "getstate" regulier, la camera coupe le flux au bout de quelques secondes.
+        while self.stream_running:
+            self.cmd("getstate", timeout=2)
+            if time.time() - self.frame_time > 6 and self.stream_running:
+                self.cmd("startstream", value=str(STREAM_PORT), timeout=2)
+            time.sleep(3)
+
+
+def discover(timeout=2.5):
+    """Cherche les cameras Lumix sur le reseau (UPnP/SSDP) + l'IP par defaut."""
+    found = {}
+    msg = ("M-SEARCH * HTTP/1.1\r\nHOST: 239.255.255.250:1900\r\n"
+           'MAN: "ssdp:discover"\r\nMX: 2\r\nST: %s\r\n\r\n')
+    try:
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM, socket.IPPROTO_UDP)
+        s.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_TTL, 2)
+        s.settimeout(0.4)
+        for st in ("urn:schemas-upnp-org:device:MediaServer:1", "ssdp:all"):
+            s.sendto((msg % st).encode(), ("239.255.255.250", 1900))
+        end = time.time() + timeout
+        locations = {}
+        while time.time() < end:
+            try:
+                data, addr = s.recvfrom(4096)
+            except socket.timeout:
+                continue
+            except OSError:
+                break
+            text = data.decode("utf-8", "replace")
+            m = re.search(r"(?im)^location:\s*(\S+)", text)
+            if m:
+                locations[addr[0]] = (m.group(1), text)
+        s.close()
+        for ip, (loc, text) in locations.items():
+            desc = ""
+            try:
+                with urllib.request.urlopen(loc, timeout=1.5) as r:
+                    desc = r.read(20000).decode("utf-8", "replace")
+            except (urllib.error.URLError, OSError, ValueError):
+                pass
+            blob = (text + desc).lower()
+            if "panasonic" in blob or "lumix" in blob:
+                model = re.search(r"<modelName>([^<]+)</modelName>", desc)
+                name = re.search(r"<friendlyName>([^<]+)</friendlyName>", desc)
+                found[ip] = {"ip": ip, "model": model.group(1) if model else "Lumix",
+                             "name": name.group(1) if name else ""}
+    except OSError:
+        pass
+    # Balayage de toutes les adresses du reseau du PC (+ l'IP par defaut de la camera)
+    from concurrent.futures import ThreadPoolExecutor
+
+    def is_lumix(ip):
+        try:
+            with urllib.request.urlopen("http://%s/cam.cgi?mode=getstate" % ip, timeout=0.8) as r:
+                return b"camrply" in r.read(2000)
+        except (urllib.error.URLError, OSError, ValueError):
+            return False
+
+    candidates = {DEFAULT_CAMERA_IP}
+    for ip in local_ipv4_addresses():
+        prefix = ip.rsplit(".", 1)[0]
+        candidates.update("%s.%d" % (prefix, i) for i in range(1, 255))
+    candidates -= set(found)
+    cand = list(candidates)
+    with ThreadPoolExecutor(max_workers=96) as pool:
+        results = list(pool.map(is_lumix, cand))
+    for ip, ok in zip(cand, results):
+        if ok:
+            found.setdefault(ip, {"ip": ip, "model": "Lumix", "name": "Wi-Fi de la camera" if ip == DEFAULT_CAMERA_IP else "trouvee sur le reseau"})
+    return list(found.values())
+
+
+def local_ipv4_addresses():
+    """Adresses IPv4 privees du PC (Wi-Fi, Ethernet...)."""
+    ips = set()
+    try:
+        for info in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET):
+            ips.add(info[4][0])
+    except OSError:
+        pass
+    for target in ("192.168.54.1", "10.255.255.255", "192.168.1.1"):
+        ip = local_ip_towards(target)
+        if ip:
+            ips.add(ip)
+    return sorted(ip for ip in ips
+                  if ip.startswith(("192.168.", "10.")) or re.match(r"172\.(1[6-9]|2\d|3[01])\.", ip))
+
+
+# --------------------------------------------------------------------------
+# Presets, LUT, carte SD
+# --------------------------------------------------------------------------
+def default_presets():
+    return [
+        {"id": "c1", "name": "C1 - Cinema 4K 25p", "lut": "TEALORNG", "values": {},
+         "manual": "MOV 4K/25p/422/10-L, style V-Log, ISO 640, 1/50 s"},
+        {"id": "c2", "name": "C2 - Ralenti 4K 50p", "lut": "NATUREL", "values": {},
+         "manual": "MOV 4K/50p/420/10-L, style V-Log, ISO 640, 1/100 s"},
+        {"id": "c3-1", "name": "C3-1 - Super ralenti 180 i/s", "lut": "NATUREL", "values": {},
+         "manual": "FHD/25p/422/10-L + Variable Frame Rate 180, V-Log, 1/360 s"},
+        {"id": "c3-2", "name": "C3-2 - Video rapide", "lut": "", "values": {},
+         "manual": "MP4 4K/8bit/100M/25p, Cinelike V2, 1/50 s"},
+        {"id": "c3-3", "name": "C3-3 - Photo", "lut": "", "values": {},
+         "manual": "Mode A, RAW+Fine, style Standard"},
+    ]
+
+
+def list_luts():
+    out = []
+    for fn in sorted(os.listdir(LUT_DIR)):
+        base, ext = os.path.splitext(fn)
+        if ext.lower() == ".cube":
+            out.append({"name": base,
+                        "vlt": os.path.exists(os.path.join(LUT_DIR, base + ".vlt")),
+                        "params": os.path.exists(os.path.join(LUT_DIR, base + ".json"))})
+    return out
+
+
+def lut_name_ok(name):
+    return bool(re.fullmatch(r"[A-Z0-9]{1,8}", name or ""))
+
+
+def validate_vlt(text):
+    lines = text.replace("\r\n", "\n").split("\n")
+    if lines[:3] != ["# panasonic vlt file version 1.0", '# source vlt file ""', "LUT_3D_SIZE 17"]:
+        return False
+    rows = [l for l in lines[4:] if l.strip()]
+    if len(rows) != 4913:
+        return False
+    for l in rows:
+        parts = l.split(" ")
+        if len(parts) != 3 or not all(p.isdigit() and 0 <= int(p) <= 4095 for p in parts):
+            return False
+    return True
+
+
+def list_drives():
+    drives = []
+    if os.name == "nt":
+        import ctypes
+        kinds = {2: "amovible", 3: "disque", 4: "reseau", 5: "CD"}
+        for letter in string.ascii_uppercase:
+            root = "%s:\\" % letter
+            if os.path.exists(root):
+                t = ctypes.windll.kernel32.GetDriveTypeW(root)
+                label = ctypes.create_unicode_buffer(256)
+                ctypes.windll.kernel32.GetVolumeInformationW(root, label, 256, None, None, None, None, 0)
+                drives.append({"path": root, "kind": kinds.get(t, "autre"), "label": label.value,
+                               "removable": t == 2})
+    else:
+        for base in ("/media", "/mnt", "/Volumes"):
+            if os.path.isdir(base):
+                for d in os.listdir(base):
+                    p = os.path.join(base, d)
+                    if os.path.isdir(p):
+                        drives.append({"path": p, "kind": "amovible", "label": d, "removable": True})
+    return drives
+
+
+def copy_to_card(dest, names):
+    if not dest or not os.path.isdir(dest):
+        return {"ok": False, "error": "Dossier introuvable : %s" % dest}
+    if len(names) > 4:
+        return {"ok": False, "error": "La S5D garde 4 LUT maximum."}
+    copied = []
+    for n in names:
+        src = os.path.join(LUT_DIR, n + ".vlt")
+        if not lut_name_ok(n) or not os.path.exists(src):
+            return {"ok": False, "error": "LUT invalide ou sans fichier .vlt : %s" % n}
+        shutil.copyfile(src, os.path.join(dest, n + ".vlt"))
+        copied.append(n + ".vlt")
+    return {"ok": True, "copied": copied, "dest": dest}
+
+
+# --------------------------------------------------------------------------
+# Serveur web local (interface dans le navigateur)
+# --------------------------------------------------------------------------
+STATE = {}
+
+
+class Handler(BaseHTTPRequestHandler):
+    server_version = "LumixStudio/1.0"
+
+    def log_message(self, fmt, *args):
+        pass  # console silencieuse
+
+    # --- reponses ---
+    def send_json(self, obj, code=200):
+        body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def send_bytes(self, data, ctype, cache=False):
+        self.send_response(200)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Cache-Control", "max-age=3600" if cache else "no-store")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def send_file(self, path, ctype):
+        try:
+            with open(path, "rb") as f:
+                body = f.read()
+        except OSError:
+            return self.send_json({"error": "introuvable"}, 404)
+        self.send_response(200)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def read_body(self):
+        n = int(self.headers.get("Content-Length") or 0)
+        if n > 20 * 1024 * 1024:
+            return {}
+        raw = self.rfile.read(n) if n else b""
+        try:
+            return json.loads(raw.decode("utf-8") or "{}")
+        except ValueError:
+            return {}
+
+    def _local_only(self):
+        host = (self.headers.get("Host") or "").split(":")[0]
+        return host in ("127.0.0.1", "localhost")
+
+    def handle_export(self):
+        """Corps binaire : [u32 taille JSON][JSON][u32 taille EXIF][EXIF d'origine][image]."""
+        n = int(self.headers.get("Content-Length") or 0)
+        if not 8 < n < 600 * 1024 * 1024:
+            return {"ok": False, "error": "taille"}
+        body = self.rfile.read(n)
+        try:
+            jl = struct.unpack("<I", body[:4])[0]
+            opt = json.loads(body[4:4 + jl].decode("utf-8"))
+            p = 4 + jl
+            el = struct.unpack("<I", body[p:p + 4])[0]
+            orig_exif = body[p + 4:p + 4 + el] or None
+            img = body[p + 4 + el:]
+        except (struct.error, ValueError):
+            return {"ok": False, "error": "requete invalide"}
+        fmt = opt.get("format", "jpeg")
+        w, h = int(opt.get("width", 0)), int(opt.get("height", 0))
+        sw = "Lumix Studio " + VERSION
+        keep = opt.get("meta", "keep") != "none"
+        tiff = exif.build(orig_exif, w, h, sw, keep=keep, remove_gps=opt.get("meta") == "nogps") if keep else None
+        try:
+            if fmt == "jpeg":
+                data, ext = exif.jpeg_with_exif(img, tiff), ".jpg"
+            elif fmt == "png":
+                data, ext = exif.png_with_exif(img, tiff, sw), ".png"
+            elif fmt == "webp":
+                data, ext = exif.webp_with_exif(img, tiff, w, h), ".webp"
+            elif fmt == "pdf":
+                data, ext = exif.pdf_from_jpeg(img, w, h, opt.get("name", "photo"), sw), ".pdf"
+            elif fmt == "tiff":
+                if len(img) != w * h * 4:
+                    return {"ok": False, "error": "image incomplete"}
+                mk = {}
+                if keep:
+                    for tag, typ, cnt, raw in exif.parse(orig_exif).get("ifd0", []):
+                        if tag in (0x010F, 0x0110) and typ == 2:
+                            mk[tag] = raw[:cnt].split(b"\x00")[0].decode("latin-1").strip()
+                data, ext = exif.tiff_from_rgba(img, w, h, sw, mk.get(0x010F), mk.get(0x0110)), ".tif"
+            elif fmt == "heif":
+                if not exif.heif_available():
+                    return {"ok": False, "error": "HEIF indisponible sur ce PC (module pillow-heif absent)."}
+                data, ext = exif.heif_from_rgba(img, w, h, opt.get("quality", 90), tiff), ".heic"
+            else:
+                return {"ok": False, "error": "format inconnu"}
+        except Exception as e:  # noqa
+            return {"ok": False, "error": "conversion impossible : %s" % e}
+        try:
+            path = media.save_bytes(opt.get("dest"), opt.get("name"), ext, data, exact=opt.get("path"))
+        except PermissionError as e:
+            return {"ok": False, "error": str(e)}
+        except OSError as e:
+            return {"ok": False, "error": "écriture impossible : %s" % e}
+        return {"ok": True, "path": path, "size": len(data), "folder": os.path.dirname(path)}
+
+    def stream_live(self, cam):
+        """Pousse chaque image des qu'elle arrive : [4 octets taille][JPEG], en continu."""
+        self.send_response(200)
+        self.send_header("Content-Type", "application/octet-stream")
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        last = -1
+        try:
+            while True:
+                with cam.frame_cond:
+                    if cam.frame_id == last:
+                        cam.frame_cond.wait(timeout=2.0)
+                    frame, fid = cam.frame, cam.frame_id
+                if frame is None or fid == last:
+                    if not cam.stream_running:
+                        self.wfile.write((0).to_bytes(4, "big"))  # signal "pas d'image"
+                        self.wfile.flush()
+                    continue
+                last = fid
+                self.wfile.write(len(frame).to_bytes(4, "big") + frame)
+                self.wfile.flush()
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError, OSError):
+            return
+
+    # --- GET ---
+    def do_GET(self):
+        if not self._local_only():
+            return self.send_json({"error": "acces local uniquement"}, 403)
+        path = urllib.parse.urlparse(self.path).path
+        cam = STATE["camera"]
+        types = {".html": "text/html; charset=utf-8", ".js": "application/javascript; charset=utf-8",
+                 ".css": "text/css; charset=utf-8", ".jpg": "image/jpeg", ".png": "image/png",
+                 ".svg": "image/svg+xml"}
+        if path == "/":
+            return self.send_file(os.path.join(WEB_DIR, "index.html"), types[".html"])
+        if path.startswith("/web/"):
+            fn = os.path.basename(path)
+            return self.send_file(os.path.join(WEB_DIR, fn), types.get(os.path.splitext(fn)[1], "application/octet-stream"))
+        if path.startswith("/luts/"):
+            fn = os.path.basename(path)
+            if os.path.splitext(fn)[1].lower() in (".cube", ".vlt", ".json"):
+                return self.send_file(os.path.join(LUT_DIR, fn), "text/plain; charset=utf-8")
+            return self.send_json({"error": "type refuse"}, 400)
+        if path == "/api/status":
+            return self.send_json({"host": cam.host, "connected": cam.connected, "demo": STATE["demo"], "version": VERSION,
+                                   "streaming": cam.stream_running, "frame_id": cam.frame_id,
+                                   "last_error": cam.last_error, "pc_ip": local_ip_towards(cam.host),
+                                   "pc_ips": local_ipv4_addresses(), "camera_fps": cam.camera_fps(),
+                                   "state": cam.state})
+        if path == "/api/live":
+            return self.stream_live(cam)
+        if path == "/api/frame":
+            if not cam.frame:
+                self.send_response(204)
+                self.end_headers()
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "image/jpeg")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Frame-Id", str(cam.frame_id))
+            self.send_header("Content-Length", str(len(cam.frame)))
+            self.end_headers()
+            self.wfile.write(cam.frame)
+            return
+        if path == "/api/luts":
+            return self.send_json(list_luts())
+        if path == "/api/presets":
+            return self.send_json(load_json(PRESETS_FILE, default_presets()))
+        if path == "/api/drives":
+            return self.send_json(list_drives())
+        if path == "/api/labels":
+            return self.send_json(LABELS)
+        q = dict(urllib.parse.parse_qsl(urllib.parse.urlparse(self.path).query))
+        if path in ("/api/media/local/thumb", "/api/media/local/file"):
+            p = q.get("p", "")
+            if not media.is_allowed(p) or not os.path.isfile(p):
+                return self.send_json({"error": "fichier non autorise"}, 403)
+            data = media.local_thumb(p) if path.endswith("thumb") else None
+            if data is None:
+                data = media.local_viewable(p)
+            if data is None:
+                return self.send_json({"error": "apercu indisponible"}, 404)
+            return self.send_bytes(data, "image/jpeg", cache=True)
+        if path == "/api/media/cam":
+            u = q.get("u", "")
+            if not media.camera_url_ok(cam, u):
+                return self.send_json({"error": "adresse refusee"}, 403)
+            try:
+                data, ctype = media.fetch_camera(u)
+            except (urllib.error.URLError, OSError) as e:
+                return self.send_json({"error": str(e)}, 502)
+            return self.send_bytes(data, ctype, cache=True)
+        if path == "/api/export/formats":
+            return self.send_json({"heif": exif.heif_available(), "software": "Lumix Studio " + VERSION})
+        if path == "/api/job":
+            job = media.JOBS.get(q.get("id", ""))
+            return self.send_json(job or {"error": "inconnu"})
+        return self.send_json({"error": "introuvable"}, 404)
+
+    # --- POST ---
+    def do_POST(self):
+        if not self._local_only():
+            return self.send_json({"error": "acces local uniquement"}, 403)
+        if self.headers.get("X-Lumix-Studio") != "1":
+            return self.send_json({"error": "requete refusee"}, 403)
+        path = urllib.parse.urlparse(self.path).path
+        cam = STATE["camera"]
+        cfg = STATE["config"]
+        if path == "/api/save-image":
+            q = dict(urllib.parse.parse_qsl(urllib.parse.urlparse(self.path).query))
+            n = int(self.headers.get("Content-Length") or 0)
+            if not 0 < n < 400 * 1024 * 1024:
+                return self.send_json({"ok": False, "error": "taille"}, 400)
+            data = self.rfile.read(n)
+            if data[:2] != b"\xff\xd8" and data[:4] != b"\x89PNG":
+                return self.send_json({"ok": False, "error": "format"}, 400)
+            sz = exif.jpeg_size(data) if data[:2] == b"\xff\xd8" else None
+            if sz:   # signe le fichier : "Lumix Studio" comme logiciel
+                data = exif.jpeg_with_exif(data, exif.build(None, sz[0], sz[1], "Lumix Studio " + VERSION))
+            return self.send_json({"ok": True, "path": media.save_image(q.get("folder"), q.get("name"), data)})
+        if path == "/api/export":
+            return self.send_json(self.handle_export())
+        body = self.read_body()
+
+        if path == "/api/media/local/list":
+            return self.send_json(media.list_local(body.get("path", "")))
+        if path == "/api/media/camera/list":
+            return self.send_json(media.list_camera(cam))
+        if path == "/api/media/import":
+            items = body.get("items") or []
+            if not items:
+                return self.send_json({"ok": False, "error": "rien a importer"}, 400)
+            return self.send_json(media.start_import(cam, items))
+        if path == "/api/pick-folder":
+            return self.send_json({"path": media.pick_folder()})
+        if path == "/api/pick-save":
+            p = media.pick_save(body.get("name"), body.get("folder"), body.get("format") or "jpeg", body.get("formats"))
+            return self.send_json({"path": p, "format": media.EXT_FORMAT.get(os.path.splitext(p)[1].lower(), "") if p else "",
+                                   "folder": os.path.dirname(p) if p else ""})
+        if path == "/api/autostart":
+            if "on" in body:
+                return self.send_json(set_autostart(bool(body["on"])))
+            return self.send_json(get_autostart())
+        if path == "/api/open-folder":
+            return self.send_json({"ok": media.open_folder(body.get("path"))})
+
+        if path == "/api/discover":
+            return self.send_json(discover())
+        if path == "/api/host":
+            host = (body.get("host") or "").strip()
+            if not re.fullmatch(r"[A-Za-z0-9.\-]+(:\d{1,5})?", host):
+                return self.send_json({"ok": False, "error": "Adresse invalide"}, 400)
+            cam.host = host
+            cam.connected = False
+            cfg["camera_host"] = host
+            save_json(CONFIG_FILE, cfg)
+            return self.send_json({"ok": True, "host": host})
+        if path == "/api/connect":
+            return self.send_json(cam.connect())
+        if path == "/api/cmd":
+            mode = (body.get("mode") or "").strip()
+            if not re.fullmatch(r"[a-z_]{2,20}", mode):
+                return self.send_json({"ok": False, "error": "mode invalide"}, 400)
+            return self.send_json(cam.cmd(mode, body.get("type") or None, body.get("value"), body.get("value2")))
+        if path == "/api/probe":
+            return self.send_json(cam.probe())
+        if path == "/api/setting":
+            type_ = body.get("type", "")
+            if not re.fullmatch(r"[a-z0-9_]{2,30}", type_):
+                return self.send_json({"ok": False, "error": "type invalide"}, 400)
+            values = body.get("values") or [body.get("value", "")]
+            return self.send_json(cam.set_with_variants(type_, [str(v) for v in values]))
+        if path == "/api/settings/read":
+            types = [t for t in (body.get("types") or []) if re.fullmatch(r"[a-z0-9_]{2,30}", t)]
+            out = {}
+            for t in types[:30]:
+                r = cam.get_setting(t)
+                if r["ok"]:
+                    out[t] = r["value"]
+            return self.send_json(out)
+        if path == "/api/stream/start":
+            return self.send_json(cam.start_stream())
+        if path == "/api/stream/stop":
+            return self.send_json(cam.stop_stream())
+
+        # presets
+        if path == "/api/presets/save":
+            presets = body.get("presets")
+            if not isinstance(presets, list):
+                return self.send_json({"ok": False, "error": "format"}, 400)
+            save_json(PRESETS_FILE, presets)
+            return self.send_json({"ok": True})
+        if path == "/api/presets/capture":
+            types = body.get("types") or KNOWN_SETTINGS
+            values = {}
+            for t in types:
+                r = cam.get_setting(t)
+                if r["ok"] and r["value"] is not None:
+                    values[t] = r["value"]
+            return self.send_json({"ok": bool(values), "values": values})
+        if path == "/api/presets/apply":
+            values = body.get("values") or {}
+            cam.cmd("camcmd", value="recmode")
+            results = [cam.set_setting(t, str(v)) for t, v in values.items()]
+            return self.send_json({"ok": all(r["ok"] for r in results), "results": results})
+
+        # LUT
+        if path == "/api/luts/save":
+            name = (body.get("name") or "").upper()
+            if not lut_name_ok(name):
+                return self.send_json({"ok": False, "error": "Nom : 1 a 8 lettres/chiffres, sans accent"}, 400)
+            cube, vlt = body.get("cube") or "", body.get("vlt") or ""
+            if not cube.startswith("TITLE") or not validate_vlt(vlt):
+                return self.send_json({"ok": False, "error": "Contenu de LUT invalide"}, 400)
+            with open(os.path.join(LUT_DIR, name + ".cube"), "w", encoding="utf-8", newline="\n") as f:
+                f.write(cube)
+            with open(os.path.join(LUT_DIR, name + ".vlt"), "w", encoding="ascii", newline="") as f:
+                f.write(vlt.replace("\r\n", "\n").replace("\n", "\r\n"))
+            if isinstance(body.get("params"), dict):
+                save_json(os.path.join(LUT_DIR, name + ".json"), body["params"])
+            return self.send_json({"ok": True, "name": name})
+        if path == "/api/luts/delete":
+            name = (body.get("name") or "").upper()
+            if not lut_name_ok(name):
+                return self.send_json({"ok": False}, 400)
+            for ext in (".cube", ".vlt", ".json"):
+                p = os.path.join(LUT_DIR, name + ext)
+                if os.path.exists(p):
+                    os.remove(p)
+            return self.send_json({"ok": True})
+
+        # carte SD
+        if path == "/api/sdcard/copy":
+            return self.send_json(copy_to_card(body.get("dest"), body.get("luts") or []))
+
+        return self.send_json({"error": "introuvable"}, 404)
+
+
+RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
+
+
+def get_autostart():
+    """Lancement au demarrage de Windows (cle Run de l'utilisateur, pas besoin d'etre administrateur)."""
+    if os.name != "nt" or not FROZEN:
+        return {"available": False, "on": False}
+    import winreg
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY) as k:
+            v, _ = winreg.QueryValueEx(k, "Lumix Studio")
+            return {"available": True, "on": bool(v)}
+    except OSError:
+        return {"available": True, "on": False}
+
+
+def set_autostart(on):
+    if os.name != "nt" or not FROZEN:
+        return {"available": False, "on": False}
+    import winreg
+    try:
+        with winreg.CreateKey(winreg.HKEY_CURRENT_USER, RUN_KEY) as k:
+            if on:
+                winreg.SetValueEx(k, "Lumix Studio", 0, winreg.REG_SZ, '"%s" --window' % sys.executable)
+            else:
+                try:
+                    winreg.DeleteValue(k, "Lumix Studio")
+                except OSError:
+                    pass
+    except OSError as e:
+        return {"available": True, "on": not on, "error": str(e)}
+    return get_autostart()
+
+
+def pick_save_dialog(out_path, arg):
+    """Lance par media._pick_save_tk() : boite « Enregistrer sous » (si PowerShell n'est pas disponible)."""
+    path = ""
+    try:
+        o = json.loads(arg)
+        import tkinter as tk
+        from tkinter import filedialog
+        root = tk.Tk()
+        root.withdraw()
+        root.attributes("-topmost", True)
+        path = filedialog.asksaveasfilename(title="Enregistrer sous", initialdir=o.get("dir"), initialfile=o.get("name"),
+                                            filetypes=[tuple(t) for t in o.get("types", [])] or None) or ""
+        root.destroy()
+    except Exception:  # noqa
+        path = ""
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(path)
+
+
+def pick_folder_dialog(out_path):
+    """Lance par media.pick_folder() dans un processus a part : boite 'Choisir un dossier'."""
+    path = ""
+    try:
+        import tkinter as tk
+        from tkinter import filedialog
+        root = tk.Tk()
+        root.withdraw()
+        root.attributes("-topmost", True)
+        path = filedialog.askdirectory(title="Choisis la carte SD ou le dossier de photos") or ""
+        root.destroy()
+    except Exception:  # noqa - pas de tkinter : on renvoie vide
+        path = ""
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(path)
+
+
+def run_window(url, httpd, cam):
+    """Ouvre l'interface dans sa propre fenetre (pywebview / Edge WebView2). False si indisponible."""
+    try:
+        import webview  # pywebview
+    except ImportError:
+        return False
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    webview.create_window("Lumix Studio", url, width=1440, height=920, min_size=(980, 640))
+    try:
+        webview.start(private_mode=False, storage_path=os.path.join(USER_DIR, "fenetre"))
+    except TypeError:          # anciennes versions de pywebview
+        webview.start()
+    if cam.stream_running:
+        cam.stop_stream()
+    httpd.shutdown()
+    return True
+
+
+def main():
+    if "--pick-save" in sys.argv:
+        i = sys.argv.index("--pick-save")
+        if i + 2 < len(sys.argv):
+            pick_save_dialog(sys.argv[i + 1], sys.argv[i + 2])
+        return
+    if "--pick-folder" in sys.argv:
+        i = sys.argv.index("--pick-folder")
+        if i + 1 < len(sys.argv):
+            pick_folder_dialog(sys.argv[i + 1])
+        return
+    demo = "--demo" in sys.argv
+    media.load_export_dirs(os.path.join(USER_DIR, "dossiers.json"))
+    config = load_json(CONFIG_FILE, {})
+    if demo:
+        import fake_camera
+        port = fake_camera.start()
+        config = dict(config, camera_host="127.0.0.1:%d" % port)
+    cam = Camera(config)
+    if not demo:
+        save_json(CONFIG_FILE, config)
+    STATE.update(camera=cam, config=config, demo=demo)
+    threading.Thread(target=cam.monitor_loop, daemon=True).start()
+
+    port = UI_PORT
+    for p in range(UI_PORT, UI_PORT + 20):
+        try:
+            httpd = ThreadingHTTPServer(("127.0.0.1", p), Handler)
+            port = p
+            break
+        except OSError:
+            continue
+    else:
+        print("Impossible d'ouvrir un port local.")
+        return
+    url = "http://127.0.0.1:%d/" % port
+    if (FROZEN or "--window" in sys.argv) and "--browser" not in sys.argv:
+        if run_window(url, httpd, cam):
+            return
+    print("=" * 60)
+    print(" Lumix Studio est lance%s" % (" (MODE DEMO, camera simulee)" if demo else ""))
+    print(" Ouvre : %s" % url)
+    print(" Pour quitter : ferme cette fenetre (ou Ctrl+C)")
+    print("=" * 60)
+    if "--no-browser" not in sys.argv:
+        threading.Timer(0.8, lambda: webbrowser.open(url)).start()
+    try:
+        httpd.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        cam.stop_stream() if cam.stream_running else None
+
+
+if __name__ == "__main__":
+    main()

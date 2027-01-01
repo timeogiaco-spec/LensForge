@@ -1,0 +1,115 @@
+LUMIX STUDIO - pour Lumix S5 / S5D
+===================================
+
+Lumix Studio tourne sur ton PC et s'ouvre dans ton navigateur (Chrome ou Edge).
+Il sert a :
+  - trouver ta camera en Wi-Fi et t'y connecter ;
+  - voir ce que la camera accepte de regler a distance, et le modifier ;
+  - creer autant de presets que tu veux, chacun avec sa LUT ;
+  - afficher le retour video de la camera sur le PC, avec la LUT en direct ;
+  - creer tes propres LUT, ou importer des .cube telecharges, et les convertir
+    au format de la camera (.vlt) ;
+  - copier jusqu'a 4 LUT sur la carte SD, au bon endroit ;
+  - parcourir les photos de la carte (Wi-Fi, ou camera branchee en USB / lecteur
+    de carte), en selectionner plusieurs et les copier sur le PC ;
+  - editer une photo comme dans Snapseed : reglages, courbes, recadrage et
+    redressement automatiques, effacer un objet ou une personne, effet de
+    focus, filtres (HDR, film, noir et blanc...), texte, cadres, puis export
+    en JPEG, PNG, WebP, HEIF, TIFF ou PDF en gardant les infos de l'appareil ;
+  - TimFocus : empiler une serie de photos prises a des mises au point
+    differentes pour obtenir une image nette de l'avant a l'arriere (macro).
+
+Les photos copiees, retouchees ou empilees vont dans :  Images\Lumix Studio
+
+
+1. INSTALLER PYTHON (une seule fois)
+------------------------------------
+VS Code n'est pas Python : il faut installer Python a part.
+  - Va sur https://www.python.org/downloads/ et installe la derniere version.
+  - IMPORTANT : coche "Add python.exe to PATH" au debut de l'installation.
+Rien d'autre a installer : Lumix Studio n'utilise aucune bibliotheque externe.
+(Optionnel, pour exporter en HEIF :  py -m pip install pillow pillow-heif)
+
+
+1 bis. VRAI LOGICIEL A INSTALLER (LumixStudio_Setup.exe)
+-------------------------------------------------------
+  - double-clique sur  Construire.pyw  (ou build_exe.bat) : une fenetre
+    s'ouvre avec une barre de progression et le temps restant (2 a 5 min la
+    premiere fois). A la fin : "Installer maintenant".
+  - ou, sur GitHub, publie une version (tag v3.6...) : GitHub construit
+    LumixStudio_Setup.exe tout seul (voir README.md).
+L'installateur : choix du dossier, raccourcis Bureau / menu Demarrer,
+lancement au demarrage du PC, puis "Ouvrir Lumix Studio". Desinstallation :
+Parametres Windows > Applications > Lumix Studio.
+
+
+2. ESSAYER SANS LA CAMERA
+-------------------------
+Double-clique sur  Lancer_demo.bat
+Une camera simulee repond a la place de la tienne : tu peux tout essayer.
+
+
+3. AVEC TA CAMERA
+-----------------
+a) Sur la camera, active le Wi-Fi (comme pour l'appli Lumix Sync) :
+   - soit la camera se connecte a ta box : le PC doit etre sur le meme Wi-Fi ;
+   - soit la camera cree son propre Wi-Fi : connecte le PC a ce Wi-Fi
+     (adresse de la camera : 192.168.54.1).
+b) Ferme l'appli Lumix Sync sur ton telephone : une seule appli a la fois.
+c) Double-clique sur  Lancer.bat  -> le navigateur s'ouvre.
+d) Onglet Camera : "Rechercher la camera" (ou entre son IP), puis "Connecter".
+   Si la camera affiche une demande de connexion, accepte-la.
+e) Clique sur "Tester la camera" : tu vois ce qui est reglable a distance.
+
+Pare-feu Windows : la premiere fois, Windows peut demander d'autoriser Python.
+Accepte pour les reseaux prives, sinon le retour video n'arrivera pas.
+
+
+4. CE QU'IL FAUT SAVOIR
+-----------------------
+- Panasonic ne publie pas de documentation pour piloter la S5D par Wi-Fi.
+  Lumix Studio utilise les commandes de l'appli officielle, documentees par
+  des passionnes sur d'autres Lumix. Certains reglages (souvent la cadence
+  ou la qualite video) peuvent ne pas etre modifiables a distance :
+  "Tester la camera" te dit lesquels marchent.
+- L'interface de la camera elle-meme ne peut pas etre modifiee.
+- Sur la S5D, les LUT servent a l'apercu : la video est enregistree en V-Log,
+  tu appliques le .cube correspondant au montage.
+- Pour lier une LUT a C1/C2/C3 dans la camera : charge la LUT (onglet Carte SD),
+  selectionne-la dans [V-Log View Assist] > [LUT Select], puis enregistre le
+  mode personnalise avec [Save to Custom Mode].
+
+
+4 bis. PHOTOS ET TIMFOCUS
+-----------------------------
+- Onglet Photos > "Camera (Wi-Fi)" : lit la carte de la camera connectee.
+  Si ca ne marche pas en Wi-Fi : branche la camera en USB-C et choisis
+  "PC (Stockage)" sur la camera (ou mets la carte dans un lecteur), puis
+  "Carte SD / dossier".
+- Clic = ouvrir la photo (molette pour zoomer). Ctrl+clic ou la pastille ronde
+  = selectionner. Maj+clic = selectionner une plage.
+- TimFocus : selectionne la serie (meme cadrage, mises au point
+  differentes), "Empiler avec TimFocus", puis "Lancer l'empilement".
+  Pour la prise de vue : trepied, bracketing de mise au point de la camera,
+  exposition fixe. Les JPEG donnent le meilleur resultat.
+  Profils : Rapide / Equilibre / Qualite max. Methodes : Profondeur
+  (recommande, sans artefacts), Pyramide (detail maximum), Ponderee (tres doux).
+  Les photos sont triees par nom de fichier (ordre de prise de vue) avant
+  l'alignement : laisse cette option cochee.
+- En mode demo, une serie d'exemple (fleurs) est sur la carte simulee.
+
+5. OU SONT MES FICHIERS ?
+-------------------------
+  luts\      tes LUT (.cube pour le montage, .vlt pour la camera)
+  donnees\   tes presets et l'adresse de la camera
+
+Pour quitter Lumix Studio : ferme la fenetre noire.
+
+
+6. EN CAS DE SOUCI
+------------------
+- "La camera ne repond pas" : verifie le Wi-Fi et l'adresse IP, accepte la
+  demande sur la camera, ferme Lumix Sync, puis reessaie.
+- Retour video noir : verifie le pare-feu (point 3), puis Arreter / Demarrer.
+- Onglet Camera > Console avancee : envoie une commande brute et copie la
+  reponse pour me la montrer, je pourrai adapter le logiciel a ta camera.
