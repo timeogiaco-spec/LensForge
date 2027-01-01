@@ -1,7 +1,7 @@
-"""Lumix Studio - installateur / desinstallateur graphique (devient LumixStudio_Setup.exe).
+"""LensForge - installateur / desinstallateur graphique (devient LensForge_Setup.exe).
 
 Installe pour l'utilisateur courant, sans droits administrateur :
-  %LOCALAPPDATA%\\Programs\\Lumix Studio   (modifiable)
+  %LOCALAPPDATA%\\Programs\\LensForge   (modifiable)
 Raccourcis Menu Demarrer / Bureau, inscription dans « Applications installees » de Windows,
 lancement au demarrage (option). Le desinstallateur est une copie de ce programme.
 
@@ -20,12 +20,16 @@ import zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fenetre import NO_WINDOW, Progress, UiApp, res_dir  # noqa: E402
 
-APP_NAME = "Lumix Studio"
-EXE_NAME = "LumixStudio.exe"
-UNINSTALLER = "Desinstaller Lumix Studio.exe"
+APP_NAME = "LensForge"
+EXE_NAME = "LensForge.exe"
+UNINSTALLER = "Desinstaller LensForge.exe"
 PUBLISHER = "Timéo Giacomoni"
-UNINSTALL_KEY = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\LumixStudio"
+UNINSTALL_KEY = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\LensForge"
 RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
+# nom du logiciel avant la 3.9 : une ancienne installation « Lumix Studio » est remplacee proprement
+OLD_APP_NAME = "Lumix Studio"
+OLD_EXE_NAME = "LumixStudio.exe"
+OLD_UNINSTALL_KEY = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\LumixStudio"
 DRY = "--dry-run" in sys.argv
 SLOW = float(os.environ.get("LUMIX_SETUP_SLOW", "0") or 0) if DRY else 0   # tests : ralentit la copie
 IS_WIN = os.name == "nt" and not DRY
@@ -53,7 +57,7 @@ def payload_version():
 
 def default_dir():
     if DRY:
-        return os.path.join(tempfile.gettempdir(), "LumixStudio-test", APP_NAME)
+        return os.path.join(tempfile.gettempdir(), "LensForge-test", APP_NAME)
     base = os.environ.get("LOCALAPPDATA") or os.path.expanduser("~")
     return os.path.join(base, "Programs", APP_NAME)
 
@@ -65,7 +69,7 @@ def user_data_dir():
 # ------------------------------------------------------------------ Windows : registre, raccourcis
 def reg_read_install():
     if not IS_WIN:
-        p = os.path.join(tempfile.gettempdir(), "LumixStudio-test", "registre.json")
+        p = os.path.join(tempfile.gettempdir(), "LensForge-test", "registre.json")
         try:
             with open(p, "r", encoding="utf-8") as f:
                 return json.load(f)
@@ -81,9 +85,64 @@ def reg_read_install():
         return None
 
 
+def reg_read_old_install():
+    """Ancienne installation « Lumix Studio » (avant la 3.9), ou None."""
+    if not IS_WIN:
+        return STATE.get("old_test")
+    import winreg
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, OLD_UNINSTALL_KEY) as k:
+            return {"dir": winreg.QueryValueEx(k, "InstallLocation")[0], "version": winreg.QueryValueEx(k, "DisplayVersion")[0],
+                    "old": True, "name": OLD_APP_NAME}
+    except OSError:
+        return None
+
+
+def remove_old_install(new_dir):
+    """Retire l'ancienne installation « Lumix Studio » : fichiers, raccourcis, demarrage, liste des applications.
+    Les reglages ne sont pas touches (LensForge les recopie dans son propre dossier)."""
+    old = reg_read_old_install()
+    if not old or not IS_WIN:
+        return False
+    import winreg
+    subprocess.run(["taskkill", "/IM", OLD_EXE_NAME, "/F"], capture_output=True, creationflags=NO_WINDOW)
+    d = os.path.abspath(old.get("dir") or "")
+    if d and os.path.isfile(os.path.join(d, OLD_EXE_NAME)) and os.path.normcase(d) != os.path.normcase(os.path.abspath(new_dir)):
+        shutil.rmtree(d, ignore_errors=True)
+    start = os.path.join(os.environ.get("APPDATA", ""), "Microsoft", "Windows", "Start Menu", "Programs", OLD_APP_NAME + ".lnk")
+    desk = powershell("[Console]::OutputEncoding=[Text.Encoding]::UTF8; [Environment]::GetFolderPath('Desktop')")
+    for p in (start, os.path.join(desk, OLD_APP_NAME + ".lnk") if desk else ""):
+        if p and os.path.isfile(p):
+            try:
+                os.remove(p)
+            except OSError:
+                pass
+    try:
+        with winreg.CreateKey(winreg.HKEY_CURRENT_USER, RUN_KEY) as k:
+            winreg.DeleteValue(k, OLD_APP_NAME)
+    except OSError:
+        pass
+    try:
+        winreg.DeleteKey(winreg.HKEY_CURRENT_USER, OLD_UNINSTALL_KEY)
+    except OSError:
+        pass
+    return True
+
+
+def old_autostart_on():
+    if not IS_WIN:
+        return False
+    import winreg
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY) as k:
+            return bool(winreg.QueryValueEx(k, OLD_APP_NAME)[0])
+    except OSError:
+        return False
+
+
 def reg_write_install(d, version, size_kb):
     if not IS_WIN:
-        p = os.path.join(tempfile.gettempdir(), "LumixStudio-test", "registre.json")
+        p = os.path.join(tempfile.gettempdir(), "LensForge-test", "registre.json")
         os.makedirs(os.path.dirname(p), exist_ok=True)
         with open(p, "w", encoding="utf-8") as f:
             json.dump({"dir": d, "version": version}, f)
@@ -107,7 +166,7 @@ def reg_write_install(d, version, size_kb):
 def reg_delete_install():
     if not IS_WIN:
         try:
-            os.remove(os.path.join(tempfile.gettempdir(), "LumixStudio-test", "registre.json"))
+            os.remove(os.path.join(tempfile.gettempdir(), "LensForge-test", "registre.json"))
         except OSError:
             pass
         return
@@ -165,7 +224,7 @@ def make_shortcuts(d, desktop, startmenu):
     targets = [p for p, on in ((start, startmenu), (desk, desktop)) if on and p]
     for p in targets:
         powershell("$s = (New-Object -ComObject WScript.Shell).CreateShortcut($env:LS_LNK); $s.TargetPath = $env:LS_EXE;"
-                   "$s.WorkingDirectory = $env:LS_DIR; $s.IconLocation = $env:LS_EXE + ',0'; $s.Description = 'Lumix Studio'; $s.Save()",
+                   "$s.WorkingDirectory = $env:LS_DIR; $s.IconLocation = $env:LS_EXE + ',0'; $s.Description = 'LensForge'; $s.Save()",
                    {"LS_LNK": p, "LS_EXE": os.path.join(d, EXE_NAME), "LS_DIR": d})
 
 
@@ -180,11 +239,11 @@ def remove_shortcuts():
                 pass
 
 
-def app_running(d):
-    """Lumix Studio est-il ouvert (depuis ce dossier) ?"""
-    if not IS_WIN:
+def app_running(d, exe_name=EXE_NAME):
+    """LensForge est-il ouvert (depuis ce dossier) ?"""
+    if not IS_WIN or not d:
         return False
-    exe = os.path.join(d, EXE_NAME)
+    exe = os.path.join(d, exe_name)
     if not os.path.isfile(exe):
         return False
     try:   # un .exe en cours d'execution ne peut pas etre ouvert en ecriture (Windows refuse le partage)
@@ -199,7 +258,8 @@ def app_running(d):
 
 def close_app():
     if IS_WIN:
-        subprocess.run(["taskkill", "/IM", EXE_NAME, "/F"], capture_output=True, creationflags=NO_WINDOW)
+        for name in (EXE_NAME, OLD_EXE_NAME):
+            subprocess.run(["taskkill", "/IM", name, "/F"], capture_output=True, creationflags=NO_WINDOW)
         time.sleep(1.0)
 
 
@@ -214,7 +274,8 @@ def free_space_mb(d):
 
 
 # ------------------------------------------------------------------ installation
-STATE = {"cancel": False, "dir": None}
+STATE = {"cancel": False, "dir": None,
+         "old_test": {"dir": "/tmp/ancien", "version": "3.8.1", "old": True, "name": "Lumix Studio"} if os.environ.get("LUMIX_SETUP_OLD") else None}
 PROG = Progress()
 
 
@@ -237,7 +298,10 @@ def do_install(opts):
     try:
         PROG.set(1, "Préparation…")
         if app_running(d):
-            raise RuntimeError("Lumix Studio est ouvert. Ferme-le puis clique sur « Réessayer ».")
+            raise RuntimeError("LensForge est ouvert. Ferme-le puis clique sur « Réessayer ».")
+        oldi = reg_read_old_install()
+        if oldi and app_running(oldi.get("dir") or "", OLD_EXE_NAME):
+            raise RuntimeError("Lumix Studio (l'ancienne version) est ouvert. Ferme-le puis clique sur « Réessayer ».")
         need = payload_info()["size_mb"] * 1.1 + 20
         free = free_space_mb(d)
         if free is not None and free < need:
@@ -291,7 +355,7 @@ def do_install(opts):
                     break
                 except OSError:
                     if attempt == 9:
-                        raise RuntimeError("Le dossier %s est utilisé (Lumix Studio ou une fenêtre de l'explorateur y est ouvert ?)." % d)
+                        raise RuntimeError("Le dossier %s est utilisé (LensForge ou une fenêtre de l'explorateur y est ouvert ?)." % d)
                     time.sleep(0.5)
         os.rename(staging, d)
         shutil.rmtree(old, ignore_errors=True)
@@ -303,6 +367,9 @@ def do_install(opts):
         size_kb = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(d) for f in fs) // 1024
         reg_write_install(d, payload_version(), size_kb)
         autostart_set(bool(opts.get("autostart")), d)
+        if reg_read_old_install():
+            PROG.set(99, "Retrait de l'ancienne version Lumix Studio…")
+            remove_old_install(d)
         PROG.set(100, "Installation terminée", "")
         with PROG.lock:
             PROG.status = "done"
@@ -344,7 +411,7 @@ def do_uninstall(opts):
     try:
         PROG.set(2, "Préparation…")
         if app_running(d):
-            raise RuntimeError("Lumix Studio est ouvert. Ferme-le puis clique sur « Réessayer ».")
+            raise RuntimeError("LensForge est ouvert. Ferme-le puis clique sur « Réessayer ».")
         PROG.set(5, "Suppression des raccourcis…")
         remove_shortcuts()
         autostart_set(False)
@@ -362,6 +429,8 @@ def do_uninstall(opts):
         if opts.get("userdata"):
             PROG.set(90, "Suppression de tes réglages…")
             shutil.rmtree(user_data_dir(), ignore_errors=True)
+            if IS_WIN:   # copie laissee par l'ancien nom « Lumix Studio »
+                shutil.rmtree(os.path.join(os.environ.get("APPDATA") or os.path.expanduser("~"), OLD_APP_NAME), ignore_errors=True)
         PROG.set(96, "Retrait de la liste des applications…")
         reg_delete_install()
         PROG.set(100, "Désinstallation terminée")
@@ -376,7 +445,7 @@ def relaunch_from_temp_if_needed():
     """Le desinstallateur est dans le dossier a supprimer : il se copie dans %TEMP% et se relance."""
     if not (getattr(sys, "frozen", False) and "--uninstall" in sys.argv and "--from-temp" not in sys.argv):
         return False
-    tmp = os.path.join(tempfile.gettempdir(), "LumixStudio_desinstaller_%d.exe" % os.getpid())
+    tmp = os.path.join(tempfile.gettempdir(), "LensForge_desinstaller_%d.exe" % os.getpid())
     try:
         shutil.copy2(sys.executable, tmp)
         subprocess.Popen([tmp, "--uninstall", "--from-temp", "--target", os.path.dirname(sys.executable)], close_fds=True)
@@ -398,7 +467,9 @@ def main():
     uninstall = "--uninstall" in sys.argv
     existing = reg_read_install()
     target = arg_value("--target") or (existing or {}).get("dir")
-    title = "Désinstaller Lumix Studio" if uninstall else "Installation de Lumix Studio"
+    if not existing and not uninstall:
+        existing = reg_read_old_install()   # mise a jour depuis « Lumix Studio » : installe dans le nouveau dossier
+    title = "Désinstaller LensForge" if uninstall else "Installation de LensForge"
     icon = os.path.join(res_dir(), "icon.png")
     if not os.path.isfile(icon):   # lance depuis le code source
         icon = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "icon.png")
@@ -408,7 +479,8 @@ def main():
         d = target or default_dir()
         return {"mode": "uninstall" if uninstall else "install", "version": payload_version(), "existing": existing,
                 "dir": d, "payload": payload_info(), "free_mb": free_space_mb(d), "dry": DRY,
-                "running": app_running(d) if existing else False, "userdata": user_data_dir()}
+                "running": (app_running(d) or app_running((existing or {}).get("dir"), OLD_EXE_NAME)) if existing else False,
+                "userdata": user_data_dir(), "autostart_was_on": autostart_get() or old_autostart_on()}
 
     def start(body):
         if PROG.status == "running":
@@ -423,7 +495,7 @@ def main():
         if not IS_WIN:
             return {"dir": ""}
         out = powershell("Add-Type -AssemblyName System.Windows.Forms; $d = New-Object System.Windows.Forms.FolderBrowserDialog;"
-                         "$d.Description = 'Dossier d''installation de Lumix Studio'; $d.SelectedPath = $env:LS_DIR;"
+                         "$d.Description = 'Dossier d''installation de LensForge'; $d.SelectedPath = $env:LS_DIR;"
                          "$o = New-Object System.Windows.Forms.Form; $o.TopMost = $true;"
                          "if ($d.ShowDialog($o) -eq 'OK') { [Console]::OutputEncoding=[Text.Encoding]::UTF8; [Console]::Out.Write($d.SelectedPath) }",
                          {"LS_DIR": os.path.dirname(body.get("dir") or default_dir())})
@@ -444,7 +516,7 @@ def main():
         "progress": lambda b: PROG.snapshot(),
         "cancel": lambda b: STATE.update(cancel=True) or {"ok": True},
         "pick_dir": pick_dir,
-        "close_app": lambda b: close_app() or {"ok": True, "running": app_running(target or default_dir())},
+        "close_app": lambda b: close_app() or {"ok": True, "running": app_running(target or default_dir()) or app_running((existing or {}).get("dir"), OLD_EXE_NAME)},
         "autostart": lambda b: (autostart_set(bool(b.get("on")), (PROG.result or {}).get("dir") or target or default_dir()) or {"on": autostart_get()}),
         "launch": launch,
         "quit": lambda b: threading.Timer(0.3, ui.close).start() or {"ok": True},

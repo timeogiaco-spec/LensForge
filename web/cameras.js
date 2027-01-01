@@ -1,29 +1,29 @@
-// Lumix Studio - catalogue des appareils photo et de leur compatibilité
+// LensForge - catalogue des appareils photo et de leur compatibilité
 // Recensement janvier 2027 : applis officielles des fabricants (LUMIX Sync / Image App, Camera Remote API et
 // Camera Remote SDK de Sony, CCAPI de Canon, Open GoPro, NX Tether, XApp, OM Image Share, Image Sync, Leica FOTOS).
 "use strict";
 
 // status :
-//   ok       compatible, testé avec Lumix Studio
+//   ok       compatible, testé avec LensForge
 //   likely   même protocole Wi-Fi que les Lumix testées (Image App / LUMIX Sync) : devrait marcher, non testé
 //   check    protocole Panasonic peut-être différent sur ce modèle : à essayer
-//   possible protocole ouvert ou officiel connu : pas encore géré par Lumix Studio (code à ajouter)
+//   possible protocole ouvert ou officiel connu : pas encore géré par LensForge (code à ajouter)
 //   no       pilotage seulement par l'appli du fabricant (protocole fermé), ou pas de Wi-Fi
 const CAM_STATUS = {
-  ok: { label: "Compatible", short: "Testé", cls: "ok", text: "Lumix Studio pilote cet appareil en Wi-Fi : direct, réglages, photo, vidéo et lecture de la carte." },
+  ok: { label: "Compatible", short: "Testé", cls: "ok", text: "LensForge pilote cet appareil en Wi-Fi : direct, réglages, photo, vidéo et lecture de la carte." },
   likely: { label: "Compatible", short: "Non testé", cls: "ok2", text: "Même protocole Wi-Fi que les Lumix testées (celui des applis Image App / LUMIX Sync). Le pilotage devrait fonctionner ; « Détecter les réglages » montre ce que ton modèle accepte." },
   check: { label: "À vérifier", short: "À essayer", cls: "warn", text: "Modèle récent : Panasonic a pu changer la façon de se connecter. Essaie « Rechercher » puis « Connecter » ; si ça ne marche pas, dis-le pour qu'on l'adapte." },
-  possible: { label: "Pas encore géré", short: "À ajouter au logiciel", cls: "soon", text: "Lumix Studio ne sait pas encore piloter cet appareil. Tu n'as rien à faire de ton côté : c'est au logiciel d'apprendre le « langage » de pilotage de cette marque, qui est connu et documenté. Ce n'est pas encore prévu à une date précise. En attendant, Photos, l'éditeur, TimFocus et les LUT .cube marchent." },
-  no: { label: "Non pilotable", short: "Appli de la marque seulement", cls: "no", text: "La marque ne publie pas le langage de pilotage de cet appareil : seule son appli officielle peut le piloter. Lumix Studio ne peut donc pas le piloter de façon fiable. Photos, l'éditeur, TimFocus et les LUT .cube marchent quand même avec ses fichiers." },
+  possible: { label: "Pas encore géré", short: "À ajouter au logiciel", cls: "soon", text: "LensForge ne sait pas encore piloter cet appareil. Tu n'as rien à faire de ton côté : c'est au logiciel d'apprendre le « langage » de pilotage de cette marque, qui est connu et documenté. Ce n'est pas encore prévu à une date précise. En attendant, Photos, l'éditeur, TimFocus et les LUT .cube marchent." },
+  no: { label: "Non pilotable", short: "Appli de la marque seulement", cls: "no", text: "La marque ne publie pas le langage de pilotage de cet appareil : seule son appli officielle peut le piloter. LensForge ne peut donc pas le piloter de façon fiable. Photos, l'éditeur, TimFocus et les LUT .cube marchent quand même avec ses fichiers." },
 };
 
 const CAM_BRANDS = [
   { id: "panasonic", name: "Panasonic LUMIX", color: "#e8b931", app: "LUMIX Sync ou Image App",
-    about: "Lumix Studio parle le protocole Wi-Fi des applis Image App et LUMIX Sync (cam.cgi) : c'est la marque pour laquelle il est fait. Les fichiers RAW .RW2 s'affichent dans Photos." },
+    about: "LensForge parle le protocole Wi-Fi des applis Image App et LUMIX Sync (cam.cgi) : c'est la marque pour laquelle il est fait. Les fichiers RAW .RW2 s'affichent dans Photos." },
   { id: "sony", name: "Sony", color: "#d9dde2", app: "Imaging Edge Mobile ou Creators' App",
-    about: "Les modèles 2013-2017 utilisent la « Camera Remote API » (ouverte, parfois avec l'appli « Smart Remote Control » installée dans l'appareil). Les modèles récents se pilotent avec le « Camera Remote SDK » officiel de Sony. Aucun des deux n'est encore dans Lumix Studio." },
+    about: "Les modèles 2013-2017 utilisent la « Camera Remote API » (ouverte, parfois avec l'appli « Smart Remote Control » installée dans l'appareil). Les modèles récents se pilotent avec le « Camera Remote SDK » officiel de Sony. Aucun des deux n'est encore dans LensForge." },
   { id: "canon", name: "Canon", color: "#ef4f7a", app: "Camera Connect (et EOS Utility en Wi-Fi sur PC)",
-    about: "Les Canon récents acceptent la « CCAPI », une interface Wi-Fi officielle et gratuite, à activer une fois sur l'appareil avec l'outil de Canon. Pas encore dans Lumix Studio. Les plus anciens ne se pilotent qu'avec Camera Connect ou EOS Utility." },
+    about: "Les Canon récents acceptent la « CCAPI », une interface Wi-Fi officielle et gratuite, à activer une fois sur l'appareil avec l'outil de Canon. Pas encore dans LensForge. Les plus anciens ne se pilotent qu'avec Camera Connect ou EOS Utility." },
   { id: "nikon", name: "Nikon", color: "#f2c200", app: "SnapBridge (et NX Tether en Wi-Fi sur PC)",
     about: "Nikon ne publie pas son protocole Wi-Fi. Sur PC, le logiciel gratuit NX Tether pilote en Wi-Fi les Z récents (pas les Z5, Z50, Z30 et Zfc, qui passent par USB)." },
   { id: "fujifilm", name: "Fujifilm", color: "#4fd16b", app: "FUJIFILM XApp",

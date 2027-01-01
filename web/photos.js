@@ -1,4 +1,4 @@
-// Lumix Studio - onglet Photos : galerie de la carte SD (Wi-Fi ou dossier), selection, visionneuse, import
+// LensForge - onglet Photos : galerie de la carte SD (Wi-Fi ou dossier), selection, visionneuse, import
 "use strict";
 
 const Photos = {
@@ -172,7 +172,7 @@ async function importItems(items) {
   tick();
 }
 $("#gImport").onclick = () => importItems(selectedItems());
-$("#gOpenDir").onclick = async () => { const r = await api("/api/open-folder", {}); if (!r.ok) toast("Dossier : Images\\Lumix Studio"); };
+$("#gOpenDir").onclick = async () => { const r = await api("/api/open-folder", {}); if (!r.ok) toast("Dossier : Images\\LensForge"); };
 
 $("#gRetouch").onclick = () => {
   const it = selectedItems().find((x) => x.kind !== "video");

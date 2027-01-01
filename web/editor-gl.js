@@ -1,4 +1,4 @@
-// Lumix Studio - moteur de rendu de l'editeur photo (WebGL2)
+// LensForge - moteur de rendu de l'editeur photo (WebGL2)
 // Tout est non destructif : chaque rendu recalcule l'image depuis l'original + les reglages.
 "use strict";
 

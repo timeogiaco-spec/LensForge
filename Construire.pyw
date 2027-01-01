@@ -1,4 +1,4 @@
-# Double-clique sur ce fichier pour fabriquer l'installateur de Lumix Studio (sans fenetre de commandes).
+# Double-clique sur ce fichier pour fabriquer l'installateur de LensForge (sans fenetre de commandes).
 import os
 import runpy
 import sys

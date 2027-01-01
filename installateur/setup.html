@@ -9,14 +9,14 @@
 <body>
 <header>
   <img src="/icon.png" alt="">
-  <div><div class="t">Lumix Studio</div><div class="s" id="hSub">Installation</div></div>
+  <div><div class="t">LensForge</div><div class="s" id="hSub">Installation</div></div>
 </header>
 
 <main>
   <!-- installation : accueil -->
   <section id="pWelcome" class="hidden">
     <span class="badge" id="wBadge">Version</span>
-    <h1 id="wTitle">Installer Lumix Studio</h1>
+    <h1 id="wTitle">Installer LensForge</h1>
     <p class="muted" id="wText">Pilote ta Lumix en Wi-Fi, retouche tes photos et empile tes mises au point avec TimFocus.</p>
     <div class="feat">
       <div><i>📷</i><b>Caméra</b><span>Réglages, presets, LUT et retour vidéo en direct</span></div>
@@ -27,7 +27,7 @@
       <div class="path"><span class="muted small">Dossier</span><code id="wDir"></code><button class="link" id="wPick">Changer…</button></div>
       <label class="opt"><input type="checkbox" id="oDesk" checked><span class="sw"></span><div>Raccourci sur le Bureau</div></label>
       <label class="opt"><input type="checkbox" id="oStart" checked><span class="sw"></span><div>Raccourci dans le menu Démarrer</div></label>
-      <label class="opt"><input type="checkbox" id="oAuto"><span class="sw"></span><div>Lancer Lumix Studio au démarrage du PC<small>Tu pourras changer ça plus tard dans « À propos ».</small></div></label>
+      <label class="opt"><input type="checkbox" id="oAuto"><span class="sw"></span><div>Lancer LensForge au démarrage du PC<small>Tu pourras changer ça plus tard dans « Paramètres ».</small></div></label>
     </div>
     <p class="muted small" id="wSpace" style="margin-top:10px"></p>
   </section>
@@ -35,12 +35,12 @@
   <!-- desinstallation : confirmation -->
   <section id="pUninstall" class="hidden">
     <span class="badge" id="uBadge">Installé</span>
-    <h1>Désinstaller Lumix Studio ?</h1>
+    <h1>Désinstaller LensForge ?</h1>
     <p class="muted">Le logiciel, ses raccourcis et son lancement au démarrage seront supprimés.</p>
     <div class="card" style="margin-top:16px">
       <label class="opt"><input type="checkbox" id="oUserData"><span class="sw"></span><div>Supprimer aussi mes réglages<small id="uData">Presets, LUT, préférences</small></div></label>
     </div>
-    <p class="muted small" style="margin-top:12px">Tes photos (Images\Lumix Studio) ne sont jamais supprimées.</p>
+    <p class="muted small" style="margin-top:12px">Tes photos (Images\LensForge) ne sont jamais supprimées.</p>
   </section>
 
   <!-- progression -->
@@ -55,10 +55,10 @@
   <!-- termine -->
   <section id="pDone" class="hidden">
     <div class="done-ic">✓</div>
-    <h1 id="dTitle">Lumix Studio est installé</h1>
+    <h1 id="dTitle">LensForge est installé</h1>
     <p class="muted" id="dText">Tout est prêt. Tu le retrouveras aussi dans le menu Démarrer.</p>
     <div class="card" id="dOpts" style="margin-top:16px">
-      <label class="opt"><input type="checkbox" id="dAuto"><span class="sw"></span><div>Lancer Lumix Studio au démarrage du PC</div></label>
+      <label class="opt"><input type="checkbox" id="dAuto"><span class="sw"></span><div>Lancer LensForge au démarrage du PC</div></label>
     </div>
   </section>
 
@@ -114,7 +114,7 @@ async function init() {
   const v = INFO.version;
   if (INFO.mode === "uninstall") {
     $("#hSub").textContent = "Désinstallation";
-    $("#uBadge").textContent = INFO.existing ? "Version " + INFO.existing.version + " installée" : "Lumix Studio";
+    $("#uBadge").textContent = INFO.existing ? "Version " + INFO.existing.version + " installée" : "LensForge";
     $("#uData").textContent = "Presets, LUT, préférences : " + INFO.userdata;
     show("pUninstall");
     buttons(["Désinstaller", startUninstall, "danger"], null, ["Annuler", quit]);
@@ -122,10 +122,14 @@ async function init() {
   }
   $("#hSub").textContent = INFO.dry ? "Installation (mode test : Windows n'est pas modifié)" : "Installation";
   $("#wDir").textContent = INFO.dir; $("#wDir").title = INFO.dir;
-  if (INFO.existing) {
+  if (INFO.existing && INFO.existing.old) {
+    $("#wBadge").textContent = "Lumix Studio " + INFO.existing.version + " → LensForge " + v;
+    $("#wTitle").textContent = "Lumix Studio devient LensForge";
+    $("#wText").textContent = "L'ancienne version « Lumix Studio » sera retirée après l'installation. Tes presets, LUT, réglages et appareils sont conservés.";
+  } else if (INFO.existing) {
     const same = INFO.existing.version === v;
     $("#wBadge").textContent = same ? "Version " + v + " déjà installée" : "Mise à jour " + INFO.existing.version + " → " + v;
-    $("#wTitle").textContent = same ? "Réinstaller Lumix Studio" : "Mettre à jour Lumix Studio";
+    $("#wTitle").textContent = same ? "Réinstaller LensForge" : "Mettre à jour LensForge";
     $("#wText").textContent = "Tes presets, LUT et réglages sont conservés.";
   } else {
     $("#wBadge").textContent = "Version " + v;
@@ -137,7 +141,8 @@ async function init() {
   };
   space();
   show("pWelcome");
-  buttons([INFO.existing ? (INFO.existing.version === v ? "Réinstaller" : "Mettre à jour") : "Installer", startInstall], null, ["Annuler", quit]);
+  if (INFO.autostart_was_on) $("#oAuto").checked = true;
+  buttons([INFO.existing ? (INFO.existing.old || INFO.existing.version !== v ? "Mettre à jour" : "Réinstaller") : "Installer", startInstall], null, ["Annuler", quit]);
   if (INFO.payload.missing) $("#bMain").disabled = true;
 }
 $("#wPick").onclick = async () => {
@@ -181,13 +186,13 @@ async function doneInstall(res) {
   $("#dAuto").checked = !!res.autostart;
   $("#dAuto").onchange = async () => { const r = await call("autostart", { on: $("#dAuto").checked }); $("#dAuto").checked = !!r.on; };
   $("#fNote").textContent = res.dir || "";
-  buttons(["Ouvrir Lumix Studio", () => { $("#bMain").disabled = true; call("launch"); }], null, ["Fermer", quit]);
+  buttons(["Ouvrir LensForge", () => { $("#bMain").disabled = true; call("launch"); }], null, ["Fermer", quit]);
 }
 async function doneUninstall() {
   await new Promise((r) => setTimeout(r, 300));
   show("pDone");
-  $("#dTitle").textContent = "Lumix Studio a été désinstallé";
-  $("#dText").textContent = "Merci de l'avoir utilisé. Tes photos sont toujours dans Images\\Lumix Studio.";
+  $("#dTitle").textContent = "LensForge a été désinstallé";
+  $("#dText").textContent = "Merci de l'avoir utilisé. Tes photos sont toujours dans Images\\LensForge.";
   $("#dOpts").classList.add("hidden");
   buttons(["Fermer", quit], null, null);
 }
@@ -203,7 +208,7 @@ function failed(s, kind) {
   $("#eText").textContent = s.error;
   const open = /ouvert/.test(s.error || "");
   buttons(["Réessayer", kind === "install" ? startInstall : startUninstall],
-    open ? ["Fermer Lumix Studio", async () => { await call("close_app"); (kind === "install" ? startInstall : startUninstall)(); }] : null,
+    open ? ["Fermer LensForge", async () => { await call("close_app"); (kind === "install" ? startInstall : startUninstall)(); }] : null,
     ["Fermer", quit]);
 }
 window.addEventListener("beforeunload", (e) => { if (running) { e.preventDefault(); e.returnValue = ""; } });

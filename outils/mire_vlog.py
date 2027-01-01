@@ -188,7 +188,7 @@ def build():
     d.text((40, sy - 32), "Gamme de gris (IL autour du gris 18 %)", fill=(140, 140, 140), font=fs)
     d.text((x0, gy + 144), "Dégradé 12 IL · teintes", fill=(140, 140, 140), font=fs)
     d.text((x0, gy + 180 + 78), "Tons chair", fill=(140, 140, 140), font=fs)
-    d.text((x0, 820 - 24), "Lumix Studio · image V-Log / V-Gamut", fill=(120, 120, 120), font=fs)
+    d.text((x0, 820 - 24), "LensForge · image V-Log / V-Gamut", fill=(120, 120, 120), font=fs)
     out.save(OUT, quality=93, subsampling=0)
     # petite version pour le direct de la camera simulee (mode demo) : doit tenir dans un paquet UDP
     out.resize((640, 360), Image.LANCZOS).save(os.path.join(ROOT, "web", "demo_live.jpg"), quality=82)

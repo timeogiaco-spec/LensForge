@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Lumix Studio - photos : carte SD de la camera (Wi-Fi / DLNA), dossiers locaux
+"""LensForge - photos : carte SD de la camera (Wi-Fi / DLNA), dossiers locaux
 (camera en USB "stockage", lecteur de carte), miniatures, import."""
 import os
 import re
@@ -20,7 +20,10 @@ from xml.sax.saxutils import escape
 PHOTO_EXT = {".jpg", ".jpeg"}
 RAW_EXT = {".rw2", ".raw"}
 VIDEO_EXT = {".mp4", ".mov", ".mts"}
-DEFAULT_PHOTOS_DIR = os.path.join(os.path.expanduser("~"), "Pictures", "Lumix Studio")
+DEFAULT_PHOTOS_DIR = os.path.join(os.path.expanduser("~"), "Pictures", "LensForge")
+_OLD_PHOTOS_DIR = os.path.join(os.path.expanduser("~"), "Pictures", "Lumix Studio")   # avant la 3.9
+if not os.path.isdir(DEFAULT_PHOTOS_DIR) and os.path.isdir(_OLD_PHOTOS_DIR):
+    DEFAULT_PHOTOS_DIR = _OLD_PHOTOS_DIR   # on ne deplace pas les photos deja enregistrees
 PHOTOS_DIR = DEFAULT_PHOTOS_DIR      # peut etre change dans Parametres
 
 ALLOWED_ROOTS = set()   # dossiers ouverts par l'utilisateur pendant cette session
@@ -222,7 +225,7 @@ def _remember_dir(d):
 
 SAVE_FILTERS = [("jpeg", "JPEG", "*.jpg;*.jpeg"), ("png", "PNG", "*.png"), ("webp", "WebP", "*.webp"),
                 ("heif", "HEIF", "*.heic;*.heif"), ("tiff", "TIFF", "*.tif;*.tiff"), ("pdf", "PDF", "*.pdf"),
-                ("zip", "Sauvegarde Lumix Studio", "*.zip")]
+                ("zip", "Sauvegarde LensForge", "*.zip")]
 EXT_FORMAT = {".jpg": "jpeg", ".jpeg": "jpeg", ".png": "png", ".webp": "webp", ".heic": "heif", ".heif": "heif",
               ".tif": "tiff", ".tiff": "tiff", ".pdf": "pdf", ".zip": "zip"}
 
@@ -387,7 +390,7 @@ def _browse(ctrl, stype, object_id, start, count):
     req = urllib.request.Request(ctrl, data=body, headers={
         "Content-Type": 'text/xml; charset="utf-8"',
         "SOAPACTION": '"%s#Browse"' % stype,
-        "User-Agent": "LumixStudio/1.0"})
+        "User-Agent": "LensForge/1.0"})
     with urllib.request.urlopen(req, timeout=15) as r:
         root = ET.fromstring(r.read())
     result, total = "", 0
@@ -486,7 +489,7 @@ def camera_url_ok(cam, url):
 
 
 def fetch_camera(url, timeout=30):
-    req = urllib.request.Request(url, headers={"User-Agent": "LumixStudio/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "LensForge/1.0"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read(), r.headers.get("Content-Type", "application/octet-stream")
 
@@ -536,7 +539,7 @@ def start_import(cam, items):
 
 
 def export_dir(dest):
-    """Dossier d'export : Images\\Lumix Studio\\<dossier>, ou un dossier choisi par l'utilisateur."""
+    """Dossier d'export : Images\\LensForge\\<dossier>, ou un dossier choisi par l'utilisateur."""
     if dest and os.path.realpath(dest) in EXPORT_DIRS:
         return os.path.realpath(dest)
     folder = re.sub(r"[^\w \-]", "", dest or "Retouches").strip() or "Retouches"

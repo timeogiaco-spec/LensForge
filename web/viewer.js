@@ -1,4 +1,4 @@
-// Lumix Studio - visionneuse zoomable (molette = zoom sous la souris, glisser = deplacer,
+// LensForge - visionneuse zoomable (molette = zoom sous la souris, glisser = deplacer,
 // double-clic = ajuster / 100 %)
 "use strict";
 

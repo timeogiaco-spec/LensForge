@@ -1,4 +1,4 @@
-// Lumix Studio - choix de l'appareil photo (marque → modèle) et adaptation du logiciel
+// LensForge - choix de l'appareil photo (marque → modèle) et adaptation du logiciel
 "use strict";
 
 const CHEV = '<svg class="cdd-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
@@ -105,7 +105,7 @@ function statusPill(st, long) {
 
 // Carte de compatibilité d'un modèle (utilisée par le sélecteur et la fenêtre de bienvenue).
 function compatHtml(m) {
-  if (!m) return `<div class="cres-empty"><div class="cres-icon">📷</div><div><b>Choisis la marque puis le modèle</b><div class="muted small">Lumix Studio te dira tout de suite ce qu'il peut faire avec ton appareil.</div></div></div>`;
+  if (!m) return `<div class="cres-empty"><div class="cres-icon">📷</div><div><b>Choisis la marque puis le modèle</b><div class="muted small">LensForge te dira tout de suite ce qu'il peut faire avec ton appareil.</div></div></div>`;
   const b = Cameras.brand(m.brand), s = CAM_STATUS[m.status];
   const feats = Cameras.features(m).map(([t, v]) => `<div class="cfeat ${FEAT_ICON[v][1]}"><span class="cfi">${FEAT_ICON[v][0]}</span><span>${esc(t)}</span><span class="cfw">${FEAT_WORD[v]}</span></div>`).join("");
   const isOther = m.brand === "other";
@@ -192,7 +192,7 @@ const CamAdapt = {
         if (f && (f.tagName === "H1" || f.classList.contains("head-row"))) f.after(ban); else page.prepend(ban);
       }
       ban.classList.toggle("hidden", !nopilot);
-      if (nopilot) ban.innerHTML = `<div class="cam-lock-ic">🔒</div><div class="grow"><b>${esc(m.brand === "other" ? "Ton appareil" : m.name)} ne peut pas être piloté par Lumix Studio${m.status === "possible" ? " pour l'instant" : ""}.</b>
+      if (nopilot) ban.innerHTML = `<div class="cam-lock-ic">🔒</div><div class="grow"><b>${esc(m.brand === "other" ? "Ton appareil" : m.name)} ne peut pas être piloté par LensForge${m.status === "possible" ? " pour l'instant" : ""}.</b>
         <div class="small muted">${esc(CAM_STATUS[m.status].text)}</div></div>
         <div class="row"><button class="small" data-go="photos">Aller aux Photos</button><button class="small ghost" data-go="pick">Changer d'appareil</button></div>`;
       ban.querySelectorAll("[data-go]").forEach((x) => (x.onclick = () => (x.dataset.go === "pick" ? CamWelcome.open() : showPage("photos"))));
@@ -214,7 +214,7 @@ const CamAdapt = {
     const m = Cameras.current();
     if (!m) {
       bar.className = "cambar empty";
-      bar.innerHTML = `<div class="cambar-ic">📷</div><div class="grow"><b>Quel appareil photo utilises-tu ?</b><div class="small muted">Choisis-le pour voir tout de suite ce que Lumix Studio peut faire avec.</div></div><button class="primary small" id="camBarBtn">Choisir mon appareil</button>`;
+      bar.innerHTML = `<div class="cambar-ic">📷</div><div class="grow"><b>Quel appareil photo utilises-tu ?</b><div class="small muted">Choisis-le pour voir tout de suite ce que LensForge peut faire avec.</div></div><button class="primary small" id="camBarBtn">Choisir mon appareil</button>`;
     } else {
       const b = Cameras.brand(m.brand), s = CAM_STATUS[m.status];
       bar.className = "cambar " + s.cls;
@@ -233,7 +233,7 @@ const CamAdapt = {
     store.set("camera", { brand: m.brand, name: m.name });
     store.set("cameraAuto", true);
     this.apply();
-    if (c) toast(`Appareil reconnu : ${m.name}. Lumix Studio s'est adapté.`);
+    if (c) toast(`Appareil reconnu : ${m.name}. LensForge s'est adapté.`);
   },
 };
 
@@ -244,7 +244,7 @@ const CamWelcome = {
     const cur = store.get("camera", null);
     Modal.open(`<div class="cw">
       <div class="news-head"><img src="/web/icon.png" alt=""><div><div class="muted small">${intro ? esc(intro) : "Mon appareil photo"}</div><h2 style="margin:0">Quel appareil photo utilises-tu ?</h2></div></div>
-      <p class="muted small" style="margin-top:4px">Lumix Studio adapte ses pages à ton appareil. Tu pourras le changer quand tu veux (Connexion ou Paramètres).</p>
+      <p class="muted small" style="margin-top:4px">LensForge adapte ses pages à ton appareil. Tu pourras le changer quand tu veux (Connexion ou Paramètres).</p>
       <div id="cwPick"></div>
       <div class="row mt"><label class="small muted cw-ask"><input type="checkbox" id="cwAsk"> Me le demander à chaque lancement</label><div class="grow"></div>
         ${then ? '<button class="small ghost" id="cwLater">Plus tard</button>' : ""}<button class="primary" id="cwOk" disabled>C'est mon appareil</button></div>
@@ -258,7 +258,7 @@ const CamWelcome = {
     const done = () => { $("#modal").classList.remove("wide"); Modal.close(); if (then) then(); };
     $("#cwOk").onclick = () => {
       if (chosen) { store.set("camera", { brand: chosen.brand, name: chosen.name }); store.set("cameraAuto", false); CamAdapt.apply(); }
-      toast(chosen && Cameras.controllable(chosen) ? "C'est noté ! Lumix Studio est prêt pour ton " + chosen.name + "." : "C'est noté. Les pages de pilotage sont signalées, tout le reste marche.");
+      toast(chosen && Cameras.controllable(chosen) ? "C'est noté ! LensForge est prêt pour ton " + chosen.name + "." : "C'est noté. Les pages de pilotage sont signalées, tout le reste marche.");
       done();
     };
     if (then) $("#cwLater").onclick = done;

@@ -1,4 +1,4 @@
-// Lumix Studio - TimFocus : interface de l'empilement de mise au point
+// LensForge - TimFocus : interface de l'empilement de mise au point
 "use strict";
 
 const CF_PROFILES = {
@@ -246,5 +246,5 @@ TfSave.showDest();
 $("#cfRetouch").onclick = () => { if (Focus.result) Retouch.open(Focus.result.blob, Focus.result.name); };
 $("#cfOpenDir").onclick = async () => {
   const r = await api("/api/open-folder", { path: TfSave.lastPath || TfSave.dir || null });
-  if (!r.ok) toast("Dossier : " + (TfSave.dir || "Images\\Lumix Studio"));
+  if (!r.ok) toast("Dossier : " + (TfSave.dir || "Images\\LensForge"));
 };

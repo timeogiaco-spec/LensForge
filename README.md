@@ -1,28 +1,29 @@
-<p align="center"><img src="assets/icon.png" width="96" alt=""></p>
+<p align="center"><img src="assets/icon.png" width="120" alt="Logo LensForge"></p>
 
-<h1 align="center">Lumix Studio</h1>
+<h1 align="center">LensForge</h1>
 
 <p align="center">
   <b>Le logiciel Windows pour piloter ta Panasonic Lumix, retoucher tes photos et empiler tes mises au point.</b><br>
-  Pensé pour la Lumix S5 / S5D · gratuit · non officiel
+  Pensé pour la Lumix S5 / S5D · gratuit · non officiel<br>
+  <sub>Anciennement « Lumix Studio »</sub>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-3.8.1-e8b931" alt="version 3.8.1">
+  <img src="https://img.shields.io/badge/version-3.9.0-ff7a0a" alt="version 3.9.0">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-3d9bff" alt="Windows 10 et 11">
   <img src="https://img.shields.io/badge/langue-fran%C3%A7ais-4fd16b" alt="français">
 </p>
 
-![Lumix Studio : contrôle de la caméra avec le retour vidéo et une LUT](docs/controle.png)
+![LensForge : contrôle de la caméra avec le retour vidéo et une LUT](docs/controle.png)
 
 ## Installer en 3 étapes
 
-1. Ouvre **[Releases](../../releases/latest)** et télécharge **`LumixStudio_Setup.exe`** (dans « Assets », en bas de la version).
+1. Ouvre **[Releases](../../releases/latest)** et télécharge **`LensForge_Setup.exe`** (dans « Assets », en bas de la version).
 2. Double-clique dessus. Si Windows affiche « Windows a protégé votre ordinateur » : **Informations complémentaires** → **Exécuter quand même** (le logiciel n'est pas signé, c'est normal).
-3. Clique sur **Installer**, puis **Ouvrir Lumix Studio**. Une visite guidée te montre où se trouve chaque chose.
+3. Clique sur **Installer**, puis **Ouvrir LensForge**. Une visite guidée te montre où se trouve chaque chose.
 
-Pas besoin d'être administrateur. Pour mettre à jour, lance simplement le nouveau `LumixStudio_Setup.exe` : tes presets, LUT, appareils et paramètres sont conservés. Désinstallation : *Paramètres Windows → Applications → Lumix Studio*.
-Sans installation : télécharge `LumixStudio_portable.zip`, décompresse-le et lance `LumixStudio.exe`.
+Pas besoin d'être administrateur. Pour mettre à jour, lance simplement le nouveau `LensForge_Setup.exe` : tes presets, LUT, appareils et paramètres sont conservés (y compris si tu avais l'ancien « Lumix Studio » : il est remplacé automatiquement). Désinstallation : *Paramètres Windows → Applications → LensForge*.
+Sans installation : télécharge `LensForge_portable.zip`, décompresse-le et lance `LensForge.exe`.
 
 ## Aperçu
 
@@ -68,15 +69,15 @@ Tout se calcule sur ton PC (processeur et carte graphique), sans Internet ni IA 
 1. Sur le téléphone : coupe le Bluetooth et ferme Lumix Sync.
 2. Sur la caméra : *Wi-Fi* → *Fonction Wi-Fi* → *Nouvelle connexion* → **Prise de vue et affichage à distance**.
 3. Sur le PC : connecte-toi au réseau Wi-Fi affiché par la caméra.
-4. Dans Lumix Studio : *Connexion* → **Rechercher la caméra** → **Connecter**, et accepte la demande sur la caméra.
+4. Dans LensForge : *Connexion* → **Rechercher la caméra** → **Connecter**, et accepte la demande sur la caméra.
 
-La caméra apparaît ensuite dans **Mes appareils**. Si Windows le demande, autorise Lumix Studio dans le pare-feu pour les réseaux privés (nécessaire au retour vidéo).
+La caméra apparaît ensuite dans **Mes appareils**. Si Windows le demande, autorise LensForge dans le pare-feu pour les réseaux privés (nécessaire au retour vidéo).
 
 ## Compatibilité
 
-Choisis ton appareil dans Lumix Studio (**Connexion → Mon appareil**, ou **Paramètres → Mon appareil photo**) : une fiche indique ce qui marche avec ton modèle.
+Choisis ton appareil dans LensForge (**Connexion → Mon appareil**, ou **Paramètres → Mon appareil photo**) : une fiche indique ce qui marche avec ton modèle.
 
-| Marque | Pilotage par Lumix Studio | Comment l'appareil se pilote |
+| Marque | Pilotage par LensForge | Comment l'appareil se pilote |
 |---|---|---|
 | **Panasonic Lumix** (S5, S5D, S5 II, S1, GH5, GH6, GH7, G9, G9 II, GX, LX100, TZ…) | ✅ Oui (S5D et S5 testées) | Protocole Wi-Fi des applis Image App et LUMIX Sync |
 | Lumix les plus récentes (S9, S1 II, S1R II) | ⚠️ À vérifier | La connexion a peut-être changé |
@@ -95,7 +96,7 @@ Quel que soit l'appareil, ces fonctions marchent :
 | Éditeur photo, TimFocus, LUT `.cube` | ✅ | ✅ JPEG, PNG, WebP… |
 | LUT `.vlt` dans la caméra | ✅ | ❌ |
 
-Chaque marque a son propre protocole de pilotage : Lumix Studio parle celui de Panasonic. « Pas encore géré » veut dire que le langage de pilotage de la marque est connu et documenté, mais que Lumix Studio ne le parle pas encore : il faut l'ajouter au logiciel (rien à faire de ton côté).
+Chaque marque a son propre protocole de pilotage : LensForge parle celui de Panasonic. « Pas encore géré » veut dire que le langage de pilotage de la marque est connu et documenté, mais que LensForge ne le parle pas encore : il faut l'ajouter au logiciel (rien à faire de ton côté).
 
 ## Versions
 
@@ -118,9 +119,9 @@ python lumix_studio.py --window   # dans sa propre fenêtre (pip install pywebvi
 
 **Construire l'installateur sur ton PC** : double-clique sur `Construire.pyw` (Python 3.12 conseillé). Une fenêtre affiche la progression et le temps restant ; à la fin, « Installer maintenant ». Les outils vont dans le dossier `build`, ton Python n'est pas modifié.
 
-**Publier une version** : change `VERSION` dans `lumix_studio.py`, ajoute les nouveautés dans `CHANGELOG.md`, puis crée la release `vX.Y.Z` sur GitHub. Le workflow `.github/workflows/build-windows.yml` construit `LumixStudio_Setup.exe` et `LumixStudio_portable.zip` et les joint à la release.
+**Publier une version** : change `VERSION` dans `lumix_studio.py`, ajoute les nouveautés dans `CHANGELOG.md`, puis crée la release `vX.Y.Z` sur GitHub. Le workflow `.github/workflows/build-windows.yml` construit `LensForge_Setup.exe` et `LensForge_portable.zip` et les joint à la release.
 
-**Données** : presets, LUT, appareils et paramètres dans `%APPDATA%\Lumix Studio` ; photos dans `Images\Lumix Studio` (modifiable dans Paramètres). L'image d'exemple des LUT se régénère avec `python outils/mire_vlog.py`.
+**Données** : presets, LUT, appareils et paramètres dans `%APPDATA%\LensForge` ; photos dans `Images\LensForge` (modifiable dans Paramètres). L'image d'exemple des LUT se régénère avec `python outils/mire_vlog.py`.
 </details>
 
 ## Avertissement

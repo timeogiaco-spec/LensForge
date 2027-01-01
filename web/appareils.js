@@ -1,4 +1,4 @@
-// Lumix Studio - « Mes appareils » : chaque caméra déjà connectée, avec sa dernière connexion
+// LensForge - « Mes appareils » : chaque caméra déjà connectée, avec sa dernière connexion
 "use strict";
 
 const DEV_COLORS = ["#e8b931", "#ff6b3d", "#ef4f7a", "#9b7bff", "#3d9bff", "#2fd1c5", "#4fd16b", "#d9dde2"];
@@ -89,7 +89,7 @@ const Devices = {
   async connect(d) {
     const m = $("#connectMsg");
     if (!d.demo || !STATUS.demo) {
-      if (d.demo && !STATUS.demo) { toast("C'est la caméra de démonstration : lance Lumix Studio en mode démo pour l'utiliser."); return; }
+      if (d.demo && !STATUS.demo) { toast("C'est la caméra de démonstration : lance LensForge en mode démo pour l'utiliser."); return; }
       if (d.host && d.host !== STATUS.host) { $("#hostInput").value = d.host; await api("/api/host", { host: d.host }); }
     }
     msg(m, `Connexion à ${d.label}… (accepte la demande sur la caméra si elle apparaît)`);

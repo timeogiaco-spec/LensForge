@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lumix Studio</title>
+<title>LensForge</title>
 <link rel="icon" href="/web/icon.png">
 <link rel="stylesheet" href="/web/style.css">
 </head>
@@ -26,7 +26,7 @@
 </svg>
 
 <aside class="side">
-  <div class="brand"><img class="logo-img" src="/web/icon.png" alt=""><div><div class="bname">Lumix Studio</div><div class="bsub" id="brandSub">S5 · S5D</div></div></div>
+  <div class="brand"><img class="logo-img" src="/web/icon.png" alt=""><div><div class="bname">LensForge</div><div class="bsub" id="brandSub">S5 · S5D</div></div></div>
   <nav>
     <div class="navlbl">Caméra</div>
     <button data-page="connect"><svg><use href="#i-link"/></svg><span>Connexion</span></button>
@@ -240,7 +240,7 @@
       <button id="gImport" class="primary">⬇ Copier sur le PC</button>
       <button id="gRetouch">✎ Éditer</button>
       <button id="gStack">Empiler avec TimFocus</button>
-      <button id="gOpenDir" class="small">Ouvrir le dossier Lumix Studio</button>
+      <button id="gOpenDir" class="small">Ouvrir le dossier LensForge</button>
     </div>
     <div id="gProgress" class="progress hidden"><i></i><span></span></div>
     <div class="gallery" id="gallery"><div class="empty muted">Choisis une source puis affiche les photos.</div></div>
@@ -371,14 +371,14 @@
   <!-- A PROPOS -->
   <section id="page-about" class="page">
     <h1>À propos</h1>
-    <p class="muted">Lumix Studio <span id="aboutVer"></span> — logiciel libre et non officiel pour piloter une Panasonic Lumix, gérer ses photos et empiler des mises au point.</p>
+    <p class="muted">LensForge <span id="aboutVer"></span> (anciennement « Lumix Studio ») — logiciel libre et non officiel pour piloter une Panasonic Lumix, gérer ses photos et empiler des mises au point.</p>
     <div class="card" id="aboutNews">
       <div class="head-row"><h2 style="margin:0">Nouveautés</h2><span class="muted small" id="aboutNewsVer"></span></div>
       <div id="aboutNewsList"></div>
     </div>
     <div class="card">
       <div class="head-row"><h2 style="margin:0">Ton appareil est-il compatible ?</h2><span class="muted small" id="camCount"></span></div>
-      <p class="muted small">Cherche n'importe quel appareil photo Wi-Fi pour voir ce que Lumix Studio peut faire avec (ça ne change pas ton appareil enregistré).</p>
+      <p class="muted small">Cherche n'importe quel appareil photo Wi-Fi pour voir ce que LensForge peut faire avec (ça ne change pas ton appareil enregistré).</p>
       <div id="camPickAbout"></div>
     </div>
     <div class="card">
@@ -398,7 +398,7 @@
     <div class="grid2">
       <div class="card small">
         <h2>Pourquoi le pilotage est réservé aux Lumix ?</h2>
-        <p>Canon, Sony, Nikon ou Fujifilm se pilotent aussi en Wi-Fi, chacun avec son appli. Mais chaque marque utilise <b>sa propre « langue »</b> de commandes. Lumix Studio parle celle de Panasonic : un appareil d'une autre marque ne comprendrait pas ses commandes.</p>
+        <p>Canon, Sony, Nikon ou Fujifilm se pilotent aussi en Wi-Fi, chacun avec son appli. Mais chaque marque utilise <b>sa propre « langue »</b> de commandes. LensForge parle celle de Panasonic : un appareil d'une autre marque ne comprendrait pas ses commandes.</p>
         <p>Ajouter une marque demande d'écrire son pilotage à part (Canon et Sony proposent des outils officiels pour les développeurs) et de le tester avec l'appareil.</p>
       </div>
       <div class="card small">
@@ -426,13 +426,13 @@
       <div class="prefs-body">
         <div class="card pref-sec" data-s="camera">
           <h2>Mon appareil photo</h2>
-          <p class="muted small">Lumix Studio adapte ses pages à ton appareil : les pages de pilotage sont signalées si ton modèle ne peut pas être piloté. Quand une Lumix se connecte, elle est reconnue toute seule.</p>
+          <p class="muted small">LensForge adapte ses pages à ton appareil : les pages de pilotage sont signalées si ton modèle ne peut pas être piloté. Quand une Lumix se connecte, elle est reconnue toute seule.</p>
           <div id="camPickPrefs"></div>
           <div class="prow"><div><b>Demander l'appareil à chaque lancement</b><small>Pratique si tu alternes entre plusieurs appareils.</small></div><label class="switch"><input type="checkbox" id="pAskCamera"><span></span></label></div>
         </div>
         <div class="card pref-sec" data-s="start">
           <h2>Démarrage et connexion</h2>
-          <div class="prow"><div><b>Lancer Lumix Studio au démarrage du PC</b><small id="autoStartNote"></small></div><label class="switch"><input type="checkbox" id="autoStart"><span></span></label></div>
+          <div class="prow"><div><b>Lancer LensForge au démarrage du PC</b><small id="autoStartNote"></small></div><label class="switch"><input type="checkbox" id="autoStart"><span></span></label></div>
           <div class="prow"><div><b>Page à l'ouverture</b><small>Ce que tu vois en lançant le logiciel.</small></div>
             <select id="pStartPage"><option value="auto">Automatique (Contrôle si la caméra est connectée)</option><option value="last">La dernière page utilisée</option><option value="connect">Connexion</option><option value="control">Contrôle</option><option value="photos">Photos</option><option value="retouch">Éditeur photo</option><option value="focus">TimFocus</option><option value="editor">LUT</option></select></div>
           <div class="prow"><div><b>Se reconnecter à la dernière caméra</b><small>Au lancement, si elle est allumée et que le PC est sur son Wi-Fi.</small></div><label class="switch"><input type="checkbox" id="pAutoReconnect"><span></span></label></div>
@@ -442,11 +442,11 @@
         <div class="card pref-sec" data-s="look">
           <h2>Apparence</h2>
           <div class="prow"><div><b>Thème</b></div><select id="themeSel"><option value="dark">Graphite</option><option value="oled">Noir OLED</option><option value="light">Clair</option><option value="auto">Comme Windows</option></select></div>
-          <div class="prow col"><div><b>Couleur d'accent</b></div><div class="row wrap" id="accents"></div><input type="color" id="accentCustom" value="#e8b931"></div>
+          <div class="prow col"><div><b>Couleur d'accent</b></div><div class="row wrap" id="accents"></div><input type="color" id="accentCustom" value="#ff7a0a"></div>
           <div class="prow"><div><b>Taille du texte</b><small id="fsVal"></small></div><input type="range" id="fontSize" min="12" max="18" value="14" style="max-width:220px"></div>
           <div class="prow"><div><b>Barre latérale compacte</b><small>Seulement les icônes, pour gagner de la place.</small></div><label class="switch"><input type="checkbox" id="pCompact"><span></span></label></div>
           <div class="prow"><div><b>Réduire les animations</b></div><label class="switch"><input type="checkbox" id="pNoAnim"><span></span></label></div>
-          <p class="muted small">L'interface de la caméra elle-même ne peut pas être modifiée : seul Lumix Studio change.</p>
+          <p class="muted small">L'interface de la caméra elle-même ne peut pas être modifiée : seul LensForge change.</p>
         </div>
         <div class="card pref-sec" data-s="files">
           <h2>Dossiers et fichiers</h2>
@@ -490,7 +490,7 @@
   <!-- AIDE -->
   <section id="page-help" class="page">
     <div class="head-row"><h1>Aide</h1><button id="hTour" class="primary">▶ Visite guidée</button></div>
-    <p class="muted">Tout ce qu'il faut savoir pour utiliser Lumix Studio. Tape un mot pour trouver la bonne réponse.</p>
+    <p class="muted">Tout ce qu'il faut savoir pour utiliser LensForge. Tape un mot pour trouver la bonne réponse.</p>
     <input id="hSearch" class="hsearch" placeholder="Rechercher : connexion, LUT, empilement, enregistrer…">
     <div class="help-quick" id="hQuick"></div>
     <div id="hList"></div>

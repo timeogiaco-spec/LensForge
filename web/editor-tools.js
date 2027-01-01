@@ -1,4 +1,4 @@
-// Lumix Studio - editeur photo : outils, panneaux, superposition interactive, export
+// LensForge - editeur photo : outils, panneaux, superposition interactive, export
 "use strict";
 
 // ================================================================ courbes
@@ -1000,7 +1000,7 @@ const EdExport = {
       <div class="muted small" id="exDest"></div>
       <div class="row wrap mt"><button id="exClip" class="small">📋 Copier l'image</button><button id="exShare" class="small">↗ Partager</button><button id="exOpen" class="small">📂 Ouvrir le dossier</button></div>
       <div id="exMsg" class="msg"></div>
-      <p class="muted small">Le fichier indique « Lumix Studio » comme logiciel et garde l'appareil, l'objectif, les réglages et la date de l'original.</p>`;
+      <p class="muted small">Le fichier indique « LensForge » comme logiciel et garde l'appareil, l'objectif, les réglages et la date de l'original.</p>`;
     let fmt = saved.format;
     $("#exSize").value = String(saved.size);
     $("#exMeta").value = saved.meta;
@@ -1065,7 +1065,7 @@ const EdExport = {
     showDest();
     $("#exClip").onclick = async () => { try { await Editor.export(Object.assign(opts(), { clipboard: true, format: "png" })); toast("Image copiée : colle-la où tu veux (Ctrl+V)."); } catch (e) { toast("Copie impossible : " + e.message); } };
     $("#exShare").onclick = async () => { try { await Editor.export(Object.assign(opts(), { share: true, format: fmt === "png" || fmt === "webp" ? fmt : "jpeg" })); } catch (e) { if (e.name !== "AbortError") toast("Partage impossible : " + e.message); } };
-    $("#exOpen").onclick = async () => { const r = await api("/api/open-folder", { path: this.lastPath || store.get("edDir", "") || null }); if (!r.ok) toast("Dossier : " + (store.get("edDir", "") || "Images\\Lumix Studio")); };
+    $("#exOpen").onclick = async () => { const r = await api("/api/open-folder", { path: this.lastPath || store.get("edDir", "") || null }); if (!r.ok) toast("Dossier : " + (store.get("edDir", "") || "Images\\LensForge")); };
   },
 };
 

@@ -1,5 +1,5 @@
 :root {
-  --accent: #e8b931; --bg: #0e0f11; --panel: #16181b; --panel2: #1e2125; --panel3: #262a2f; --line: #2a2e34;
+  --accent: #ff7a0a; --bg: #0e0f11; --panel: #16181b; --panel2: #1e2125; --panel3: #262a2f; --line: #2a2e34;
   --text: #eceef0; --muted: #8d949c; --ok: #3ecf8e; --bad: #ff5c5c;
 }
 * { box-sizing: border-box; }

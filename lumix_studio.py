@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """
-Lumix Studio - pilote ta Lumix S5 / S5D depuis ton PC (Wi-Fi), gere tes presets,
+LensForge - pilote ta Lumix S5 / S5D depuis ton PC (Wi-Fi), gere tes presets,
 tes LUT et prepare ta carte SD.
 
 Lancement :  python lumix_studio.py            (vraie camera, dans le navigateur)
              python lumix_studio.py --demo     (camera simulee, pour essayer)
              python lumix_studio.py --window   (dans sa propre fenetre, si pywebview est installe)
-             LumixStudio.exe [--demo]          (version application Windows)
+             LensForge.exe [--demo]          (version application Windows)
 
 Aucune bibliotheque externe obligatoire : Python 3.8+ suffit. pywebview est
 optionnel (fenetre dediee) et inclus automatiquement dans le .exe.
@@ -32,13 +32,21 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import exif
 import media
 
-VERSION = "3.8.1"
+VERSION = "3.9.0"
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 FROZEN = bool(getattr(sys, "frozen", False))          # True dans le .exe (PyInstaller)
 RES_DIR = getattr(sys, "_MEIPASS", APP_DIR)            # fichiers fournis (interface, LUT d'origine, demo)
 if FROZEN:
-    # le .exe ne peut pas ecrire a cote de lui-meme : donnees dans %APPDATA%\Lumix Studio
-    USER_DIR = os.path.join(os.environ.get("APPDATA") or os.path.expanduser("~"), "Lumix Studio")
+    # le .exe ne peut pas ecrire a cote de lui-meme : donnees dans %APPDATA%\LensForge
+    _appdata = os.environ.get("APPDATA") or os.path.expanduser("~")
+    USER_DIR = os.path.join(_appdata, "LensForge")
+    _OLD_USER_DIR = os.path.join(_appdata, "Lumix Studio")   # nom avant la version 3.9
+    if not os.path.isdir(USER_DIR) and os.path.isdir(_OLD_USER_DIR):
+        import shutil as _sh
+        try:   # on copie (l'ancien dossier reste intact, par securite)
+            _sh.copytree(_OLD_USER_DIR, USER_DIR)
+        except OSError:
+            pass
 else:
     USER_DIR = APP_DIR
 WEB_DIR = os.path.join(RES_DIR, "web")
@@ -277,10 +285,10 @@ def restore_backup(data):
     try:
         z = zipfile.ZipFile(io.BytesIO(data))
     except zipfile.BadZipFile:
-        return {"ok": False, "error": "ce fichier n'est pas une sauvegarde Lumix Studio"}
+        return {"ok": False, "error": "ce fichier n'est pas une sauvegarde LensForge"}
     names = z.namelist()
     if "lumix_studio_sauvegarde.json" not in names:
-        return {"ok": False, "error": "ce fichier n'est pas une sauvegarde Lumix Studio"}
+        return {"ok": False, "error": "ce fichier n'est pas une sauvegarde LensForge"}
     n = 0
     for name in names:
         base = os.path.basename(name)
@@ -308,7 +316,7 @@ class Camera:
         self.config = config
         self.host = config.get("camera_host", DEFAULT_CAMERA_IP)
         self.device_uuid = config.setdefault("device_uuid", str(uuid.uuid4()).upper())
-        self.device_name = config.get("device_name", "LumixStudio")
+        self.device_name = config.get("device_name", "LensForge")
         self.connected = False
         self.last_error = ""
         self.lock = threading.Lock()        # une seule requete HTTP a la fois vers la camera
@@ -341,7 +349,7 @@ class Camera:
             params.append(("value2", value2))
         url = self.url(params)
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "LumixStudio/1.0"})
+            req = urllib.request.Request(url, headers={"User-Agent": "LensForge/1.0"})
             with self.lock:
                 with urllib.request.urlopen(req, timeout=timeout) as r:
                     text = r.read().decode("utf-8", "replace")
@@ -653,7 +661,7 @@ STATE = {}
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "LumixStudio/1.0"
+    server_version = "LensForge/1.0"
 
     def log_message(self, fmt, *args):
         pass  # console silencieuse
@@ -720,7 +728,7 @@ class Handler(BaseHTTPRequestHandler):
             return {"ok": False, "error": "requete invalide"}
         fmt = opt.get("format", "jpeg")
         w, h = int(opt.get("width", 0)), int(opt.get("height", 0))
-        sw = "Lumix Studio " + VERSION
+        sw = "LensForge " + VERSION
         keep = opt.get("meta", "keep") != "none"
         tiff = exif.build(orig_exif, w, h, sw, keep=keep, remove_gps=opt.get("meta") == "nogps") if keep else None
         try:
@@ -840,7 +848,7 @@ class Handler(BaseHTTPRequestHandler):
             data = make_backup()
             self.send_response(200)
             self.send_header("Content-Type", "application/zip")
-            self.send_header("Content-Disposition", 'attachment; filename="LumixStudio_sauvegarde_%s.zip"' % time.strftime("%Y-%m-%d"))
+            self.send_header("Content-Disposition", 'attachment; filename="LensForge_sauvegarde_%s.zip"' % time.strftime("%Y-%m-%d"))
             self.send_header("Content-Length", str(len(data)))
             self.end_headers()
             self.wfile.write(data)
@@ -866,7 +874,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json({"error": str(e)}, 502)
             return self.send_bytes(data, ctype, cache=True)
         if path == "/api/export/formats":
-            return self.send_json({"heif": exif.heif_available(), "software": "Lumix Studio " + VERSION})
+            return self.send_json({"heif": exif.heif_available(), "software": "LensForge " + VERSION})
         if path == "/api/job":
             job = media.JOBS.get(q.get("id", ""))
             return self.send_json(job or {"error": "inconnu"})
@@ -890,8 +898,8 @@ class Handler(BaseHTTPRequestHandler):
             if data[:2] != b"\xff\xd8" and data[:4] != b"\x89PNG":
                 return self.send_json({"ok": False, "error": "format"}, 400)
             sz = exif.jpeg_size(data) if data[:2] == b"\xff\xd8" else None
-            if sz:   # signe le fichier : "Lumix Studio" comme logiciel
-                data = exif.jpeg_with_exif(data, exif.build(None, sz[0], sz[1], "Lumix Studio " + VERSION))
+            if sz:   # signe le fichier : "LensForge" comme logiciel
+                data = exif.jpeg_with_exif(data, exif.build(None, sz[0], sz[1], "LensForge " + VERSION))
             return self.send_json({"ok": True, "path": media.save_image(q.get("folder"), q.get("name"), data)})
         if path == "/api/export":
             return self.send_json(self.handle_export())
@@ -952,7 +960,7 @@ class Handler(BaseHTTPRequestHandler):
                 changes = body.get("set") or {}
                 prefs = save_prefs(changes)
                 if "deviceName" in changes:
-                    cam.device_name = safe_name(str(changes["deviceName"] or ""), 20) or "LumixStudio"
+                    cam.device_name = safe_name(str(changes["deviceName"] or ""), 20) or "LensForge"
                 return self.send_json({"ok": True})
             except (OSError, ValueError) as e:
                 return self.send_json({"ok": False, "error": str(e)})
@@ -964,7 +972,7 @@ class Handler(BaseHTTPRequestHandler):
                 save_prefs({"photosDir": p})
             return self.send_json({"path": p, "photosDir": media.PHOTOS_DIR})
         if path == "/api/backup-save":
-            p = media.pick_save("LumixStudio_sauvegarde_" + time.strftime("%Y-%m-%d"), None, "zip", ["zip"])
+            p = media.pick_save("LensForge_sauvegarde_" + time.strftime("%Y-%m-%d"), None, "zip", ["zip"])
             if not p:
                 return self.send_json({"ok": False, "cancelled": True})
             data = make_backup()
@@ -1057,6 +1065,9 @@ class Handler(BaseHTTPRequestHandler):
 RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
 
 
+OLD_RUN_NAME = "Lumix Studio"   # nom de la valeur avant la 3.9
+
+
 def get_autostart():
     """Lancement au demarrage de Windows (cle Run de l'utilisateur, pas besoin d'etre administrateur)."""
     if os.name != "nt" or not FROZEN:
@@ -1064,8 +1075,14 @@ def get_autostart():
     import winreg
     try:
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY) as k:
-            v, _ = winreg.QueryValueEx(k, "Lumix Studio")
+            v, _ = winreg.QueryValueEx(k, "LensForge")
             return {"available": True, "on": bool(v)}
+    except OSError:
+        pass
+    try:   # reglage fait avec Lumix Studio (avant la 3.9) : on le reprend sous le nouveau nom
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY) as k:
+            winreg.QueryValueEx(k, OLD_RUN_NAME)
+        return set_autostart(True)
     except OSError:
         return {"available": True, "on": False}
 
@@ -1076,11 +1093,15 @@ def set_autostart(on):
     import winreg
     try:
         with winreg.CreateKey(winreg.HKEY_CURRENT_USER, RUN_KEY) as k:
+            try:
+                winreg.DeleteValue(k, OLD_RUN_NAME)
+            except OSError:
+                pass
             if on:
-                winreg.SetValueEx(k, "Lumix Studio", 0, winreg.REG_SZ, '"%s" --window' % sys.executable)
+                winreg.SetValueEx(k, "LensForge", 0, winreg.REG_SZ, '"%s" --window' % sys.executable)
             else:
                 try:
-                    winreg.DeleteValue(k, "Lumix Studio")
+                    winreg.DeleteValue(k, "LensForge")
                 except OSError:
                     pass
     except OSError as e:
@@ -1131,7 +1152,7 @@ def run_window(url, httpd, cam):
     except ImportError:
         return False
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
-    webview.create_window("Lumix Studio", url, width=1440, height=920, min_size=(980, 640))
+    webview.create_window("LensForge", url, width=1440, height=920, min_size=(980, 640))
     try:
         webview.start(private_mode=False, storage_path=os.path.join(USER_DIR, "fenetre"))
     except TypeError:          # anciennes versions de pywebview
@@ -1186,7 +1207,7 @@ def main():
         if run_window(url, httpd, cam):
             return
     print("=" * 60)
-    print(" Lumix Studio est lance%s" % (" (MODE DEMO, camera simulee)" if demo else ""))
+    print(" LensForge est lance%s" % (" (MODE DEMO, camera simulee)" if demo else ""))
     print(" Ouvre : %s" % url)
     print(" Pour quitter : ferme cette fenetre (ou Ctrl+C)")
     print("=" * 60)

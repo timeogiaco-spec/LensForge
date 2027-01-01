@@ -1,4 +1,4 @@
-// Lumix Studio - aide : page Aide, conseils par page, visite guidée, nouveautés
+// LensForge - aide : page Aide, conseils par page, visite guidée, nouveautés
 "use strict";
 
 const md = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`(.+?)`/g, "<code>$1</code>");
@@ -8,14 +8,14 @@ const HELP = [
     body: `<ol>
       <li>Sur la caméra : <b>[Wi-Fi] → [Fonction Wi-Fi] → [Nouvelle connexion] → Prise de vue et affichage à distance</b>. Elle affiche un nom de réseau Wi-Fi.</li>
       <li>Sur le PC : connecte-toi à <b>ce réseau Wi-Fi</b> (comme pour une box).</li>
-      <li>Dans Lumix Studio, page <b>Connexion</b> : « Rechercher la caméra », puis « Connecter ».</li>
+      <li>Dans LensForge, page <b>Connexion</b> : « Rechercher la caméra », puis « Connecter ».</li>
       <li>Accepte la demande qui apparaît sur l'écran de la caméra.</li>
     </ol>
     <p>La caméra est ensuite mémorisée dans <b>Mes appareils</b> : la prochaine fois, un clic suffit (ou rien du tout si « Se reconnecter à la dernière caméra » est activé dans Paramètres).</p>
     <p class="muted">Astuce : coupe le Bluetooth du téléphone et ferme Lumix Sync, sinon la caméra reste occupée avec le téléphone.</p>` },
   { id: "camera", icon: "📷", title: "Choisir son appareil photo (compatibilité)", page: "connect", keys: "appareil marque modele compatible compatibilite sony canon nikon fujifilm olympus om system gopro ricoh pentax leica s5 s5d gh6 choisir changer",
-    body: `<p>Lumix Studio s'adapte à ton appareil. Choisis-le dans <b>Connexion</b> (bandeau « Mon appareil ») ou <b>Paramètres → Mon appareil photo</b> : d'abord la <b>marque</b>, puis le <b>modèle</b>. Une fiche indique ce qui marche, fonction par fonction.</p>
-      <ul><li><b>Compatible (testé ou non testé)</b> : les Panasonic Lumix qui se pilotent avec les applis Image App ou LUMIX Sync. Lumix Studio parle leur protocole Wi-Fi.</li>
+    body: `<p>LensForge s'adapte à ton appareil. Choisis-le dans <b>Connexion</b> (bandeau « Mon appareil ») ou <b>Paramètres → Mon appareil photo</b> : d'abord la <b>marque</b>, puis le <b>modèle</b>. Une fiche indique ce qui marche, fonction par fonction.</p>
+      <ul><li><b>Compatible (testé ou non testé)</b> : les Panasonic Lumix qui se pilotent avec les applis Image App ou LUMIX Sync. LensForge parle leur protocole Wi-Fi.</li>
       <li><b>À vérifier</b> : Lumix très récentes (S9, S1 II…) dont la connexion a peut-être changé. Essaie, et dis-nous si ça marche.</li>
       <li><b>Pas encore géré</b> : Sony, Canon, OM System, Ricoh/Pentax, GoPro ont un langage de pilotage connu, différent de celui de Panasonic. Tu n'as rien à faire : c'est au logiciel de l'apprendre, dans une future version (pas encore de date).</li>
       <li><b>Non pilotable</b> : Nikon, Fujifilm, Leica, DJI… ne publient pas leur langage de pilotage ; seule leur appli pilote l'appareil.</li></ul>
@@ -81,7 +81,7 @@ const HELP = [
   { id: "trouble", icon: "🛠", title: "Dépannage", page: null, keys: "probleme marche pas introuvable saccade noir pare-feu smartscreen heif lent memoire erreur",
     body: `<ul>
     <li><b>Caméra introuvable</b> : le PC doit être sur le Wi-Fi de la caméra (adresse 192.168.54.x). Coupe Lumix Sync et le Bluetooth du téléphone, puis entre 192.168.54.1 et « Utiliser ».</li>
-    <li><b>Pas de direct</b> : autorise Lumix Studio dans le pare-feu Windows (réseaux privés) ; le retour vidéo arrive par le réseau.</li>
+    <li><b>Pas de direct</b> : autorise LensForge dans le pare-feu Windows (réseaux privés) ; le retour vidéo arrive par le réseau.</li>
     <li><b>Direct saccadé</b> : Paramètres → Performances → qualité du direct « Normale », rapproche le PC de la caméra.</li>
     <li><b>« Windows a protégé votre ordinateur »</b> : le logiciel n'est pas signé ; « Informations complémentaires » → « Exécuter quand même ».</li>
     <li><b>HEIF grisé</b> : il faut la version installée (module pillow-heif).</li>
@@ -89,7 +89,7 @@ const HELP = [
     <li><b>Image noire / éditeur vide</b> : mets à jour Windows et le pilote de la carte graphique (WebGL2 nécessaire).</li></ul>` },
   { id: "versions", icon: "★", title: "Versions et mises à jour", page: "about", keys: "version mise a jour nouveautes installer numero",
     body: `<p>Chaque mise à jour a un numéro <code>X.Y.Z</code> : <b>Y</b> augmente avec de nouvelles fonctions, <b>Z</b> pour les petites corrections. La liste des changements est dans <b>À propos → Nouveautés</b>.</p>
-    <p>Pour mettre à jour : lance le nouveau <b>LumixStudio_Setup.exe</b>. Tes presets, LUT, appareils et paramètres sont conservés.</p>` },
+    <p>Pour mettre à jour : lance le nouveau <b>LensForge_Setup.exe</b>. Tes presets, LUT, appareils et paramètres sont conservés.</p>` },
 ];
 
 const PAGE_TIPS = {
@@ -158,7 +158,7 @@ const Help = {
 
 // ---- visite guidée ----
 const TOUR = [
-  { t: "Bienvenue dans Lumix Studio 👋", x: "En une minute, voici où se trouve chaque chose. Tu peux passer la visite et la relancer quand tu veux depuis Aide." },
+  { t: "Bienvenue dans LensForge 👋", x: "En une minute, voici où se trouve chaque chose. Tu peux passer la visite et la relancer quand tu veux depuis Aide." },
   { sel: 'nav button[data-page="connect"]', page: "connect", t: "Connexion", x: "Commence ici : connecte le PC au Wi-Fi de la caméra, puis « Rechercher » et « Connecter »." },
   { sel: "#camBar", page: "connect", t: "Mon appareil", x: "Ton appareil photo choisi, avec sa compatibilité. « Changer » pour en prendre un autre : les pages s'adaptent." },
   { sel: "#devicesCard", page: "connect", t: "Mes appareils", x: "Chaque caméra connectée est mémorisée avec son nom, son modèle et sa dernière connexion. Donne-lui un nom et des notes avec « Modifier »." },
@@ -268,7 +268,7 @@ document.addEventListener("lumix-ready", async () => {
   const last = store.get("lastVersion", null);
   store.set("lastVersion", ver);
   const noCam = !store.get("camera", null);
-  if (!store.get("tourDone", false) && !last) setTimeout(() => CamWelcome.open(() => Tour.start(), "Bienvenue dans Lumix Studio"), 500);   // tout premier lancement
+  if (!store.get("tourDone", false) && !last) setTimeout(() => CamWelcome.open(() => Tour.start(), "Bienvenue dans LensForge"), 500);   // tout premier lancement
   else if (last && last !== ver && noCam) setTimeout(() => CamWelcome.open(() => News.showCurrent(), `Nouveau dans la version ${ver}`), 500);
   else if (last && last !== ver) setTimeout(() => News.showCurrent(), 500);             // après une mise à jour
   else if (store.get("askCamera", false) || noCam && !STATUS.connected && store.get("camAsked", 0) < 1) { store.set("camAsked", 1); setTimeout(() => CamWelcome.open(), 500); }

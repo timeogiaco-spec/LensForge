@@ -1,5 +1,5 @@
 :root {
-  --accent: #e8b931;
+  --accent: #ff7a0a;
   --bg: #0e0f11; --panel: #16181b; --panel2: #1e2125; --panel3: #262a2f; --line: #2a2e34;
   --text: #eceef0; --muted: #8d949c; --ok: #3ecf8e; --bad: #ff5c5c; --rec: #ff3b3b;
   --fs: 14px; --r: 14px;
@@ -279,7 +279,7 @@ input[type=color] { width: 56px; height: 34px; padding: 2px; }
 #exDest { margin-top: 6px; word-break: break-all; }
 
 /* ===== 3.7 : navigation, appareils, paramètres, aide ===== */
-.logo-img { width: 36px; height: 36px; border-radius: 10px; box-shadow: 0 4px 16px color-mix(in srgb, var(--accent) 35%, transparent); flex: none; }
+.logo-img { width: 38px; height: 38px; border-radius: 28%; box-shadow: 0 4px 16px color-mix(in srgb, var(--accent) 35%, transparent); flex: none; }
 .side { overflow-y: auto; }
 .brand { padding-bottom: 14px; }
 .navlbl { font-size: .7em; text-transform: uppercase; letter-spacing: .09em; color: color-mix(in srgb, var(--muted) 75%, transparent); padding: 12px 12px 4px; font-weight: 600; }

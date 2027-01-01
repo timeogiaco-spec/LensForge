@@ -1,4 +1,4 @@
-// Lumix Studio - editeur photo (etat, geometrie, historique, rendu, export)
+// LensForge - editeur photo (etat, geometrie, historique, rendu, export)
 "use strict";
 
 const ED_SLIDERS = {
@@ -430,7 +430,7 @@ const Editor = {
     box.innerHTML = `<table class="tbl">${rows.map(([k, v]) => `<tr><td class="muted">${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</table>` +
       (sum.gps ? `<button class="small mt" id="edMap">Voir sur la carte</button>` : "") +
       (!sum.rows.length ? '<div class="muted small mt">Pas d\'informations d\'appareil dans ce fichier.</div>' : "") +
-      '<div class="muted small mt">À l\'export, ces infos sont conservées et « Lumix Studio » est indiqué comme logiciel. Tu peux retirer la position GPS ou toutes les infos dans Exporter.</div>';
+      '<div class="muted small mt">À l\'export, ces infos sont conservées et « LensForge » est indiqué comme logiciel. Tu peux retirer la position GPS ou toutes les infos dans Exporter.</div>';
     const m = $("#edMap");
     if (m) m.onclick = () => window.open(`https://www.openstreetmap.org/?mlat=${sum.gps.lat}&mlon=${sum.gps.lon}#map=15/${sum.gps.lat}/${sum.gps.lon}`, "_blank");
   },

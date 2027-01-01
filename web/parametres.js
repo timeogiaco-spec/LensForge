@@ -1,4 +1,4 @@
-// Lumix Studio - page Paramètres et notifications de fin de calcul
+// LensForge - page Paramètres et notifications de fin de calcul
 "use strict";
 
 // ---- son et notification Windows à la fin d'un long calcul ----
@@ -53,7 +53,7 @@ const PrefsPage = {
     this.bindValue("pStartPage", "startPage", "auto");
     this.bindSwitch("pAutoReconnect", "autoReconnect", true);
     this.bindSwitch("pAutoLive", "autoLive", false);
-    this.bindValue("pDeviceName", "deviceName", "LumixStudio", null, "change");
+    this.bindValue("pDeviceName", "deviceName", "LensForge", null, "change");
 
     // apparence (thème, accent et taille sont gérés par applyLook dans app.js)
     this.bindSwitch("pCompact", "compactNav", false, applyLook);

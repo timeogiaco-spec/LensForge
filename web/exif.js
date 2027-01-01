@@ -1,4 +1,4 @@
-// Lumix Studio - lecture des infos d'une photo (EXIF : appareil, reglages, date, GPS)
+// LensForge - lecture des infos d'une photo (EXIF : appareil, reglages, date, GPS)
 "use strict";
 
 const Exif = (() => {

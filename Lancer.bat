@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
-title Lumix Studio
+title LensForge
 py -3 --version >nul 2>&1
 if %errorlevel%==0 (
   py -3 lumix_studio.py %*

@@ -1,4 +1,4 @@
-// Lumix Studio - catalogue des valeurs possibles pour chaque reglage.
+// LensForge - catalogue des valeurs possibles pour chaque reglage.
 // Les codes viennent du protocole Wi-Fi des Lumix ; si la camera refuse une
 // valeur, la molette passe automatiquement a la suivante.
 "use strict";

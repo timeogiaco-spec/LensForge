@@ -1,4 +1,4 @@
-// Lumix Studio - remplissage intelligent (gomme / agrandissement)
+// LensForge - remplissage intelligent (gomme / agrandissement)
 // Methode : PatchMatch multi-echelle (on cherche, pour chaque morceau du trou, le morceau le plus
 // ressemblant ailleurs dans l'image, puis on reconstruit par vote). Le calcul se fait a taille
 // reduite si besoin, puis les details sont recopies en pleine resolution.

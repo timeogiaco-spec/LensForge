@@ -1,8 +1,8 @@
-"""Lumix Studio - outil de construction graphique.
+"""LensForge - outil de construction graphique.
 
 Fabrique, sans fenetre de commandes :
-  dist/LumixStudio_Setup.exe      l'installateur (a double-cliquer ou a publier sur GitHub)
-  dist/LumixStudio_portable.zip   la version sans installation
+  dist/LensForge_Setup.exe      l'installateur (a double-cliquer ou a publier sur GitHub)
+  dist/LensForge_portable.zip   la version sans installation
 
 Lance-le par un double-clic sur « Construire.pyw » (ou build_exe.bat).
 Sur GitHub (Actions) :  python installateur/construire.py --ci
@@ -185,10 +185,10 @@ def build(opts):
             STATE["warnings"].append("pillow-heif n'a pas pu s'installer pour ce Python : l'export HEIF sera désactivé (tous les autres formats marchent).")
 
         # 2. le logiciel (dossier, demarrage rapide)
-        PROG.set(28, "Construction de Lumix Studio…")
+        PROG.set(28, "Construction de LensForge…")
         app_dist, app_work = os.path.join(BUILD, "app_dist"), os.path.join(BUILD, "app_work")
         shutil.rmtree(app_dist, ignore_errors=True)
-        cmd = [vpy, "-m", "PyInstaller", "--noconfirm", "--clean", "--windowed", "--onedir", "--name", "LumixStudio",
+        cmd = [vpy, "-m", "PyInstaller", "--noconfirm", "--clean", "--windowed", "--onedir", "--name", "LensForge",
                "--icon", os.path.join(ROOT, "assets", "icon.ico"),
                *add_data(os.path.join(ROOT, "web"), "web"), *add_data(os.path.join(ROOT, "luts"), "luts"),
                *add_data(os.path.join(ROOT, "demo_carte"), "demo_carte"),
@@ -198,9 +198,9 @@ def build(opts):
         if heif:
             cmd[-1:-1] = ["--collect-all", "pillow_heif"]
         run(cmd, 28, 70, pyinstaller_parser())
-        app_dir = os.path.join(app_dist, "LumixStudio")
-        if not os.path.isfile(os.path.join(app_dir, "LumixStudio.exe" if os.name == "nt" else "LumixStudio")):
-            raise RuntimeError("LumixStudio.exe n'a pas été créé.")
+        app_dir = os.path.join(app_dist, "LensForge")
+        if not os.path.isfile(os.path.join(app_dir, "LensForge.exe" if os.name == "nt" else "LensForge")):
+            raise RuntimeError("LensForge.exe n'a pas été créé.")
 
         # 3. archive a installer
         PROG.set(70, "Préparation de l'installateur…")
@@ -216,7 +216,7 @@ def build(opts):
 
         # 4. l'installateur (un seul fichier)
         PROG.set(76, "Construction de l'installateur…")
-        cmd = [vpy, "-m", "PyInstaller", "--noconfirm", "--clean", "--windowed", "--onefile", "--name", "LumixStudio_Setup",
+        cmd = [vpy, "-m", "PyInstaller", "--noconfirm", "--clean", "--windowed", "--onefile", "--name", "LensForge_Setup",
                "--icon", os.path.join(ROOT, "assets", "icon.ico"),
                *add_data(payload, "."), *add_data(os.path.join(HERE, "setup.html"), "."), *add_data(os.path.join(HERE, "ui.css"), "."),
                *add_data(os.path.join(ROOT, "assets", "icon.png"), "."),
@@ -226,11 +226,11 @@ def build(opts):
 
         # 5. version portable
         PROG.set(97, "Version portable…")
-        portable = os.path.join(DIST, "LumixStudio_portable.zip")
+        portable = os.path.join(DIST, "LensForge_portable.zip")
         with zipfile.ZipFile(portable, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
             for f in files:
-                z.write(f, os.path.join("Lumix Studio", os.path.relpath(f, app_dir)).replace(os.sep, "/"))
-        setup = os.path.join(DIST, "LumixStudio_Setup.exe" if os.name == "nt" else "LumixStudio_Setup")
+                z.write(f, os.path.join("LensForge", os.path.relpath(f, app_dir)).replace(os.sep, "/"))
+        setup = os.path.join(DIST, "LensForge_Setup.exe" if os.name == "nt" else "LensForge_Setup")
         PROG.set(100, "Terminé", "")
         with PROG.lock:
             PROG.status = "done"
@@ -252,7 +252,7 @@ def main():
     if CI:
         build({"python": sys.executable})
         sys.exit(0 if PROG.status == "done" else 1)
-    ui = UiApp("construire.html", "Construire Lumix Studio", size=(860, 620),
+    ui = UiApp("construire.html", "Construire LensForge", size=(860, 620),
                files={"/icon.png": os.path.join(ROOT, "assets", "icon.png"), "/ui.css": os.path.join(HERE, "ui.css")})
 
     def start(body):
@@ -282,7 +282,7 @@ def main():
 
     ui.api.update({
         "info": lambda b: {"version": app_version(), "pythons": find_pythons(), "root": ROOT,
-                           "existing": os.path.isfile(os.path.join(DIST, "LumixStudio_Setup.exe"))},
+                           "existing": os.path.isfile(os.path.join(DIST, "LensForge_Setup.exe"))},
         "start": start,
         "progress": lambda b: PROG.snapshot(int(b.get("log") or 0)),
         "cancel": cancel,

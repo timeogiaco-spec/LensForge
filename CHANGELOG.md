@@ -1,6 +1,14 @@
-# Nouveautés de Lumix Studio
+# Nouveautés de LensForge
+
+*LensForge s'appelait « Lumix Studio » jusqu'à la version 3.8.1.*
 
 Numéro de version : `X.Y.Z`. **Y** augmente à chaque ajout de fonctions, **Z** pour les petites corrections, **X** pour les grands changements.
+
+## 3.9.0 — 1er janvier 2027
+- **Lumix Studio devient LensForge**, avec son nouveau logo (icône du programme, barre latérale, installateur).
+- Nouvelle couleur d'accent orange, assortie au logo (les autres couleurs restent au choix dans Paramètres → Apparence).
+- **Mise à jour automatique depuis Lumix Studio** : l'installateur remplace l'ancienne version (fichiers, raccourcis, démarrage avec Windows) et LensForge reprend tous tes réglages, presets, LUT et appareils.
+- Tes photos déjà enregistrées dans « Images\Lumix Studio » restent au même endroit.
 
 ## 3.8.1 — 1er janvier 2027
 - **Correction** : choisir une marque en bas de la liste (Nikon, Fujifilm, Leica…) fermait la fenêtre au lieu d'ouvrir la liste des modèles.

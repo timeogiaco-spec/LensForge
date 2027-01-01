@@ -1,4 +1,4 @@
-// Lumix Studio - calcul des LUT (V-Log/V-Gamut -> Rec.709) et rendu WebGL.
+// LensForge - calcul des LUT (V-Log/V-Gamut -> Rec.709) et rendu WebGL.
 "use strict";
 
 const LutMath = (() => {
@@ -97,7 +97,7 @@ const LutMath = (() => {
   }
 
   function toCube(name, lut) {
-    const lines = [`TITLE "${name}"`, "# Lumix Studio - entree V-Log/V-Gamut, sortie Rec.709",
+    const lines = [`TITLE "${name}"`, "# LensForge - entree V-Log/V-Gamut, sortie Rec.709",
                    `LUT_3D_SIZE ${lut.n}`, "DOMAIN_MIN 0.0 0.0 0.0", "DOMAIN_MAX 1.0 1.0 1.0"];
     const d = lut.data;
     for (let i = 0; i < d.length; i += 3)

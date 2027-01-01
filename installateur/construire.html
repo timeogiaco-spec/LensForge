@@ -9,13 +9,13 @@
 <body>
 <header>
   <img src="/icon.png" alt="">
-  <div><div class="t">Lumix Studio</div><div class="s">Construction de l'installateur</div></div>
+  <div><div class="t">LensForge</div><div class="s">Construction de l'installateur</div></div>
 </header>
 
 <main>
   <section id="pWelcome" class="hidden">
     <span class="badge" id="wBadge">Version</span>
-    <h1>Fabriquer LumixStudio_Setup.exe</h1>
+    <h1>Fabriquer LensForge_Setup.exe</h1>
     <p class="muted">Crée l'installateur du logiciel (à double-cliquer, ou à publier sur GitHub) et une version portable. Rien n'est modifié sur ton PC : les outils sont installés dans le dossier « build ».</p>
     <div class="card" style="margin-top:16px">
       <div class="path" style="border:0;margin:0;padding:0"><span class="muted small" style="white-space:nowrap">Python utilisé</span>
@@ -88,7 +88,7 @@ const fmt = (s) => s == null ? "calcul…" : s < 60 ? Math.max(1, Math.round(s))
 
 async function init() {
   INFO = await call("info");
-  $("#wBadge").textContent = "Lumix Studio " + INFO.version;
+  $("#wBadge").textContent = "LensForge " + INFO.version;
   const sel = $("#wPy");
   sel.innerHTML = INFO.pythons.map((p) => `<option value="${p.path}">Python ${p.version}${p.recommended ? " (conseillé)" : ""} — ${p.path}</option>`).join("");
   const note = () => {
@@ -131,9 +131,9 @@ async function loop() {
 }
 function done(r) {
   show("pDone");
-  $("#dText").textContent = `Construit en ${fmt(r.seconds)}. Double-clique sur l'installateur pour installer Lumix Studio ${r.version}, ou publie-le dans les Releases GitHub.`;
+  $("#dText").textContent = `Construit en ${fmt(r.seconds)}. Double-clique sur l'installateur pour installer LensForge ${r.version}, ou publie-le dans les Releases GitHub.`;
   $("#dFile").textContent = r.setup + "  (" + r.setup_mb + " Mo)";
-  $("#dWarn").textContent = (r.warnings || []).join(" ") + " Une version sans installation est aussi prête : LumixStudio_portable.zip.";
+  $("#dWarn").textContent = (r.warnings || []).join(" ") + " Une version sans installation est aussi prête : LensForge_portable.zip.";
   buttons(["Installer maintenant", () => call("open", { path: r.setup, run: true })], ["Ouvrir le dossier", () => call("open", { path: r.dist })], ["Fermer", quit]);
 }
 async function failed(s) {
@@ -148,7 +148,7 @@ async function failed(s) {
     $("#eHint").textContent = /from versions: none/i.test(txt) ? "Impossible de télécharger les outils : vérifie ta connexion Internet. Si elle fonctionne, ta version de Python est sans doute trop récente : installe Python 3.12 et choisis-le dans la liste." :
       /No matching distribution|Could not find a version|requires Python/i.test(txt) ? "Un outil n'existe pas encore pour cette version de Python : installe Python 3.12 et choisis-le dans la liste." :
       /getaddrinfo|Failed to establish|ConnectionError|Temporary failure/i.test(txt) ? "Pas de connexion Internet : elle est nécessaire la première fois pour télécharger les outils." :
-      /PermissionError|Accès refusé|Access is denied/i.test(txt) ? "Un fichier est bloqué : ferme Lumix Studio et l'installateur s'ils sont ouverts, puis réessaie." : "";
+      /PermissionError|Accès refusé|Access is denied/i.test(txt) ? "Un fichier est bloqué : ferme LensForge et l'installateur s'ils sont ouverts, puis réessaie." : "";
   }
   $("#eLog").textContent = full.log.join("\n"); $("#eLog").scrollTop = 1e9;
   buttons(["Réessayer", init], null, ["Fermer", quit]);

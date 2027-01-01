@@ -1,4 +1,4 @@
-"""Lumix Studio - petite fenetre HTML pour l'installateur et l'outil de construction.
+"""LensForge - petite fenetre HTML pour l'installateur et l'outil de construction.
 
 Une page web locale (127.0.0.1, port au hasard) affichee :
   1. dans une vraie fenetre (pywebview / Edge WebView2) si disponible ;

@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""Lumix Studio - metadonnees et formats d'export (Python pur, sans bibliotheque externe).
+"""LensForge - metadonnees et formats d'export (Python pur, sans bibliotheque externe).
 
 - Reconstruit le bloc EXIF de l'original (appareil, objectif, reglages, date, GPS) en
-  mettant a jour : orientation, dimensions, logiciel ("Lumix Studio x.y"), date de modification.
+  mettant a jour : orientation, dimensions, logiciel ("LensForge x.y"), date de modification.
 - Insere ce bloc dans un JPEG, un PNG (chunk eXIf) ou un WebP (chunk EXIF).
 - Ecrit des PDF (image JPEG) et des TIFF (RGB non compresse).
 - HEIF : seulement si Pillow + pillow-heif sont installes (inclus dans le .exe).

@@ -1,7 +1,7 @@
-LUMIX STUDIO - pour Lumix S5 / S5D
-===================================
+LENSFORGE (anciennement Lumix Studio) - pour Lumix S5 / S5D
+=========================================================
 
-Lumix Studio tourne sur ton PC et s'ouvre dans ton navigateur (Chrome ou Edge).
+LensForge tourne sur ton PC et s'ouvre dans ton navigateur (Chrome ou Edge).
 Il sert a :
   - trouver ta camera en Wi-Fi et t'y connecter ;
   - voir ce que la camera accepte de regler a distance, et le modifier ;
@@ -19,7 +19,7 @@ Il sert a :
   - TimFocus : empiler une serie de photos prises a des mises au point
     differentes pour obtenir une image nette de l'avant a l'arriere (macro).
 
-Les photos copiees, retouchees ou empilees vont dans :  Images\Lumix Studio
+Les photos copiees, retouchees ou empilees vont dans :  Images\LensForge
 
 
 1. INSTALLER PYTHON (une seule fois)
@@ -27,20 +27,20 @@ Les photos copiees, retouchees ou empilees vont dans :  Images\Lumix Studio
 VS Code n'est pas Python : il faut installer Python a part.
   - Va sur https://www.python.org/downloads/ et installe la derniere version.
   - IMPORTANT : coche "Add python.exe to PATH" au debut de l'installation.
-Rien d'autre a installer : Lumix Studio n'utilise aucune bibliotheque externe.
+Rien d'autre a installer : LensForge n'utilise aucune bibliotheque externe.
 (Optionnel, pour exporter en HEIF :  py -m pip install pillow pillow-heif)
 
 
-1 bis. VRAI LOGICIEL A INSTALLER (LumixStudio_Setup.exe)
+1 bis. VRAI LOGICIEL A INSTALLER (LensForge_Setup.exe)
 -------------------------------------------------------
   - double-clique sur  Construire.pyw  (ou build_exe.bat) : une fenetre
     s'ouvre avec une barre de progression et le temps restant (2 a 5 min la
     premiere fois). A la fin : "Installer maintenant".
   - ou, sur GitHub, publie une version (tag v3.6...) : GitHub construit
-    LumixStudio_Setup.exe tout seul (voir README.md).
+    LensForge_Setup.exe tout seul (voir README.md).
 L'installateur : choix du dossier, raccourcis Bureau / menu Demarrer,
-lancement au demarrage du PC, puis "Ouvrir Lumix Studio". Desinstallation :
-Parametres Windows > Applications > Lumix Studio.
+lancement au demarrage du PC, puis "Ouvrir LensForge". Desinstallation :
+Parametres Windows > Applications > LensForge.
 
 
 2. ESSAYER SANS LA CAMERA
@@ -68,7 +68,7 @@ Accepte pour les reseaux prives, sinon le retour video n'arrivera pas.
 4. CE QU'IL FAUT SAVOIR
 -----------------------
 - Panasonic ne publie pas de documentation pour piloter la S5D par Wi-Fi.
-  Lumix Studio utilise les commandes de l'appli officielle, documentees par
+  LensForge utilise les commandes de l'appli officielle, documentees par
   des passionnes sur d'autres Lumix. Certains reglages (souvent la cadence
   ou la qualite video) peuvent ne pas etre modifiables a distance :
   "Tester la camera" te dit lesquels marchent.
@@ -103,7 +103,7 @@ Accepte pour les reseaux prives, sinon le retour video n'arrivera pas.
   luts\      tes LUT (.cube pour le montage, .vlt pour la camera)
   donnees\   tes presets et l'adresse de la camera
 
-Pour quitter Lumix Studio : ferme la fenetre noire.
+Pour quitter LensForge : ferme la fenetre noire.
 
 
 6. EN CAS DE SOUCI

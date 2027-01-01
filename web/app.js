@@ -1,4 +1,4 @@
-// Lumix Studio v2 - interface
+// LensForge v2 - interface
 "use strict";
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -87,7 +87,7 @@ async function refreshStatus() {
   try {
     STATUS = await api("/api/status");
   } catch (e) {
-    $("#connText").textContent = "Lumix Studio arrêté";
+    $("#connText").textContent = "LensForge arrêté";
     $("#chipConn").classList.remove("on");
     return;
   }
@@ -657,7 +657,7 @@ $("#btnCopy").onclick = async () => {
 // ---------------------------------------------------------------------------
 // Apparence
 // ---------------------------------------------------------------------------
-const ACCENTS = ["#e8b931", "#ff6b3d", "#ef4f7a", "#9b7bff", "#3d9bff", "#2fd1c5", "#4fd16b", "#d9dde2"];
+const ACCENTS = ["#ff7a0a", "#e8b931", "#ef4f7a", "#9b7bff", "#3d9bff", "#2fd1c5", "#4fd16b", "#d9dde2"];
 const darkMq = window.matchMedia ? matchMedia("(prefers-color-scheme: light)") : null;
 function applyLook() {
   const accent = store.get("accent", ACCENTS[0]);
@@ -715,7 +715,7 @@ $("#fontSize").oninput = (e) => { store.set("fs", +e.target.value); applyLook();
   if (!box) return;
   const show = (r) => {
     box.checked = !!r.on; box.disabled = !r.available;
-    note.textContent = !r.available ? "Disponible dans la version installée (LumixStudio_Setup.exe)." : r.error ? "Impossible : " + r.error : r.on ? "Lumix Studio s'ouvrira tout seul à l'ouverture de ta session Windows." : "";
+    note.textContent = !r.available ? "Disponible dans la version installée (LensForge_Setup.exe)." : r.error ? "Impossible : " + r.error : r.on ? "LensForge s'ouvrira tout seul à l'ouverture de ta session Windows." : "";
   };
   try { show(await api("/api/autostart", {})); } catch (e) { show({ available: false }); }
   box.onchange = async () => show(await api("/api/autostart", { on: box.checked }));
