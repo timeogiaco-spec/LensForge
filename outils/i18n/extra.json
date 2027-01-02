@@ -1524,5 +1524,1321 @@
 "— software libero e non ufficiale per controllare una Panasonic Lumix, gestire le foto e impilare la messa a fuoco.",
 "— programa libre y no oficial para controlar una Panasonic Lumix, gestionar tus fotos y apilar enfoques.",
 "— programa livre e não oficial para controlar uma Panasonic Lumix, gerir as tuas fotos e empilhar focagens."
+],
+"Le direct USB n'est pas disponible dans cette fenêtre.": [
+"USB live view isn't available in this window.",
+"Das USB-Live-Bild ist in diesem Fenster nicht verfügbar.",
+"Il live view USB non è disponibile in questa finestra.",
+"La vista en directo por USB no está disponible en esta ventana.",
+"A visualização em direto por USB não está disponível nesta janela."
+],
+"Accès à la caméra refusé : autorise LensForge à utiliser les caméras (Paramètres Windows → Confidentialité → Caméra).": [
+"Camera access denied: allow LensForge to use cameras (Windows Settings → Privacy → Camera).",
+"Kamerazugriff verweigert: Erlaube LensForge die Nutzung von Kameras (Windows-Einstellungen → Datenschutz → Kamera).",
+"Accesso alla fotocamera negato: consenti a LensForge di usare le fotocamere (Impostazioni di Windows → Privacy → Fotocamera).",
+"Acceso a la cámara denegado: permite que LensForge use las cámaras (Configuración de Windows → Privacidad → Cámara).",
+"Acesso à câmara recusado: permite que o LensForge use as câmaras (Definições do Windows → Privacidade → Câmara)."
+],
+"Aucun appareil vidéo trouvé : branche l'appareil en mode webcam USB, ou la carte de capture HDMI.": [
+"No video device found: plug the camera in USB webcam mode, or the HDMI capture card.",
+"Kein Videogerät gefunden: Schließe die Kamera im USB-Webcam-Modus oder die HDMI-Capture-Karte an.",
+"Nessun dispositivo video trovato: collega la fotocamera in modalità webcam USB, o la scheda di acquisizione HDMI.",
+"No se ha encontrado ningún dispositivo de vídeo: conecta la cámara en modo webcam USB, o la capturadora HDMI.",
+"Nenhum dispositivo de vídeo encontrado: liga a câmara em modo webcam USB, ou a placa de captura HDMI."
+],
+"Plein écran refusé par la fenêtre.": [
+"Full screen refused by the window.",
+"Vollbild vom Fenster abgelehnt.",
+"Schermo intero rifiutato dalla finestra.",
+"La ventana ha rechazado la pantalla completa.",
+"Ecrã inteiro recusado pela janela."
+],
+"Base": [
+"Basics",
+"Grundlagen",
+"Base",
+"Básico",
+"Base"
+],
+"Point pivot du contraste": [
+"Contrast pivot",
+"Kontrast-Drehpunkt",
+"Punto di rotazione del contrasto",
+"Punto de pivote del contraste",
+"Ponto de pivô do contraste"
+],
+"Tons": [
+"Tones",
+"Töne",
+"Toni",
+"Tonos",
+"Tons"
+],
+"Roues de couleur": [
+"Colour wheels",
+"Farbräder",
+"Ruote colore",
+"Ruedas de color",
+"Rodas de cor"
+],
+"Ombres : teinte": [
+"Shadows: hue",
+"Tiefen: Farbton",
+"Ombre: tonalità",
+"Sombras: tono",
+"Sombras: matiz"
+],
+"Ombres : force": [
+"Shadows: strength",
+"Tiefen: Stärke",
+"Ombre: intensità",
+"Sombras: intensidad",
+"Sombras: intensidade"
+],
+"Ombres : luminosité": [
+"Shadows: brightness",
+"Tiefen: Helligkeit",
+"Ombre: luminosità",
+"Sombras: brillo",
+"Sombras: brilho"
+],
+"Tons moyens : teinte": [
+"Midtones: hue",
+"Mitteltöne: Farbton",
+"Toni medi: tonalità",
+"Medios tonos: tono",
+"Tons médios: matiz"
+],
+"Tons moyens : force": [
+"Midtones: strength",
+"Mitteltöne: Stärke",
+"Toni medi: intensità",
+"Medios tonos: intensidad",
+"Tons médios: intensidade"
+],
+"Tons moyens : luminosité": [
+"Midtones: brightness",
+"Mitteltöne: Helligkeit",
+"Toni medi: luminosità",
+"Medios tonos: brillo",
+"Tons médios: brilho"
+],
+"Hautes lumières : teinte": [
+"Highlights: hue",
+"Lichter: Farbton",
+"Alte luci: tonalità",
+"Altas luces: tono",
+"Altas luzes: matiz"
+],
+"Hautes lumières : force": [
+"Highlights: strength",
+"Lichter: Stärke",
+"Alte luci: intensità",
+"Altas luces: intensidad",
+"Altas luzes: intensidade"
+],
+"Hautes lumières : luminosité": [
+"Highlights: brightness",
+"Lichter: Helligkeit",
+"Alte luci: luminosità",
+"Altas luces: brillo",
+"Altas luzes: brilho"
+],
+"Couleurs par teinte": [
+"Colours by hue",
+"Farben nach Farbton",
+"Colori per tonalità",
+"Colores por tono",
+"Cores por matiz"
+],
+"Virage partiel": [
+"Split toning",
+"Teiltonung",
+"Viraggio parziale",
+"Virado parcial",
+"Viragem parcial"
+],
+"Équilibre": [
+"Balance",
+"Balance",
+"Bilanciamento",
+"Equilibrio",
+"Equilíbrio"
+],
+"Looks rapides": [
+"Quick looks",
+"Schnelle Looks",
+"Look rapidi",
+"Looks rápidos",
+"Looks rápidos"
+],
+"Mélangeur de canaux": [
+"Channel mixer",
+"Kanalmixer",
+"Miscelatore di canali",
+"Mezclador de canales",
+"Misturador de canais"
+],
+"Rouge ← rouge": [
+"Red ← red",
+"Rot ← Rot",
+"Rosso ← rosso",
+"Rojo ← rojo",
+"Vermelho ← vermelho"
+],
+"Rouge ← vert": [
+"Red ← green",
+"Rot ← Grün",
+"Rosso ← verde",
+"Rojo ← verde",
+"Vermelho ← verde"
+],
+"Rouge ← bleu": [
+"Red ← blue",
+"Rot ← Blau",
+"Rosso ← blu",
+"Rojo ← azul",
+"Vermelho ← azul"
+],
+"Vert ← rouge": [
+"Green ← red",
+"Grün ← Rot",
+"Verde ← rosso",
+"Verde ← rojo",
+"Verde ← vermelho"
+],
+"Vert ← vert": [
+"Green ← green",
+"Grün ← Grün",
+"Verde ← verde",
+"Verde ← verde",
+"Verde ← verde"
+],
+"Vert ← bleu": [
+"Green ← blue",
+"Grün ← Blau",
+"Verde ← blu",
+"Verde ← azul",
+"Verde ← azul"
+],
+"Bleu ← rouge": [
+"Blue ← red",
+"Blau ← Rot",
+"Blu ← rosso",
+"Azul ← rojo",
+"Azul ← vermelho"
+],
+"Bleu ← vert": [
+"Blue ← green",
+"Blau ← Grün",
+"Blu ← verde",
+"Azul ← verde",
+"Azul ← verde"
+],
+"Bleu ← bleu": [
+"Blue ← blue",
+"Blau ← Blau",
+"Blu ← blu",
+"Azul ← azul",
+"Azul ← azul"
+],
+"Intensité": [
+"Strength",
+"Intensität",
+"Intensità",
+"Intensidad",
+"Intensidade"
+],
+"Intensité du look": [
+"Look strength",
+"Intensität des Looks",
+"Intensità del look",
+"Intensidad del look",
+"Intensidade do look"
+],
+"Global": [
+"Master",
+"Gesamt",
+"Globale",
+"Global",
+"Global"
+],
+"Pour des photos ou une vidéo déjà « normales ». Le .vlt n'est utile que pour une caméra Lumix en V-Log.": [
+"For photos or video that are already “normal”. The .vlt is only useful for a Lumix camera in V-Log.",
+"Für Fotos oder Videos, die bereits „normal“ sind. Die .vlt ist nur für eine Lumix-Kamera in V-Log nützlich.",
+"Per foto o video già «normali». Il .vlt serve solo per una fotocamera Lumix in V-Log.",
+"Para fotos o vídeos ya «normales». El .vlt solo sirve para una cámara Lumix en V-Log.",
+"Para fotos ou vídeos já «normais». O .vlt só serve para uma câmara Lumix em V-Log."
+],
+"Pour la vidéo de cette marque en montage (.cube). Le .vlt, lui, ne sert que sur une Lumix en V-Log. Ouvre une image de ton appareil pour régler le look.": [
+"For this brand's video in editing (.cube). The .vlt only works on a Lumix in V-Log. Open an image from your camera to adjust the look.",
+"Für Videos dieser Marke im Schnitt (.cube). Die .vlt funktioniert nur an einer Lumix in V-Log. Öffne ein Bild deiner Kamera, um den Look einzustellen.",
+"Per i video di questa marca in montaggio (.cube). Il .vlt funziona solo su una Lumix in V-Log. Apri un'immagine della tua fotocamera per regolare il look.",
+"Para el vídeo de esta marca en edición (.cube). El .vlt solo sirve en una Lumix en V-Log. Abre una imagen de tu cámara para ajustar el look.",
+"Para o vídeo desta marca na edição (.cube). O .vlt só serve numa Lumix em V-Log. Abre uma imagem da tua câmara para ajustar o look."
+],
+"Direct par USB ou HDMI (Contrôle → Source)": [
+"Live view over USB or HDMI (Control → Source)",
+"Live-Bild über USB oder HDMI (Steuerung → Quelle)",
+"Live view via USB o HDMI (Controllo → Sorgente)",
+"Vista en directo por USB o HDMI (Control → Fuente)",
+"Visualização em direto por USB ou HDMI (Controlo → Fonte)"
+],
+"Direct par USB (webcam, sans logiciel)": [
+"Live view over USB (webcam, no software)",
+"Live-Bild über USB (Webcam, ohne Software)",
+"Live view via USB (webcam, senza software)",
+"Vista en directo por USB (webcam, sin programa)",
+"Visualização em direto por USB (webcam, sem programa)"
+],
+"Direct par USB avec « {0} »": [
+"Live view over USB with “{0}”",
+"Live-Bild über USB mit „{0}“",
+"Live view via USB con «{0}»",
+"Vista en directo por USB con «{0}»",
+"Visualização em direto por USB com «{0}»"
+],
+"Direct par USB (webcam)": [
+"Live view over USB (webcam)",
+"Live-Bild über USB (Webcam)",
+"Live view via USB (webcam)",
+"Vista en directo por USB (webcam)",
+"Visualização em direto por USB (webcam)"
+],
+"Direct par HDMI avec une carte de capture": [
+"Live view over HDMI with a capture card",
+"Live-Bild über HDMI mit einer Capture-Karte",
+"Live view via HDMI con una scheda di acquisizione",
+"Vista en directo por HDMI con una capturadora",
+"Visualização em direto por HDMI com uma placa de captura"
+],
+"Avec logiciel": [
+"With software",
+"Mit Software",
+"Con software",
+"Con programa",
+"Com programa"
+],
+"Couleur du peaking": [
+"Peaking colour",
+"Peaking-Farbe",
+"Colore del peaking",
+"Color del peaking",
+"Cor do peaking"
+],
+"Quand une carte SD est branchée, LensForge propose d'importer les photos jamais importées": [
+"When an SD card is plugged in, LensForge offers to import the photos never imported before",
+"Wenn eine SD-Karte eingesteckt wird, bietet LensForge an, noch nie importierte Fotos zu importieren",
+"Quando inserisci una scheda SD, LensForge propone di importare le foto mai importate",
+"Cuando se conecta una tarjeta SD, LensForge propone importar las fotos nunca importadas",
+"Quando um cartão SD é ligado, o LensForge propõe importar as fotos nunca importadas"
+],
+"Fusionner des photos prises à des expositions différentes": [
+"Merge photos taken at different exposures",
+"Fotos mit unterschiedlicher Belichtung zusammenführen",
+"Unisci foto scattate con esposizioni diverse",
+"Fusionar fotos tomadas con exposiciones diferentes",
+"Fundir fotos tiradas com exposições diferentes"
+],
+"Assembler des photos qui se recouvrent": [
+"Stitch overlapping photos",
+"Überlappende Fotos zusammensetzen",
+"Unisci foto che si sovrappongono",
+"Unir fotos que se solapan",
+"Juntar fotos que se sobrepõem"
+],
+"Faire une vidéo avec les photos": [
+"Make a video from the photos",
+"Ein Video aus den Fotos machen",
+"Fai un video con le foto",
+"Hacer un vídeo con las fotos",
+"Fazer um vídeo com as fotos"
+],
+"Appliquer une LUT ou des réglages à toutes les photos": [
+"Apply a LUT or adjustments to all photos",
+"Eine LUT oder Einstellungen auf alle Fotos anwenden",
+"Applica una LUT o delle regolazioni a tutte le foto",
+"Aplicar una LUT o ajustes a todas las fotos",
+"Aplicar uma LUT ou ajustes a todas as fotos"
+],
+"Panasonic V-Log (V-Gamut)": [
+"Panasonic V-Log (V-Gamut)",
+"Panasonic V-Log (V-Gamut)",
+"Panasonic V-Log (V-Gamut)",
+"Panasonic V-Log (V-Gamut)",
+"Panasonic V-Log (V-Gamut)"
+],
+"Sony S-Log3 (S-Gamut3.Cine)": [
+"Sony S-Log3 (S-Gamut3.Cine)",
+"Sony S-Log3 (S-Gamut3.Cine)",
+"Sony S-Log3 (S-Gamut3.Cine)",
+"Sony S-Log3 (S-Gamut3.Cine)",
+"Sony S-Log3 (S-Gamut3.Cine)"
+],
+"Canon Canon Log 3 (Cinema Gamut)": [
+"Canon Canon Log 3 (Cinema Gamut)",
+"Canon Canon Log 3 (Cinema Gamut)",
+"Canon Canon Log 3 (Cinema Gamut)",
+"Canon Canon Log 3 (Cinema Gamut)",
+"Canon Canon Log 3 (Cinema Gamut)"
+],
+"Nikon N-Log (Rec.2020)": [
+"Nikon N-Log (Rec.2020)",
+"Nikon N-Log (Rec.2020)",
+"Nikon N-Log (Rec.2020)",
+"Nikon N-Log (Rec.2020)",
+"Nikon N-Log (Rec.2020)"
+],
+"Fujifilm F-Log2 (F-Gamut)": [
+"Fujifilm F-Log2 (F-Gamut)",
+"Fujifilm F-Log2 (F-Gamut)",
+"Fujifilm F-Log2 (F-Gamut)",
+"Fujifilm F-Log2 (F-Gamut)",
+"Fujifilm F-Log2 (F-Gamut)"
+],
+"Fujifilm F-Log (F-Gamut)": [
+"Fujifilm F-Log (F-Gamut)",
+"Fujifilm F-Log (F-Gamut)",
+"Fujifilm F-Log (F-Gamut)",
+"Fujifilm F-Log (F-Gamut)",
+"Fujifilm F-Log (F-Gamut)"
+],
+"Image normale (Rec.709, photos, vidéo standard)": [
+"Normal image (Rec.709, photos, standard video)",
+"Normales Bild (Rec.709, Fotos, Standardvideo)",
+"Immagine normale (Rec.709, foto, video standard)",
+"Imagen normal (Rec.709, fotos, vídeo estándar)",
+"Imagem normal (Rec.709, fotos, vídeo padrão)"
+],
+"Vintage doux": [
+"Soft vintage",
+"Sanftes Vintage",
+"Vintage morbido",
+"Vintage suave",
+"Vintage suave"
+],
+"Nuit bleue": [
+"Blue night",
+"Blaue Nacht",
+"Notte blu",
+"Noche azul",
+"Noite azul"
+],
+"Nature vive": [
+"Vivid nature",
+"Lebendige Natur",
+"Natura vivace",
+"Naturaleza viva",
+"Natureza viva"
+],
+"Impossible.": [
+"Not possible.",
+"Nicht möglich.",
+"Impossibile.",
+"No es posible.",
+"Impossível."
+],
+"Lecture de la carte de la caméra…": [
+"Reading the camera card…",
+"Karte der Kamera wird gelesen…",
+"Lettura della scheda della fotocamera…",
+"Leyendo la tarjeta de la cámara…",
+"A ler o cartão da câmara…"
+],
+"Photos prises : importe-les depuis Photos → Caméra (Wi-Fi).": [
+"Photos taken: import them from Photos → Camera (Wi-Fi).",
+"Fotos aufgenommen: Importiere sie über Fotos → Kamera (WLAN).",
+"Foto scattate: importale da Foto → Fotocamera (Wi-Fi).",
+"Fotos tomadas: impórtalas desde Fotos → Cámara (Wi-Fi).",
+"Fotos tiradas: importa-as em Fotos → Câmara (Wi-Fi)."
+],
+"Jusqu'à ce que tu cliques sur Arrêter.": [
+"Until you click Stop.",
+"Bis du auf Stoppen klickst.",
+"Finché non clicchi su Ferma.",
+"Hasta que hagas clic en Detener.",
+"Até clicares em Parar."
+],
+"Intervallomètre terminé": [
+"Intervalometer finished",
+"Intervallaufnahme beendet",
+"Intervallometro terminato",
+"Intervalómetro terminado",
+"Intervalómetro concluído"
+],
+"Chargement des images…": [
+"Loading images…",
+"Bilder werden geladen…",
+"Caricamento delle immagini…",
+"Cargando imágenes…",
+"A carregar imagens…"
+],
+"Certains raccords sont incertains : vérifie le résultat (les photos doivent bien se recouvrir).": [
+"Some joins are uncertain: check the result (the photos must overlap well).",
+"Einige Übergänge sind unsicher: Prüfe das Ergebnis (die Fotos müssen sich gut überlappen).",
+"Alcune giunzioni sono incerte: controlla il risultato (le foto devono sovrapporsi bene).",
+"Algunas uniones son dudosas: comprueba el resultado (las fotos deben solaparse bien).",
+"Algumas junções são incertas: verifica o resultado (as fotos têm de se sobrepor bem)."
+],
+"Sélectionne au moins 2 photos prises à des expositions différentes (bracketing).": [
+"Select at least 2 photos taken at different exposures (bracketing).",
+"Wähle mindestens 2 Fotos mit unterschiedlicher Belichtung aus (Belichtungsreihe).",
+"Seleziona almeno 2 foto scattate con esposizioni diverse (bracketing).",
+"Selecciona al menos 2 fotos tomadas con exposiciones diferentes (horquillado).",
+"Seleciona pelo menos 2 fotos tiradas com exposições diferentes (bracketing)."
+],
+"Fusion HDR": [
+"HDR merge",
+"HDR-Zusammenführung",
+"Fusione HDR",
+"Fusión HDR",
+"Fusão HDR"
+],
+"Originale (jusqu'à 6000 px)": [
+"Original (up to 6000 px)",
+"Original (bis 6000 px)",
+"Originale (fino a 6000 px)",
+"Original (hasta 6000 px)",
+"Original (até 6000 px)"
+],
+"Tons moyens": [
+"Midtones",
+"Mitteltöne",
+"Toni medi",
+"Medios tonos",
+"Tons médios"
+],
+"Recaler les photos": [
+"Align the photos",
+"Fotos ausrichten",
+"Allinea le foto",
+"Alinear las fotos",
+"Alinhar as fotos"
+],
+"Fusionner": [
+"Merge",
+"Zusammenführen",
+"Unisci",
+"Fusionar",
+"Fundir"
+],
+"Sélectionne au moins 2 photos qui se recouvrent (environ un tiers).": [
+"Select at least 2 overlapping photos (about a third).",
+"Wähle mindestens 2 Fotos aus, die sich überlappen (etwa ein Drittel).",
+"Seleziona almeno 2 foto che si sovrappongono (circa un terzo).",
+"Selecciona al menos 2 fotos que se solapen (aproximadamente un tercio).",
+"Seleciona pelo menos 2 fotos que se sobreponham (cerca de um terço)."
+],
+"Panorama": [
+"Panorama",
+"Panorama",
+"Panorama",
+"Panorámica",
+"Panorama"
+],
+"Sens": [
+"Direction",
+"Richtung",
+"Direzione",
+"Dirección",
+"Sentido"
+],
+"Recadrer les bords vides": [
+"Crop empty edges",
+"Leere Ränder zuschneiden",
+"Ritaglia i bordi vuoti",
+"Recortar los bordes vacíos",
+"Recortar as margens vazias"
+],
+"Assembler": [
+"Stitch",
+"Zusammensetzen",
+"Unisci",
+"Unir",
+"Juntar"
+],
+"Sélectionne les photos de la série (au moins 2).": [
+"Select the photos of the series (at least 2).",
+"Wähle die Fotos der Serie aus (mindestens 2).",
+"Seleziona le foto della serie (almeno 2).",
+"Selecciona las fotos de la serie (al menos 2).",
+"Seleciona as fotos da série (pelo menos 2)."
+],
+"Time-lapse": [
+"Time-lapse",
+"Zeitraffer",
+"Time-lapse",
+"Time-lapse",
+"Time-lapse"
+],
+"Fait une vidéo avec les photos sélectionnées, dans l'ordre de la galerie.": [
+"Makes a video from the selected photos, in gallery order.",
+"Erstellt ein Video aus den ausgewählten Fotos in der Reihenfolge der Galerie.",
+"Crea un video con le foto selezionate, nell'ordine della galleria.",
+"Hace un vídeo con las fotos seleccionadas, en el orden de la galería.",
+"Faz um vídeo com as fotos selecionadas, pela ordem da galeria."
+],
+"Images par seconde": [
+"Frames per second",
+"Bilder pro Sekunde",
+"Fotogrammi al secondo",
+"Fotogramas por segundo",
+"Imagens por segundo"
+],
+"Fondu entre les images": [
+"Cross-fade between frames",
+"Überblendung zwischen den Bildern",
+"Dissolvenza tra le immagini",
+"Fundido entre las imágenes",
+"Transição suave entre imagens"
+],
+"Créer la vidéo": [
+"Create the video",
+"Video erstellen",
+"Crea il video",
+"Crear el vídeo",
+"Criar o vídeo"
+],
+"Ce format vidéo n'est pas disponible ici : choisis WebM.": [
+"This video format isn't available here: choose WebM.",
+"Dieses Videoformat ist hier nicht verfügbar: Wähle WebM.",
+"Questo formato video non è disponibile qui: scegli WebM.",
+"Este formato de vídeo no está disponible aquí: elige WebM.",
+"Este formato de vídeo não está disponível aqui: escolhe WebM."
+],
+"Vidéo prête, mais pas enregistrée (annulé).": [
+"Video ready, but not saved (cancelled).",
+"Video fertig, aber nicht gespeichert (abgebrochen).",
+"Video pronto, ma non salvato (annullato).",
+"Vídeo listo, pero no guardado (cancelado).",
+"Vídeo pronto, mas não guardado (cancelado)."
+],
+"Retouche par lot": [
+"Batch editing",
+"Stapelbearbeitung",
+"Ritocco in serie",
+"Retoque por lotes",
+"Retoque em lote"
+],
+"Applique le même look à toutes les photos sélectionnées, puis les enregistre dans un dossier (les originaux ne sont pas modifiés).": [
+"Applies the same look to all selected photos, then saves them in a folder (the originals aren't changed).",
+"Wendet denselben Look auf alle ausgewählten Fotos an und speichert sie in einem Ordner (die Originale bleiben unverändert).",
+"Applica lo stesso look a tutte le foto selezionate, poi le salva in una cartella (gli originali non vengono modificati).",
+"Aplica el mismo look a todas las fotos seleccionadas y las guarda en una carpeta (los originales no se modifican).",
+"Aplica o mesmo look a todas as fotos selecionadas e guarda-as numa pasta (os originais não são alterados)."
+],
+"Suffixe du nom": [
+"Name suffix",
+"Namenszusatz",
+"Suffisso del nome",
+"Sufijo del nombre",
+"Sufixo do nome"
+],
+"Les LUT « V-Log » donnent un rendu délavé sur des photos normales : utilise plutôt une LUT faite pour des photos.": [
+"“V-Log” LUTs look washed out on normal photos: use a LUT made for photos instead.",
+"„V-Log“-LUTs wirken auf normalen Fotos verwaschen: Verwende lieber eine LUT für Fotos.",
+"Le LUT «V-Log» danno un risultato slavato su foto normali: usa piuttosto una LUT fatta per le foto.",
+"Las LUT «V-Log» dan un aspecto lavado en fotos normales: usa mejor una LUT hecha para fotos.",
+"As LUT «V-Log» dão um aspeto desbotado em fotos normais: usa antes uma LUT feita para fotos."
+],
+"Lancer": [
+"Start",
+"Starten",
+"Avvia",
+"Iniciar",
+"Iniciar"
+],
+"Carte SD détectée": [
+"SD card detected",
+"SD-Karte erkannt",
+"Scheda SD rilevata",
+"Tarjeta SD detectada",
+"Cartão SD detetado"
+],
+"Importer": [
+"Import",
+"Importieren",
+"Importa",
+"Importar",
+"Importar"
+],
+"Une séquence est déjà en cours.": [
+"A sequence is already running.",
+"Eine Sequenz läuft bereits.",
+"Una sequenza è già in corso.",
+"Ya hay una secuencia en curso.",
+"Já há uma sequência em curso."
+],
+"Photo {0} / {1}…": [
+"Photo {0} / {1}…",
+"Foto {0} / {1}…",
+"Foto {0} / {1}…",
+"Foto {0} / {1}…",
+"Foto {0} / {1}…"
+],
+"Mise au point…": [
+"Focusing…",
+"Fokussierung…",
+"Messa a fuoco…",
+"Enfocando…",
+"A focar…"
+],
+"Série terminée.": [
+"Series finished.",
+"Serie beendet.",
+"Serie terminata.",
+"Serie terminada.",
+"Série concluída."
+],
+"Série arrêtée.": [
+"Series stopped.",
+"Serie gestoppt.",
+"Serie interrotta.",
+"Serie detenida.",
+"Série parada."
+],
+"Photo {0}…": [
+"Photo {0}…",
+"Foto {0}…",
+"Foto {0}…",
+"Foto {0}…",
+"Foto {0}…"
+],
+"Intervallomètre terminé.": [
+"Intervalometer finished.",
+"Intervallaufnahme beendet.",
+"Intervallometro terminato.",
+"Intervalómetro terminado.",
+"Intervalómetro concluído."
+],
+"Intervallomètre arrêté.": [
+"Intervalometer stopped.",
+"Intervallaufnahme gestoppt.",
+"Intervallometro interrotto.",
+"Intervalómetro detenido.",
+"Intervalómetro parado."
+],
+"Source": [
+"Source",
+"Quelle",
+"Sorgente",
+"Fuente",
+"Fonte"
+],
+"Wi-Fi de la Lumix": [
+"Lumix Wi-Fi",
+"WLAN der Lumix",
+"Wi-Fi della Lumix",
+"Wi-Fi de la Lumix",
+"Wi-Fi da Lumix"
+],
+"USB ou carte de capture HDMI": [
+"USB or HDMI capture card",
+"USB oder HDMI-Capture-Karte",
+"USB o scheda di acquisizione HDMI",
+"USB o capturadora HDMI",
+"USB ou placa de captura HDMI"
+],
+"Appareil vidéo": [
+"Video device",
+"Videogerät",
+"Dispositivo video",
+"Dispositivo de vídeo",
+"Dispositivo de vídeo"
+],
+"Choisi par Windows": [
+"Chosen by Windows",
+"Von Windows gewählt",
+"Scelto da Windows",
+"Elegido por Windows",
+"Escolhido pelo Windows"
+],
+"Actualiser la liste": [
+"Refresh the list",
+"Liste aktualisieren",
+"Aggiorna l'elenco",
+"Actualizar la lista",
+"Atualizar a lista"
+],
+"Qualité demandée": [
+"Requested quality",
+"Gewünschte Qualität",
+"Qualità richiesta",
+"Calidad solicitada",
+"Qualidade pedida"
+],
+"Maximum (jusqu'à 4K)": [
+"Maximum (up to 4K)",
+"Maximum (bis 4K)",
+"Massima (fino a 4K)",
+"Máximo (hasta 4K)",
+"Máximo (até 4K)"
+],
+"Full HD 1920 × 1080": [
+"Full HD 1920 × 1080",
+"Full HD 1920 × 1080",
+"Full HD 1920 × 1080",
+"Full HD 1920 × 1080",
+"Full HD 1920 × 1080"
+],
+"HD 1280 × 720 (plus léger)": [
+"HD 1280 × 720 (lighter)",
+"HD 1280 × 720 (leichter)",
+"HD 1280 × 720 (più leggero)",
+"HD 1280 × 720 (más ligero)",
+"HD 1280 × 720 (mais leve)"
+],
+"Marche avec tous les appareils : en mode webcam USB, ou par leur sortie HDMI avec une carte de capture. Délai très faible.": [
+"Works with every camera: in USB webcam mode, or through its HDMI output with a capture card. Very low delay.",
+"Funktioniert mit allen Kameras: im USB-Webcam-Modus oder über ihren HDMI-Ausgang mit einer Capture-Karte. Sehr geringe Verzögerung.",
+"Funziona con tutte le fotocamere: in modalità webcam USB, o dalla loro uscita HDMI con una scheda di acquisizione. Ritardo minimo.",
+"Funciona con todas las cámaras: en modo webcam USB, o por su salida HDMI con una capturadora. Retardo muy bajo.",
+"Funciona com todas as câmaras: em modo webcam USB, ou pela saída HDMI com uma placa de captura. Atraso muito baixo."
+],
+"Focus peaking": [
+"Focus peaking",
+"Fokus-Peaking",
+"Focus peaking",
+"Focus peaking",
+"Focus peaking"
+],
+"Sensibilité du peaking": [
+"Peaking sensitivity",
+"Peaking-Empfindlichkeit",
+"Sensibilità del peaking",
+"Sensibilidad del peaking",
+"Sensibilidade do peaking"
+],
+"Fausses couleurs": [
+"False colour",
+"Falschfarben",
+"Falsi colori",
+"Falso color",
+"Falsas cores"
+],
+"bouché": [
+"crushed",
+"abgesoffen",
+"chiuso",
+"empastado",
+"tapado"
+],
+"sombre": [
+"dark",
+"dunkel",
+"scuro",
+"oscuro",
+"escuro"
+],
+"gris 18 %": [
+"18% grey",
+"18 % Grau",
+"grigio 18 %",
+"gris 18 %",
+"cinzento 18 %"
+],
+"peau": [
+"skin",
+"Haut",
+"pelle",
+"piel",
+"pele"
+],
+"très clair": [
+"very bright",
+"sehr hell",
+"molto chiaro",
+"muy claro",
+"muito claro"
+],
+"brûlé": [
+"clipped",
+"ausgebrannt",
+"bruciato",
+"quemado",
+"queimado"
+],
+"Guides de cadrage": [
+"Framing guides",
+"Bildrahmen-Hilfslinien",
+"Guide di inquadratura",
+"Guías de encuadre",
+"Guias de enquadramento"
+],
+"Cinéma 2.39:1": [
+"Cinema 2.39:1",
+"Kino 2.39:1",
+"Cinema 2.39:1",
+"Cine 2.39:1",
+"Cinema 2.39:1"
+],
+"Cinéma 1.85:1": [
+"Cinema 1.85:1",
+"Kino 1.85:1",
+"Cinema 1.85:1",
+"Cine 1.85:1",
+"Cinema 1.85:1"
+],
+"Carré 1:1": [
+"Square 1:1",
+"Quadrat 1:1",
+"Quadrato 1:1",
+"Cuadrado 1:1",
+"Quadrado 1:1"
+],
+"Portrait 4:5": [
+"Portrait 4:5",
+"Hochformat 4:5",
+"Verticale 4:5",
+"Vertical 4:5",
+"Retrato 4:5"
+],
+"Vertical 9:16": [
+"Vertical 9:16",
+"Vertikal 9:16",
+"Verticale 9:16",
+"Vertical 9:16",
+"Vertical 9:16"
+],
+"Zone de sécurité (90 %)": [
+"Safe area (90%)",
+"Sicherheitsbereich (90 %)",
+"Area di sicurezza (90 %)",
+"Zona de seguridad (90 %)",
+"Zona de segurança (90 %)"
+],
+"⛶ Plein écran": [
+"⛶ Full screen",
+"⛶ Vollbild",
+"⛶ Schermo intero",
+"⛶ Pantalla completa",
+"⛶ Ecrã inteiro"
+],
+"Intervallomètre": [
+"Intervalometer",
+"Intervallaufnahme",
+"Intervallometro",
+"Intervalómetro",
+"Intervalómetro"
+],
+"Une photo toutes les": [
+"One photo every",
+"Ein Foto alle",
+"Una foto ogni",
+"Una foto cada",
+"Uma foto a cada"
+],
+"Nombre de photos (0 = jusqu'à l'arrêt)": [
+"Number of photos (0 = until stopped)",
+"Anzahl der Fotos (0 = bis zum Stoppen)",
+"Numero di foto (0 = fino all'arresto)",
+"Número de fotos (0 = hasta detener)",
+"Número de fotos (0 = até parar)"
+],
+"Image d'entrée (profil de l'appareil)": [
+"Input image (camera profile)",
+"Eingangsbild (Kameraprofil)",
+"Immagine in ingresso (profilo della fotocamera)",
+"Imagen de entrada (perfil de la cámara)",
+"Imagem de entrada (perfil da câmara)"
+],
+"Import automatique de la carte": [
+"Automatic card import",
+"Automatischer Kartenimport",
+"Importazione automatica della scheda",
+"Importación automática de la tarjeta",
+"Importação automática do cartão"
+],
+"📷 Prendre la série avec la caméra (Wi-Fi)": [
+"📷 Shoot the series with the camera (Wi-Fi)",
+"📷 Serie mit der Kamera aufnehmen (WLAN)",
+"📷 Scatta la serie con la fotocamera (Wi-Fi)",
+"📷 Tomar la serie con la cámara (Wi-Fi)",
+"📷 Tirar a série com a câmara (Wi-Fi)"
+],
+"Lumix connectée": [
+"connected Lumix",
+"verbundene Lumix",
+"Lumix connessa",
+"Lumix conectada",
+"Lumix ligada"
+],
+"Fais la mise au point sur le plan le plus <b>proche</b> (en MF de préférence), sur trépied. LensForge prend une photo, avance la mise au point d'un cran, reprend une photo… puis importe la série ici. Astuce : le bracketing de mise au point intégré à la caméra (menu Photo) est encore plus précis.": [
+"Focus on the <b>nearest</b> plane (preferably in MF), on a tripod. LensForge takes a photo, moves the focus one step, takes another photo… then imports the series here. Tip: the camera's built-in focus bracketing (Photo menu) is even more precise.",
+"Stelle auf die <b>nächste</b> Ebene scharf (am besten in MF), auf einem Stativ. LensForge nimmt ein Foto auf, verschiebt den Fokus um einen Schritt, nimmt ein weiteres Foto auf… und importiert die Serie dann hier. Tipp: Die in die Kamera integrierte Fokusreihe (Foto-Menü) ist noch genauer.",
+"Metti a fuoco il piano più <b>vicino</b> (preferibilmente in MF), su treppiede. LensForge scatta una foto, sposta la messa a fuoco di un passo, scatta un'altra foto… poi importa qui la serie. Consiglio: il bracketing di messa a fuoco integrato nella fotocamera (menu Foto) è ancora più preciso.",
+"Enfoca el plano más <b>cercano</b> (mejor en MF), sobre trípode. LensForge toma una foto, avanza el enfoque un paso, toma otra foto… y luego importa aquí la serie. Consejo: el horquillado de enfoque integrado en la cámara (menú Foto) es aún más preciso.",
+"Foca o plano mais <b>próximo</b> (de preferência em MF), num tripé. O LensForge tira uma foto, avança a focagem um passo, tira outra foto… e depois importa a série aqui. Dica: o bracketing de focagem integrado na câmara (menu Foto) é ainda mais preciso."
+],
+"Fin (macro)": [
+"Fine (macro)",
+"Fein (Makro)",
+"Fine (macro)",
+"Fino (macro)",
+"Fino (macro)"
+],
+"Normal": [
+"Normal",
+"Normal",
+"Normale",
+"Normal",
+"Normal"
+],
+"Large (paysage)": [
+"Wide (landscape)",
+"Groß (Landschaft)",
+"Ampio (paesaggio)",
+"Amplio (paisaje)",
+"Largo (paisagem)"
+],
+"Du proche vers le loin": [
+"From near to far",
+"Von nah nach fern",
+"Dal vicino al lontano",
+"De cerca a lejos",
+"Do perto para o longe"
+],
+"Du loin vers le proche": [
+"From far to near",
+"Von fern nach nah",
+"Dal lontano al vicino",
+"De lejos a cerca",
+"Do longe para o perto"
+],
+"Pause (s)": [
+"Pause (s)",
+"Pause (s)",
+"Pausa (s)",
+"Pausa (s)",
+"Pausa (s)"
+],
+"▶ Lancer la série": [
+"▶ Start the series",
+"▶ Serie starten",
+"▶ Avvia la serie",
+"▶ Iniciar la serie",
+"▶ Iniciar a série"
+],
+"({0} sur {1})": [
+"({0} of {1})",
+"({0} von {1})",
+"({0} di {1})",
+"({0} de {1})",
+"({0} de {1})"
+],
+"({0} prises)": [
+"({0} taken)",
+"({0} aufgenommen)",
+"({0} scattate)",
+"({0} tomadas)",
+"({0} tiradas)"
+],
+"prochaine dans {0} s": [
+"next in {0} s",
+"nächstes in {0} s",
+"prossima tra {0} s",
+"siguiente en {0} s",
+"próxima dentro de {0} s"
+],
+"{0} photos ajoutées à la pile : lance l'empilement.": [
+"{0} photos added to the stack: start stacking.",
+"{0} Fotos zum Stapel hinzugefügt: Starte das Stacking.",
+"{0} foto aggiunte alla pila: avvia la fusione.",
+"{0} fotos añadidas a la pila: inicia el apilado.",
+"{0} fotos adicionadas à pilha: inicia o empilhamento."
+],
+"Durée : {0} · vidéo de {1} s à 25 images/s": [
+"Duration: {0} · {1} s video at 25 fps",
+"Dauer: {0} · {1} s Video bei 25 B/s",
+"Durata: {0} · video di {1} s a 25 fps",
+"Duración: {0} · vídeo de {1} s a 25 fps",
+"Duração: {0} · vídeo de {1} s a 25 fps"
+],
+"{0} photos prises. Fais-en un time-lapse depuis Photos.": [
+"{0} photos taken. Make a time-lapse from Photos.",
+"{0} Fotos aufgenommen. Mach daraus einen Zeitraffer unter Fotos.",
+"{0} foto scattate. Fanne un time-lapse da Foto.",
+"{0} fotos tomadas. Haz un time-lapse desde Fotos.",
+"{0} fotos tiradas. Faz um time-lapse em Fotos."
+],
+"Mélange les photos d'une série en bracketing (−2, 0, +2 IL…) : ombres et hautes lumières détaillées, rendu naturel. Trépied conseillé ; les petits décalages sont corrigés.": [
+"Blends the photos of a bracketed series (−2, 0, +2 EV…): detailed shadows and highlights, natural look. Tripod recommended; small shifts are corrected.",
+"Mischt die Fotos einer Belichtungsreihe (−2, 0, +2 LW…): detailreiche Tiefen und Lichter, natürlicher Look. Stativ empfohlen; kleine Verschiebungen werden korrigiert.",
+"Fonde le foto di una serie in bracketing (−2, 0, +2 EV…): ombre e alte luci dettagliate, resa naturale. Treppiede consigliato; i piccoli spostamenti vengono corretti.",
+"Mezcla las fotos de una serie en horquillado (−2, 0, +2 EV…): sombras y altas luces detalladas, aspecto natural. Se recomienda trípode; se corrigen los pequeños desplazamientos.",
+"Funde as fotos de uma série em bracketing (−2, 0, +2 EV…): sombras e altas luzes detalhadas, aspeto natural. Tripé recomendado; os pequenos desvios são corrigidos."
+],
+"{0} photos sélectionnées.": [
+"{0} photos selected.",
+"{0} Fotos ausgewählt.",
+"{0} foto selezionate.",
+"{0} fotos seleccionadas.",
+"{0} fotos selecionadas."
+],
+"Assemble des photos prises en tournant l'appareil, dans l'ordre, avec environ un tiers de recouvrement. Idéal au trépied ; pas de correction de perspective (panorama simple).": [
+"Stitches photos taken while turning the camera, in order, with about a third of overlap. Ideal on a tripod; no perspective correction (simple panorama).",
+"Setzt Fotos zusammen, die beim Drehen der Kamera der Reihe nach mit etwa einem Drittel Überlappung aufgenommen wurden. Ideal mit Stativ; keine Perspektivkorrektur (einfaches Panorama).",
+"Unisce foto scattate ruotando la fotocamera, in ordine, con circa un terzo di sovrapposizione. Ideale su treppiede; nessuna correzione della prospettiva (panorama semplice).",
+"Une fotos tomadas girando la cámara, en orden, con aproximadamente un tercio de solapamiento. Ideal con trípode; sin corrección de perspectiva (panorámica sencilla).",
+"Junta fotos tiradas ao rodar a câmara, por ordem, com cerca de um terço de sobreposição. Ideal num tripé; sem correção de perspetiva (panorama simples)."
+],
+"Horizontal (gauche → droite)": [
+"Horizontal (left → right)",
+"Horizontal (links → rechts)",
+"Orizzontale (sinistra → destra)",
+"Horizontal (izquierda → derecha)",
+"Horizontal (esquerda → direita)"
+],
+"Vertical (bas → haut)": [
+"Vertical (bottom → top)",
+"Vertikal (unten → oben)",
+"Verticale (basso → alto)",
+"Vertical (abajo → arriba)",
+"Vertical (baixo → cima)"
+],
+"{0} photos sélectionnées, assemblées dans l'ordre de la galerie.": [
+"{0} photos selected, stitched in gallery order.",
+"{0} Fotos ausgewählt, in der Reihenfolge der Galerie zusammengesetzt.",
+"{0} foto selezionate, unite nell'ordine della galleria.",
+"{0} fotos seleccionadas, unidas en el orden de la galería.",
+"{0} fotos selecionadas, juntas pela ordem da galeria."
+],
+"{0} photos → vidéo de {1} s.": [
+"{0} photos → {1} s video.",
+"{0} Fotos → {1} s Video.",
+"{0} foto → video di {1} s.",
+"{0} fotos → vídeo de {1} s.",
+"{0} fotos → vídeo de {1} s."
+],
+"Image {0} / {1}": [
+"Frame {0} / {1}",
+"Bild {0} / {1}",
+"Immagine {0} / {1}",
+"Imagen {0} / {1}",
+"Imagem {0} / {1}"
+],
+"Taille max (px, 0 = originale)": [
+"Max size (px, 0 = original)",
+"Maximale Größe (px, 0 = Original)",
+"Dimensione max (px, 0 = originale)",
+"Tamaño máx. (px, 0 = original)",
+"Tamanho máx. (px, 0 = original)"
+],
+"{0} photos. Enregistrées dans Images\\LensForge\\Lot.": [
+"{0} photos. Saved in Pictures\\LensForge\\Lot.",
+"{0} Fotos. Gespeichert in Bilder\\LensForge\\Lot.",
+"{0} foto. Salvate in Immagini\\LensForge\\Lot.",
+"{0} fotos. Guardadas en Imágenes\\LensForge\\Lot.",
+"{0} fotos. Guardadas em Imagens\\LensForge\\Lot."
+],
+"Photo {0} / {1}": [
+"Photo {0} / {1}",
+"Foto {0} / {1}",
+"Foto {0} / {1}",
+"Foto {0} / {1}",
+"Foto {0} / {1}"
+],
+"Terminé : {0} photo(s) enregistrée(s) dans Images\\LensForge\\Lot.": [
+"Done: {0} photo(s) saved in Pictures\\LensForge\\Lot.",
+"Fertig: {0} Foto(s) in Bilder\\LensForge\\Lot gespeichert.",
+"Finito: {0} foto salvata/e in Immagini\\LensForge\\Lot.",
+"Terminado: {0} foto(s) guardada(s) en Imágenes\\LensForge\\Lot.",
+"Concluído: {0} foto(s) guardada(s) em Imagens\\LensForge\\Lot."
+],
+"{0} erreur(s).": [
+"{0} error(s).",
+"{0} Fehler.",
+"{0} errore/i.",
+"{0} error(es).",
+"{0} erro(s)."
+],
+"{0} : {1} fichier(s) jamais importé(s).": [
+"{0}: {1} file(s) never imported.",
+"{0}: {1} noch nie importierte Datei(en).",
+"{0}: {1} file mai importato/i.",
+"{0}: {1} archivo(s) nunca importado(s).",
+"{0}: {1} ficheiro(s) nunca importado(s)."
+],
+"Import de {0} fichier(s)…": [
+"Importing {0} file(s)…",
+"Import von {0} Datei(en)…",
+"Importazione di {0} file…",
+"Importando {0} archivo(s)…",
+"A importar {0} ficheiro(s)…"
+],
+"Appareil vidéo {0}": [
+"Video device {0}",
+"Videogerät {0}",
+"Dispositivo video {0}",
+"Dispositivo de vídeo {0}",
+"Dispositivo de vídeo {0}"
+],
+"Blockbuster": [
+"Blockbuster",
+"Blockbuster",
+"Blockbuster",
+"Blockbuster",
+"Blockbuster"
+],
+"<b>Direct pour tous les appareils</b> : nouvelle source « USB ou carte de capture HDMI » dans Contrôle. N'importe quel appareil en mode webcam USB, ou par sa sortie HDMI avec une carte de capture, s'affiche avec très peu de délai, en haute définition, avec les LUT et les aides.": [
+"<b>Live view for every camera</b>: new “USB or HDMI capture card” source in Control. Any camera in USB webcam mode, or through its HDMI output with a capture card, is shown with very little delay, in high definition, with LUTs and aids.",
+"<b>Live-Bild für alle Kameras</b>: neue Quelle „USB oder HDMI-Capture-Karte“ unter Steuerung. Jede Kamera im USB-Webcam-Modus oder über ihren HDMI-Ausgang mit einer Capture-Karte wird mit sehr geringer Verzögerung in hoher Auflösung angezeigt, mit LUTs und Hilfen.",
+"<b>Live view per tutte le fotocamere</b>: nuova sorgente «USB o scheda di acquisizione HDMI» in Controllo. Qualsiasi fotocamera in modalità webcam USB, o dalla sua uscita HDMI con una scheda di acquisizione, viene mostrata con pochissimo ritardo, in alta definizione, con le LUT e gli aiuti.",
+"<b>Vista en directo para todas las cámaras</b>: nueva fuente «USB o capturadora HDMI» en Control. Cualquier cámara en modo webcam USB, o por su salida HDMI con una capturadora, se muestra con muy poco retardo, en alta definición, con las LUT y las ayudas.",
+"<b>Visualização em direto para todas as câmaras</b>: nova fonte «USB ou placa de captura HDMI» em Controlo. Qualquer câmara em modo webcam USB, ou pela saída HDMI com uma placa de captura, é mostrada com muito pouco atraso, em alta definição, com as LUT e as ajudas."
+],
+"<b>Outils de moniteur</b> : focus peaking (couleur et sensibilité réglables), fausses couleurs pour l'exposition, noir et blanc, guides de cadrage (2.39:1, 1.85:1, 16:9, 1:1, 4:5, 9:16), zone de sécurité et plein écran (double-clic sur l'image).": [
+"<b>Monitoring tools</b>: focus peaking (adjustable colour and sensitivity), false colour for exposure, black and white, framing guides (2.39:1, 1.85:1, 16:9, 1:1, 4:5, 9:16), safe area and full screen (double-click the image).",
+"<b>Monitor-Werkzeuge</b>: Fokus-Peaking (Farbe und Empfindlichkeit einstellbar), Falschfarben für die Belichtung, Schwarzweiß, Bildrahmen-Hilfslinien (2.39:1, 1.85:1, 16:9, 1:1, 4:5, 9:16), Sicherheitsbereich und Vollbild (Doppelklick auf das Bild).",
+"<b>Strumenti di monitoraggio</b>: focus peaking (colore e sensibilità regolabili), falsi colori per l'esposizione, bianco e nero, guide di inquadratura (2.39:1, 1.85:1, 16:9, 1:1, 4:5, 9:16), area di sicurezza e schermo intero (doppio clic sull'immagine).",
+"<b>Herramientas de monitor</b>: focus peaking (color y sensibilidad ajustables), falso color para la exposición, blanco y negro, guías de encuadre (2.39:1, 1.85:1, 16:9, 1:1, 4:5, 9:16), zona de seguridad y pantalla completa (doble clic en la imagen).",
+"<b>Ferramentas de monitor</b>: focus peaking (cor e sensibilidade ajustáveis), falsas cores para a exposição, preto e branco, guias de enquadramento (2.39:1, 1.85:1, 16:9, 1:1, 4:5, 9:16), zona de segurança e ecrã inteiro (duplo clique na imagem)."
+],
+"<b>Éditeur de LUT bien plus complet</b> : profils d'entrée de toutes les marques (V-Log, S-Log3, Canon Log 3, N-Log, F-Log, F-Log2, image normale), roues de couleur ombres / tons moyens / hautes lumières, courbes (globale, rouge, vert, bleu), couleurs par teinte, virage partiel, mélangeur de canaux, ombres et hautes lumières, vibrance, intensité du look et nouveaux modèles.": [
+"<b>A much more complete LUT editor</b>: input profiles for every brand (V-Log, S-Log3, Canon Log 3, N-Log, F-Log, F-Log2, normal image), shadows / midtones / highlights colour wheels, curves (master, red, green, blue), colours by hue, split toning, channel mixer, shadows and highlights, vibrance, look strength and new templates.",
+"<b>Ein viel umfassenderer LUT-Editor</b>: Eingangsprofile aller Marken (V-Log, S-Log3, Canon Log 3, N-Log, F-Log, F-Log2, normales Bild), Farbräder für Tiefen / Mitteltöne / Lichter, Kurven (Gesamt, Rot, Grün, Blau), Farben nach Farbton, Teiltonung, Kanalmixer, Tiefen und Lichter, Dynamik, Intensität des Looks und neue Vorlagen.",
+"<b>Un editor di LUT molto più completo</b>: profili in ingresso di tutte le marche (V-Log, S-Log3, Canon Log 3, N-Log, F-Log, F-Log2, immagine normale), ruote colore ombre / toni medi / alte luci, curve (globale, rosso, verde, blu), colori per tonalità, viraggio parziale, miscelatore di canali, ombre e alte luci, vividezza, intensità del look e nuovi modelli.",
+"<b>Un editor de LUT mucho más completo</b>: perfiles de entrada de todas las marcas (V-Log, S-Log3, Canon Log 3, N-Log, F-Log, F-Log2, imagen normal), ruedas de color sombras / medios tonos / altas luces, curvas (global, rojo, verde, azul), colores por tono, virado parcial, mezclador de canales, sombras y altas luces, intensidad, intensidad del look y nuevas plantillas.",
+"<b>Um editor de LUT muito mais completo</b>: perfis de entrada de todas as marcas (V-Log, S-Log3, Canon Log 3, N-Log, F-Log, F-Log2, imagem normal), rodas de cor sombras / tons médios / altas luzes, curvas (global, vermelho, verde, azul), cores por matiz, viragem parcial, misturador de canais, sombras e altas luzes, vibração, intensidade do look e novos modelos."
+],
+"<b>Série LensFocus pilotée</b> : LensForge prend lui-même la série en Wi-Fi (une photo, la mise au point avance, une photo…) puis la met dans la pile.": [
+"<b>Controlled LensFocus series</b>: LensForge shoots the series itself over Wi-Fi (one photo, the focus moves, one photo…) then puts it in the stack.",
+"<b>Gesteuerte LensFocus-Serie</b>: LensForge nimmt die Serie selbst über WLAN auf (ein Foto, der Fokus wandert, ein Foto…) und legt sie dann in den Stapel.",
+"<b>Serie LensFocus controllata</b>: LensForge scatta da solo la serie in Wi-Fi (una foto, la messa a fuoco avanza, una foto…) poi la mette nella pila.",
+"<b>Serie LensFocus controlada</b>: LensForge toma él mismo la serie por Wi-Fi (una foto, el enfoque avanza, una foto…) y luego la pone en la pila.",
+"<b>Série LensFocus controlada</b>: o LensForge tira ele próprio a série em Wi-Fi (uma foto, a focagem avança, uma foto…) e depois coloca-a na pilha."
+],
+"<b>Intervallomètre</b> dans Contrôle (une photo toutes les X secondes) et <b>time-lapse</b> : les photos sélectionnées deviennent une vidéo MP4 ou WebM (12 à 60 images/s, jusqu'à la 4K, fondu possible).": [
+"<b>Intervalometer</b> in Control (one photo every X seconds) and <b>time-lapse</b>: the selected photos become an MP4 or WebM video (12 to 60 fps, up to 4K, optional cross-fade).",
+"<b>Intervallaufnahme</b> unter Steuerung (ein Foto alle X Sekunden) und <b>Zeitraffer</b>: Die ausgewählten Fotos werden zu einem MP4- oder WebM-Video (12 bis 60 B/s, bis 4K, Überblendung möglich).",
+"<b>Intervallometro</b> in Controllo (una foto ogni X secondi) e <b>time-lapse</b>: le foto selezionate diventano un video MP4 o WebM (da 12 a 60 fps, fino al 4K, dissolvenza possibile).",
+"<b>Intervalómetro</b> en Control (una foto cada X segundos) y <b>time-lapse</b>: las fotos seleccionadas se convierten en un vídeo MP4 o WebM (de 12 a 60 fps, hasta 4K, fundido opcional).",
+"<b>Intervalómetro</b> em Controlo (uma foto a cada X segundos) e <b>time-lapse</b>: as fotos selecionadas tornam-se um vídeo MP4 ou WebM (12 a 60 fps, até 4K, transição opcional)."
+],
+"<b>HDR et panorama</b> dans Photos : fusion d'une série en bracketing (rendu naturel, petits décalages corrigés) et assemblage de photos qui se recouvrent, puis ouverture dans l'éditeur.": [
+"<b>HDR and panorama</b> in Photos: merging a bracketed series (natural look, small shifts corrected) and stitching overlapping photos, then opening in the editor.",
+"<b>HDR und Panorama</b> unter Fotos: Zusammenführen einer Belichtungsreihe (natürlicher Look, kleine Verschiebungen korrigiert) und Zusammensetzen überlappender Fotos, anschließend im Editor öffnen.",
+"<b>HDR e panorama</b> in Foto: fusione di una serie in bracketing (resa naturale, piccoli spostamenti corretti) e unione di foto che si sovrappongono, poi apertura nell'editor.",
+"<b>HDR y panorámica</b> en Fotos: fusión de una serie en horquillado (aspecto natural, pequeños desplazamientos corregidos) y unión de fotos que se solapan, y luego apertura en el editor.",
+"<b>HDR e panorama</b> em Fotos: fusão de uma série em bracketing (aspeto natural, pequenos desvios corrigidos) e junção de fotos que se sobrepõem, abrindo depois no editor."
+],
+"<b>Retouche par lot</b> : une LUT et des réglages appliqués à toutes les photos sélectionnées, enregistrées à part (originaux intacts).": [
+"<b>Batch editing</b>: a LUT and adjustments applied to all selected photos, saved separately (originals untouched).",
+"<b>Stapelbearbeitung</b>: eine LUT und Einstellungen auf alle ausgewählten Fotos angewendet, separat gespeichert (Originale unverändert).",
+"<b>Ritocco in serie</b>: una LUT e delle regolazioni applicate a tutte le foto selezionate, salvate a parte (originali intatti).",
+"<b>Retoque por lotes</b>: una LUT y ajustes aplicados a todas las fotos seleccionadas, guardadas aparte (originales intactos).",
+"<b>Retoque em lote</b>: uma LUT e ajustes aplicados a todas as fotos selecionadas, guardadas à parte (originais intactos)."
+],
+"<b>Import automatique</b> : en branchant une carte SD, LensForge propose de copier seulement les fichiers jamais importés.": [
+"<b>Automatic import</b>: when you plug in an SD card, LensForge offers to copy only the files never imported before.",
+"<b>Automatischer Import</b>: Beim Einstecken einer SD-Karte bietet LensForge an, nur noch nie importierte Dateien zu kopieren.",
+"<b>Importazione automatica</b>: inserendo una scheda SD, LensForge propone di copiare solo i file mai importati.",
+"<b>Importación automática</b>: al conectar una tarjeta SD, LensForge propone copiar solo los archivos nunca importados.",
+"<b>Importação automática</b>: ao ligar um cartão SD, o LensForge propõe copiar só os ficheiros nunca importados."
+],
+"<b>Compatibilité</b> : chaque fiche d'appareil indique maintenant si le direct marche par USB (webcam, avec ou sans logiciel de la marque) et par HDMI.": [
+"<b>Compatibility</b>: each camera sheet now shows whether live view works over USB (webcam, with or without the brand's software) and over HDMI.",
+"<b>Kompatibilität</b>: Jedes Kameradatenblatt zeigt jetzt, ob das Live-Bild über USB (Webcam, mit oder ohne Software der Marke) und über HDMI funktioniert.",
+"<b>Compatibilità</b>: ogni scheda della fotocamera indica ora se il live view funziona via USB (webcam, con o senza il software della marca) e via HDMI.",
+"<b>Compatibilidad</b>: cada ficha de cámara indica ahora si la vista en directo funciona por USB (webcam, con o sin el programa de la marca) y por HDMI.",
+"<b>Compatibilidade</b>: cada ficha de câmara indica agora se a visualização em direto funciona por USB (webcam, com ou sem o programa da marca) e por HDMI."
+],
+"<b>Correction de la mise à jour automatique</b> : « Mettre à jour » s'arrêtait sur « Le dossier … est utilisé ». L'installateur lancé par LensForge héritait de son dossier et ne pouvait donc pas le remplacer. Il en sort maintenant tout de suite, et si le dossier reste bloqué (fenêtre de l'explorateur ouverte dessus…), il remplace les fichiers un par un au lieu d'abandonner.": [
+"<b>Automatic update fix</b>: “Update” stopped on “The folder … is in use”. The installer launched by LensForge inherited its folder and so couldn't replace it. It now leaves it right away, and if the folder stays locked (Explorer window open on it…), it replaces the files one by one instead of giving up.",
+"<b>Korrektur der automatischen Aktualisierung</b>: „Aktualisieren“ blieb bei „Der Ordner … wird verwendet“ stehen. Das von LensForge gestartete Installationsprogramm erbte dessen Ordner und konnte ihn daher nicht ersetzen. Es verlässt ihn jetzt sofort, und wenn der Ordner gesperrt bleibt (Explorer-Fenster darauf geöffnet…), ersetzt es die Dateien einzeln, statt aufzugeben.",
+"<b>Correzione dell'aggiornamento automatico</b>: «Aggiorna» si fermava su «La cartella … è in uso». Il programma di installazione avviato da LensForge ereditava la sua cartella e quindi non poteva sostituirla. Ora ne esce subito, e se la cartella resta bloccata (finestra di Esplora file aperta…), sostituisce i file uno per uno invece di rinunciare.",
+"<b>Corrección de la actualización automática</b>: «Actualizar» se detenía en «La carpeta … está en uso». El instalador abierto por LensForge heredaba su carpeta y por eso no podía sustituirla. Ahora sale de ella enseguida, y si la carpeta sigue bloqueada (ventana del Explorador abierta en ella…), sustituye los archivos uno a uno en lugar de abandonar.",
+"<b>Correção da atualização automática</b>: «Atualizar» parava em «A pasta … está a ser usada». O instalador aberto pelo LensForge herdava a sua pasta e por isso não a podia substituir. Agora sai dela de imediato, e se a pasta continuar bloqueada (janela do Explorador aberta nela…), substitui os ficheiros um a um em vez de desistir."
+],
+"L'ancien nom n'apparaît plus : page À propos, LISEZMOI, README. Le programme principal s'appelle maintenant <code>lensforge.py</code> (au lieu de <code>lumix_studio.py</code>).": [
+"The old name no longer appears: About page, LISEZMOI, README. The main program is now called <code>lensforge.py</code> (instead of <code>lumix_studio.py</code>).",
+"Der alte Name erscheint nicht mehr: Seite Info, LISEZMOI, README. Das Hauptprogramm heißt jetzt <code>lensforge.py</code> (statt <code>lumix_studio.py</code>).",
+"Il vecchio nome non compare più: pagina Informazioni, LISEZMOI, README. Il programma principale ora si chiama <code>lensforge.py</code> (invece di <code>lumix_studio.py</code>).",
+"El nombre antiguo ya no aparece: página Acerca de, LISEZMOI, README. El programa principal se llama ahora <code>lensforge.py</code> (en lugar de <code>lumix_studio.py</code>).",
+"O nome antigo já não aparece: página Acerca de, LISEZMOI, README. O programa principal chama-se agora <code>lensforge.py</code> (em vez de <code>lumix_studio.py</code>)."
+],
+"<b>LensFocus</b> : une photo de la pile qui ne se superpose pas aux autres (recalage raté, appareil qui a bougé, vague) ne peut plus coller des morceaux d'ailleurs dans l'image, comme des taches de mer dans le sable. Chaque photo est comparée aux autres, et elle est écartée là où elle ne leur ressemble pas.": [
+"<b>LensFocus</b>: a photo in the stack that doesn't line up with the others (failed alignment, camera moved, wave) can no longer paste pieces from elsewhere into the image, like patches of sea in the sand. Each photo is compared with the others and set aside where it doesn't match them.",
+"<b>LensFocus</b>: Ein Foto im Stapel, das nicht zu den anderen passt (fehlgeschlagene Ausrichtung, Kamera bewegt, Welle), kann keine Stücke von anderswo mehr ins Bild einfügen, wie Meeresflecken im Sand. Jedes Foto wird mit den anderen verglichen und dort ausgeschlossen, wo es ihnen nicht ähnelt.",
+"<b>LensFocus</b>: una foto della pila che non si sovrappone alle altre (allineamento fallito, fotocamera mossa, onda) non può più incollare pezzi di altrove nell'immagine, come macchie di mare nella sabbia. Ogni foto viene confrontata con le altre ed esclusa dove non somiglia loro.",
+"<b>LensFocus</b>: una foto de la pila que no se superpone a las demás (alineación fallida, cámara movida, ola) ya no puede pegar trozos de otro sitio en la imagen, como manchas de mar en la arena. Cada foto se compara con las demás y se descarta donde no se les parece.",
+"<b>LensFocus</b>: uma foto da pilha que não se sobrepõe às outras (alinhamento falhado, câmara que se mexeu, onda) já não pode colar pedaços de outro sítio na imagem, como manchas de mar na areia. Cada foto é comparada com as outras e afastada onde não se parece com elas."
+],
+"<b>LensFocus</b> : les recalages avec un saut de position anormal sont détectés et refaits.": [
+"<b>LensFocus</b>: alignments with an abnormal position jump are detected and redone.",
+"<b>LensFocus</b>: Ausrichtungen mit einem ungewöhnlichen Positionssprung werden erkannt und wiederholt.",
+"<b>LensFocus</b>: gli allineamenti con un salto di posizione anomalo vengono rilevati e rifatti.",
+"<b>LensFocus</b>: las alineaciones con un salto de posición anómalo se detectan y se rehacen.",
+"<b>LensFocus</b>: os alinhamentos com um salto de posição anormal são detetados e refeitos."
+],
+"Le README ne mentionne plus l'ancien nom.": [
+"The README no longer mentions the old name.",
+"Die README erwähnt den alten Namen nicht mehr.",
+"Il README non menziona più il vecchio nome.",
+"El README ya no menciona el nombre antiguo.",
+"O README já não menciona o nome antigo."
+],
+"🎨 Look du direct :": [
+"🎨 Live view look:",
+"🎨 Look des Live-Bilds:",
+"🎨 Look del live view:",
+"🎨 Look de la vista en directo:",
+"🎨 Look da visualização em direto:"
+],
+"<b>Source</b> : « Wi-Fi de la Lumix », ou « USB ou carte de capture HDMI » pour n'importe quel appareil (mode webcam USB, ou sortie HDMI avec une carte de capture) : très peu de délai et une image en haute définition.": [
+"<b>Source</b>: “Lumix Wi-Fi”, or “USB or HDMI capture card” for any camera (USB webcam mode, or HDMI output with a capture card): very little delay and a high-definition image.",
+"<b>Quelle</b>: „WLAN der Lumix“ oder „USB oder HDMI-Capture-Karte“ für jede Kamera (USB-Webcam-Modus oder HDMI-Ausgang mit einer Capture-Karte): sehr geringe Verzögerung und ein Bild in hoher Auflösung.",
+"<b>Sorgente</b>: «Wi-Fi della Lumix», oppure «USB o scheda di acquisizione HDMI» per qualsiasi fotocamera (modalità webcam USB, o uscita HDMI con una scheda di acquisizione): pochissimo ritardo e un'immagine in alta definizione.",
+"<b>Fuente</b>: «Wi-Fi de la Lumix», o «USB o capturadora HDMI» para cualquier cámara (modo webcam USB, o salida HDMI con una capturadora): muy poco retardo y una imagen en alta definición.",
+"<b>Fonte</b>: «Wi-Fi da Lumix», ou «USB ou placa de captura HDMI» para qualquer câmara (modo webcam USB, ou saída HDMI com uma placa de captura): muito pouco atraso e uma imagem em alta definição."
+],
+"<b>Aides</b> : focus peaking (les zones nettes se colorent), fausses couleurs (violet = bouché, vert = gris 18 %, rose = peau, rouge = brûlé), noir et blanc, guides de cadrage et zone de sécurité. Double-clic sur l'image ou « Plein écran » pour l'agrandir, Échap pour revenir.": [
+"<b>Aids</b>: focus peaking (sharp areas light up in colour), false colour (purple = crushed, green = 18% grey, pink = skin, red = clipped), black and white, framing guides and safe area. Double-click the image or “Full screen” to enlarge it, Esc to go back.",
+"<b>Hilfen</b>: Fokus-Peaking (scharfe Bereiche werden eingefärbt), Falschfarben (Violett = abgesoffen, Grün = 18 % Grau, Rosa = Haut, Rot = ausgebrannt), Schwarzweiß, Bildrahmen-Hilfslinien und Sicherheitsbereich. Doppelklick auf das Bild oder „Vollbild“ zum Vergrößern, Esc zum Zurückkehren.",
+"<b>Aiuti</b>: focus peaking (le zone nitide si colorano), falsi colori (viola = chiuso, verde = grigio 18 %, rosa = pelle, rosso = bruciato), bianco e nero, guide di inquadratura e area di sicurezza. Doppio clic sull'immagine o «Schermo intero» per ingrandirla, Esc per tornare.",
+"<b>Ayudas</b>: focus peaking (las zonas nítidas se colorean), falso color (violeta = empastado, verde = gris 18 %, rosa = piel, rojo = quemado), blanco y negro, guías de encuadre y zona de seguridad. Doble clic en la imagen o «Pantalla completa» para ampliarla, Esc para volver.",
+"<b>Ajudas</b>: focus peaking (as zonas nítidas ficam coloridas), falsas cores (roxo = tapado, verde = cinzento 18 %, rosa = pele, vermelho = queimado), preto e branco, guias de enquadramento e zona de segurança. Duplo clique na imagem ou «Ecrã inteiro» para a ampliar, Esc para voltar."
+],
+"<b>Intervallomètre</b> (caméra Lumix en Wi-Fi) : une photo toutes les X secondes ; ensuite, Photos → Time-lapse en fait une vidéo.": [
+"<b>Intervalometer</b> (Lumix camera over Wi-Fi): one photo every X seconds; then Photos → Time-lapse turns them into a video.",
+"<b>Intervallaufnahme</b> (Lumix-Kamera über WLAN): ein Foto alle X Sekunden; danach macht Fotos → Zeitraffer ein Video daraus.",
+"<b>Intervallometro</b> (fotocamera Lumix in Wi-Fi): una foto ogni X secondi; poi Foto → Time-lapse ne ricava un video.",
+"<b>Intervalómetro</b> (cámara Lumix por Wi-Fi): una foto cada X segundos; después, Fotos → Time-lapse las convierte en un vídeo.",
+"<b>Intervalómetro</b> (câmara Lumix em Wi-Fi): uma foto a cada X segundos; depois, Fotos → Time-lapse transforma-as num vídeo."
+],
+"<b>Image d'entrée</b> : choisis le profil de ton appareil (V-Log, S-Log3, Canon Log 3, N-Log, F-Log, F-Log2) ou « Image normale » pour des photos. La LUT convertit ce profil en image normale, puis applique ton look.": [
+"<b>Input image</b>: choose your camera's profile (V-Log, S-Log3, Canon Log 3, N-Log, F-Log, F-Log2) or “Normal image” for photos. The LUT converts that profile into a normal image, then applies your look.",
+"<b>Eingangsbild</b>: Wähle das Profil deiner Kamera (V-Log, S-Log3, Canon Log 3, N-Log, F-Log, F-Log2) oder „Normales Bild“ für Fotos. Die LUT wandelt dieses Profil in ein normales Bild um und wendet dann deinen Look an.",
+"<b>Immagine in ingresso</b>: scegli il profilo della tua fotocamera (V-Log, S-Log3, Canon Log 3, N-Log, F-Log, F-Log2) o «Immagine normale» per le foto. La LUT converte quel profilo in un'immagine normale, poi applica il tuo look.",
+"<b>Imagen de entrada</b>: elige el perfil de tu cámara (V-Log, S-Log3, Canon Log 3, N-Log, F-Log, F-Log2) o «Imagen normal» para fotos. La LUT convierte ese perfil en una imagen normal y luego aplica tu look.",
+"<b>Imagem de entrada</b>: escolhe o perfil da tua câmara (V-Log, S-Log3, Canon Log 3, N-Log, F-Log, F-Log2) ou «Imagem normal» para fotos. A LUT converte esse perfil numa imagem normal e depois aplica o teu look."
+],
+"Les réglages sont rangés par sections : base, tons, <b>roues de couleur</b> (ombres, tons moyens, hautes lumières), <b>couleurs par teinte</b>, <b>courbes</b> (clic pour ajouter un point, double-clic pour l'enlever), virage partiel, mélangeur de canaux et intensité du look.": [
+"The adjustments are grouped in sections: basics, tones, <b>colour wheels</b> (shadows, midtones, highlights), <b>colours by hue</b>, <b>curves</b> (click to add a point, double-click to remove it), split toning, channel mixer and look strength.",
+"Die Einstellungen sind in Bereiche gegliedert: Grundlagen, Töne, <b>Farbräder</b> (Tiefen, Mitteltöne, Lichter), <b>Farben nach Farbton</b>, <b>Kurven</b> (Klick fügt einen Punkt hinzu, Doppelklick entfernt ihn), Teiltonung, Kanalmixer und Intensität des Looks.",
+"Le regolazioni sono divise in sezioni: base, toni, <b>ruote colore</b> (ombre, toni medi, alte luci), <b>colori per tonalità</b>, <b>curve</b> (clic per aggiungere un punto, doppio clic per toglierlo), viraggio parziale, miscelatore di canali e intensità del look.",
+"Los ajustes están ordenados por secciones: básico, tonos, <b>ruedas de color</b> (sombras, medios tonos, altas luces), <b>colores por tono</b>, <b>curvas</b> (clic para añadir un punto, doble clic para quitarlo), virado parcial, mezclador de canales e intensidad del look.",
+"Os ajustes estão organizados por secções: base, tons, <b>rodas de cor</b> (sombras, tons médios, altas luzes), <b>cores por matiz</b>, <b>curvas</b> (clique para adicionar um ponto, duplo clique para o remover), viragem parcial, misturador de canais e intensidade do look."
+],
+"<b>Import automatique de la carte</b> (onglet Carte SD ou dossier) : quand tu branches une carte, LensForge propose de copier seulement les fichiers jamais importés.": [
+"<b>Automatic card import</b> (SD card or folder tab): when you plug in a card, LensForge offers to copy only the files never imported before.",
+"<b>Automatischer Kartenimport</b> (Reiter SD-Karte oder Ordner): Wenn du eine Karte einsteckst, bietet LensForge an, nur noch nie importierte Dateien zu kopieren.",
+"<b>Importazione automatica della scheda</b> (scheda SD o cartella): quando inserisci una scheda, LensForge propone di copiare solo i file mai importati.",
+"<b>Importación automática de la tarjeta</b> (pestaña Tarjeta SD o carpeta): cuando conectas una tarjeta, LensForge propone copiar solo los archivos nunca importados.",
+"<b>Importação automática do cartão</b> (separador Cartão SD ou pasta): quando ligas um cartão, o LensForge propõe copiar só os ficheiros nunca importados."
+],
+"Sur une Lumix connectée en Wi-Fi, « <b>Prendre la série avec la caméra</b> » fait tout : une photo, la mise au point avance d'un cran, une autre photo… puis la série arrive dans la pile.": [
+"On a Lumix connected over Wi-Fi, “<b>Shoot the series with the camera</b>” does everything: one photo, the focus moves one step, another photo… then the series lands in the stack.",
+"Bei einer über WLAN verbundenen Lumix erledigt „<b>Serie mit der Kamera aufnehmen</b>“ alles: ein Foto, der Fokus wandert einen Schritt weiter, ein weiteres Foto… dann landet die Serie im Stapel.",
+"Su una Lumix connessa in Wi-Fi, «<b>Scatta la serie con la fotocamera</b>» fa tutto: una foto, la messa a fuoco avanza di un passo, un'altra foto… poi la serie arriva nella pila.",
+"En una Lumix conectada por Wi-Fi, «<b>Tomar la serie con la cámara</b>» lo hace todo: una foto, el enfoque avanza un paso, otra foto… y luego la serie llega a la pila.",
+"Numa Lumix ligada em Wi-Fi, «<b>Tirar a série com a câmara</b>» faz tudo: uma foto, a focagem avança um passo, outra foto… e depois a série chega à pilha."
+],
+"Avec plusieurs photos sélectionnées : <b>HDR</b> (fusionne une série en bracketing), <b>Panorama</b> (assemble des photos qui se recouvrent d'environ un tiers), <b>Time-lapse</b> (vidéo MP4 ou WebM) et <b>Retouche par lot</b> (une LUT et des réglages sur toutes les photos, enregistrées dans Images\\LensForge\\Lot).": [
+"With several photos selected: <b>HDR</b> (merges a bracketed series), <b>Panorama</b> (stitches photos that overlap by about a third), <b>Time-lapse</b> (MP4 or WebM video) and <b>Batch editing</b> (a LUT and adjustments on all photos, saved in Pictures\\LensForge\\Lot).",
+"Mit mehreren ausgewählten Fotos: <b>HDR</b> (führt eine Belichtungsreihe zusammen), <b>Panorama</b> (setzt Fotos zusammen, die sich um etwa ein Drittel überlappen), <b>Zeitraffer</b> (MP4- oder WebM-Video) und <b>Stapelbearbeitung</b> (eine LUT und Einstellungen auf allen Fotos, gespeichert in Bilder\\LensForge\\Lot).",
+"Con più foto selezionate: <b>HDR</b> (unisce una serie in bracketing), <b>Panorama</b> (unisce foto che si sovrappongono di circa un terzo), <b>Time-lapse</b> (video MP4 o WebM) e <b>Ritocco in serie</b> (una LUT e delle regolazioni su tutte le foto, salvate in Immagini\\LensForge\\Lot).",
+"Con varias fotos seleccionadas: <b>HDR</b> (fusiona una serie en horquillado), <b>Panorámica</b> (une fotos que se solapan aproximadamente un tercio), <b>Time-lapse</b> (vídeo MP4 o WebM) y <b>Retoque por lotes</b> (una LUT y ajustes en todas las fotos, guardadas en Imágenes\\LensForge\\Lot).",
+"Com várias fotos selecionadas: <b>HDR</b> (funde uma série em bracketing), <b>Panorama</b> (junta fotos que se sobrepõem cerca de um terço), <b>Time-lapse</b> (vídeo MP4 ou WebM) e <b>Retoque em lote</b> (uma LUT e ajustes em todas as fotos, guardadas em Imagens\\LensForge\\Lot)."
 ]
 }

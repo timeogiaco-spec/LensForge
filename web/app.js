@@ -109,6 +109,7 @@ async function refreshStatus() {
   $("#chipRec").classList.toggle("hidden", !rec);
   $("#btnRec").classList.toggle("on", rec);
   $("#btnRec").textContent = rec ? "■ Stop" : "● REC";
+  if (usb.stream) { usbInfo(); return; }
   $("#kvCam").textContent = STATUS.streaming ? I18N.t("{0} images/s", STATUS.camera_fps) : "—";
   const li = STATUS.live || {};
   $("#kvRate").textContent = STATUS.streaming && li.kbps ? (li.kbps >= 1024 ? I18N.t("{0} Mo/s", (li.kbps / 1024).toFixed(1)) : I18N.t("{0} ko/s", li.kbps)) : "—";
@@ -391,8 +392,92 @@ function setLiveUi(on) {
   $("#liveEmpty").classList.toggle("hidden", on && !!live.hasImage);
 }
 
+// ---- direct par USB (mode webcam) ou carte de capture HDMI : n'importe quel appareil, délai très faible ----
+const usb = { stream: null, video: null, fps: 0, n: 0, t0: 0 };
+const liveSrc = () => store.get("liveSrc", "wifi");
+async function listUsbDevices(keep) {
+  const sel = $("#usbDev");
+  try {
+    const devs = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "videoinput");
+    const cur = keep || store.get("usbDev", "");
+    sel.innerHTML = `<option value="">${esc(I18N.t("Choisi par Windows"))}</option>` +
+      devs.map((d, i) => `<option value="${esc(d.deviceId)}">${esc(d.label || I18N.t("Appareil vidéo {0}", i + 1))}</option>`).join("");
+    if ([...sel.options].some((o) => o.value === cur)) sel.value = cur;
+    return devs;
+  } catch (e) { return []; }
+}
+async function startUsb() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { toast("Le direct USB n'est pas disponible dans cette fenêtre."); return false; }
+  const h = +store.get("usbRes", "1080"), w = Math.round(h * 16 / 9), dev = store.get("usbDev", "");
+  try {
+    usb.stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: {
+      deviceId: dev ? { exact: dev } : undefined, width: { ideal: w }, height: { ideal: h }, frameRate: { ideal: 60 } } });
+  } catch (e) {
+    toast(e && e.name === "NotAllowedError" ? I18N.t("Accès à la caméra refusé : autorise LensForge à utiliser les caméras (Paramètres Windows → Confidentialité → Caméra).")
+      : e && (e.name === "NotFoundError" || e.name === "OverconstrainedError") ? I18N.t("Aucun appareil vidéo trouvé : branche l'appareil en mode webcam USB, ou la carte de capture HDMI.")
+      : I18N.t("Direct impossible : {0}", (e && e.message) || e));
+    return false;
+  }
+  listUsbDevices(usb.stream.getVideoTracks()[0].getSettings().deviceId);
+  const v = usb.video || (usb.video = Object.assign(document.createElement("video"), { muted: true, playsInline: true }));
+  v.srcObject = usb.stream;
+  await v.play().catch(() => {});
+  usb.n = 0; usb.t0 = performance.now();
+  const onFrame = () => {
+    if (!usb.stream) return;
+    if (v.videoWidth) {
+      live.view.setImage(v);
+      live.hasImage = true; live.shown++; live.frameNo++; usb.n++;
+      $("#liveEmpty").classList.add("hidden");
+      const now = performance.now();
+      if (now - usb.t0 >= 1000) { usb.fps = usb.n * 1000 / (now - usb.t0); usb.n = 0; usb.t0 = now; }
+      if ($("#optHisto").checked && now - live.histoT > 200) { live.histoT = now; drawHisto(); }
+    }
+    if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(onFrame); else requestAnimationFrame(onFrame);
+  };
+  onFrame();
+  return true;
+}
+function stopUsb() {
+  if (usb.stream) usb.stream.getTracks().forEach((t) => t.stop());
+  usb.stream = null;
+  if (usb.video) usb.video.srcObject = null;
+}
+function usbInfo() {
+  const t = usb.stream && usb.stream.getVideoTracks()[0];
+  const st = t ? t.getSettings() : {};
+  $("#kvCam").textContent = t ? I18N.t("{0} images/s", Math.round(usb.fps || st.frameRate || 0)) : "—";
+  $("#kvRate").textContent = t ? (t.label || "USB") : "—";
+}
+function applySrcUi() {
+  const s = liveSrc();
+  $("#liveSrc").value = s;
+  $("#usbBox").classList.toggle("hidden", s !== "usb");
+  $("#wifiQual").classList.toggle("hidden", s === "usb");
+}
+$("#liveSrc").onchange = async (e) => {
+  const was = live.on;
+  if (was) await stopLive();
+  store.set("liveSrc", e.target.value);
+  applySrcUi();
+  if (e.target.value === "usb") listUsbDevices();
+  if (was) startLive();
+};
+$("#usbDev").onchange = async (e) => { store.set("usbDev", e.target.value); if (live.on && liveSrc() === "usb") { stopUsb(); await startUsb(); } };
+$("#usbRes").onchange = async (e) => { store.set("usbRes", e.target.value); if (live.on && liveSrc() === "usb") { stopUsb(); await startUsb(); } };
+$("#usbRefresh").onclick = () => listUsbDevices();
+applySrcUi();
+$("#usbRes").value = store.get("usbRes", "1080");
+if (liveSrc() === "usb") listUsbDevices();
+
 async function startLive() {
   if (!live.view.ok) { toast("WebGL2 indisponible : utilise Chrome ou Edge à jour."); return; }
+  if (liveSrc() === "usb") {
+    setLiveUi(true);
+    $("#ovFps").textContent = I18N.t("connexion…");
+    if (!(await startUsb())) setLiveUi(false);
+    return;
+  }
   const r = await api("/api/stream/start", {});
   if (!r.ok) { toast("Direct impossible : " + r.error); return; }
   setLiveUi(true);
@@ -402,6 +487,7 @@ async function startLive() {
   if (!STATUS.connected && !STATUS.demo) quietConnect();   // le direct marche sans appairage, mais pas les réglages
 }
 async function stopLive() {
+  stopUsb();
   if (live.worker) live.worker.postMessage({ cmd: "stop" });
   if (live.ctrl) live.ctrl.abort();
   await api("/api/stream/stop", {});
@@ -521,6 +607,43 @@ $("#liveSplit").oninput = (e) => { live.view.split = e.target.value / 100; $("#s
 $("#optZebra").onchange = (e) => { live.view.zebra = e.target.checked; live.view.render(); store.set("zebra", e.target.checked); };
 $("#zebraLevel").oninput = (e) => { live.view.zebraLevel = e.target.value / 100; live.view.render(); };
 $("#optGrid").onchange = (e) => { $("#gridOverlay").classList.toggle("hidden", !e.target.checked); store.set("grid", e.target.checked); };
+// outils de moniteur : focus peaking, fausses couleurs, noir et blanc, guides, plein écran
+const monitor = {
+  apply() {
+    const v = live.view, peak = $("#optPeak").checked;
+    v.peak = peak ? 1 : 0;
+    v.peakThr = 0.24 - (+$("#peakSens").value) * 0.02;
+    v.peakCol = $("#peakCol").value.split(",").map(Number);
+    v.falseCol = $("#optFalse").checked;
+    v.mono = $("#optMono").checked;
+    v.guide = +$("#guideSel").value;
+    v.safe = $("#optSafe").checked;
+    $("#peakRow").classList.toggle("hidden", !peak);
+    $("#fcLegend").classList.toggle("hidden", !v.falseCol);
+    v.render();
+  },
+  save() {
+    store.set("monitor", { peak: $("#optPeak").checked, peakCol: $("#peakCol").value, peakSens: $("#peakSens").value, falseCol: $("#optFalse").checked,
+      mono: $("#optMono").checked, guide: $("#guideSel").value, safe: $("#optSafe").checked });
+  },
+  load() {
+    const m = store.get("monitor", {}) || {};
+    $("#optPeak").checked = !!m.peak; $("#optFalse").checked = !!m.falseCol; $("#optMono").checked = !!m.mono; $("#optSafe").checked = !!m.safe;
+    if (m.peakCol) $("#peakCol").value = m.peakCol;
+    if (m.peakSens) $("#peakSens").value = m.peakSens;
+    if (m.guide) $("#guideSel").value = m.guide;
+    this.apply();
+  },
+};
+for (const id of ["optPeak", "peakCol", "optFalse", "optMono", "guideSel", "optSafe"]) $("#" + id).onchange = () => { monitor.apply(); monitor.save(); };
+$("#peakSens").oninput = () => { monitor.apply(); monitor.save(); };
+$("#btnFull").onclick = () => {
+  const st = $("#stage");
+  if (document.fullscreenElement) document.exitFullscreen();
+  else if (st.requestFullscreen) st.requestFullscreen().catch(() => toast("Plein écran refusé par la fenêtre."));
+};
+$("#stage").ondblclick = () => $("#btnFull").click();
+monitor.load();
 $("#optHisto").onchange = (e) => { $("#histo").classList.toggle("hidden", !e.target.checked); store.set("histo", e.target.checked); };
 
 async function setLiveQuality(q) {
@@ -544,6 +667,12 @@ $("#btnPhoto").onclick = async () => {
 };
 $("#btnSnap").onclick = async () => {
   if (!live.on || !live.hasImage) { toast("Démarre le direct d'abord."); return; }
+  if (usb.stream && usb.video) {
+    editor.view.setImage(await createImageBitmap(usb.video));
+    showPage("editor");
+    toast("Image envoyée à l'éditeur.");
+    return;
+  }
   const r = await fetch("/api/frame", { cache: "no-store" });
   if (r.status !== 200) { toast("Pas encore d'image du direct."); return; }
   editor.view.setImage(await createImageBitmap(await r.blob()));
@@ -607,33 +736,159 @@ $("#btnNewPreset").onclick = () => { PRESETS.push({ id: "p" + Date.now(), name: 
 // ---------------------------------------------------------------------------
 // Editeur de LUT
 // ---------------------------------------------------------------------------
-const SLIDERS = [
-  ["exposure", "Exposition", -2, 2, 0.05], ["contrast", "Contraste", 0.6, 1.6, 0.01], ["saturation", "Saturation", 0, 1.8, 0.01],
-  ["temperature", "Température", -1, 1, 0.01], ["tint", "Teinte (vert ↔ magenta)", -1, 1, 0.01], ["shadowsTeal", "Ombres bleu-vert", 0, 2, 0.01],
-  ["highlightsWarm", "Hautes lumières chaudes", 0, 2, 0.01], ["fade", "Noirs délavés", 0, 0.15, 0.001], ["whites", "Niveau des blancs", 0.8, 1, 0.001],
+// réglages de l'éditeur de LUT, rangés par sections [clé, libellé, min, max, pas]
+const LUT_SECTIONS = [
+  ["Base", true, [["exposure", "Exposition", -3, 3, 0.05], ["contrast", "Contraste", 0.5, 1.8, 0.01], ["pivot", "Point pivot du contraste", 0.3, 0.6, 0.005],
+    ["saturation", "Saturation", 0, 2, 0.01], ["vibrance", "Vibrance", -1, 1, 0.01],
+    ["temperature", "Température", -1, 1, 0.01], ["tint", "Teinte (vert ↔ magenta)", -1, 1, 0.01]]],
+  ["Tons", false, [["highlights", "Hautes lumières", -1, 1, 0.01], ["shadows", "Ombres", -1, 1, 0.01], ["blacks", "Noirs", -1, 1, 0.01],
+    ["whites", "Niveau des blancs", 0.7, 1, 0.001], ["fade", "Noirs délavés", 0, 0.2, 0.001]]],
+  ["Roues de couleur", false, [["liftH", "Ombres : teinte", 0, 360, 1, "hue"], ["liftS", "Ombres : force", 0, 1, 0.01], ["liftL", "Ombres : luminosité", -1, 1, 0.01],
+    ["gammaH", "Tons moyens : teinte", 0, 360, 1, "hue"], ["gammaS", "Tons moyens : force", 0, 1, 0.01], ["gammaL", "Tons moyens : luminosité", -1, 1, 0.01],
+    ["gainH", "Hautes lumières : teinte", 0, 360, 1, "hue"], ["gainS", "Hautes lumières : force", 0, 1, 0.01], ["gainL", "Hautes lumières : luminosité", -1, 1, 0.01]]],
+  ["Couleurs par teinte", false, "hsl"],
+  ["Courbes", false, "curves"],
+  ["Virage partiel", false, [["splitSH", "Ombres : teinte", 0, 360, 1, "hue"], ["splitSS", "Ombres : force", 0, 1, 0.01],
+    ["splitHH", "Hautes lumières : teinte", 0, 360, 1, "hue"], ["splitHS", "Hautes lumières : force", 0, 1, 0.01], ["splitBal", "Équilibre", -1, 1, 0.01]]],
+  ["Looks rapides", false, [["shadowsTeal", "Ombres bleu-vert", 0, 2, 0.01], ["highlightsWarm", "Hautes lumières chaudes", 0, 2, 0.01]]],
+  ["Mélangeur de canaux", false, [["mixRR", "Rouge ← rouge", -1, 2, 0.01], ["mixRG", "Rouge ← vert", -1, 2, 0.01], ["mixRB", "Rouge ← bleu", -1, 2, 0.01],
+    ["mixGR", "Vert ← rouge", -1, 2, 0.01], ["mixGG", "Vert ← vert", -1, 2, 0.01], ["mixGB", "Vert ← bleu", -1, 2, 0.01],
+    ["mixBR", "Bleu ← rouge", -1, 2, 0.01], ["mixBG", "Bleu ← vert", -1, 2, 0.01], ["mixBB", "Bleu ← bleu", -1, 2, 0.01]]],
+  ["Intensité", true, [["strength", "Intensité du look", 0, 1, 0.01]]],
 ];
-const editor = { view: new LutView($("#edCanvas")), params: Object.assign({}, LutMath.DEFAULTS), current: null, timer: null };
+const editor = { view: new LutView($("#edCanvas")), params: Object.assign({}, LutMath.DEFAULTS), current: null, timer: null, hslBand: "red", curveCh: "master", open: {} };
+const fmtV = (v, step) => (step >= 1 ? String(Math.round(v)) : (+v).toFixed(2));
+function sliderEl(label, min, max, step, get, set, def, kind) {
+  const d = document.createElement("div");
+  d.className = "slider" + (kind === "hue" ? " hue" : "");
+  d.innerHTML = `<div class="top"><span>${esc(I18N.t(label))}</span><span class="v"></span></div><input type="range" min="${min}" max="${max}" step="${step}">`;
+  const inp = $("input", d), v = $(".v", d);
+  inp.value = get(); v.textContent = fmtV(get(), step);
+  inp.oninput = () => { set(+inp.value); v.textContent = fmtV(inp.value, step); scheduleEditor(); };
+  inp.ondblclick = () => { inp.value = def; inp.oninput(); };
+  return d;
+}
 function buildSliders() {
   const box = $("#sliders");
   box.innerHTML = "";
-  for (const [k, label, min, max, step] of SLIDERS) {
-    const d = document.createElement("div");
-    d.className = "slider";
-    d.innerHTML = `<div class="top"><span>${label}</span><span class="v"></span></div><input type="range" min="${min}" max="${max}" step="${step}">`;
-    const inp = $("input", d), v = $(".v", d);
-    inp.value = editor.params[k];
-    v.textContent = (+inp.value).toFixed(2);
-    inp.oninput = () => { editor.params[k] = +inp.value; v.textContent = (+inp.value).toFixed(2); scheduleEditor(); };
-    inp.ondblclick = () => { inp.value = LutMath.DEFAULTS[k]; inp.oninput(); };
-    box.appendChild(d);
+  const P = editor.params;
+  for (const [title, openDef, items] of LUT_SECTIONS) {
+    const det = document.createElement("details");
+    det.className = "lut-sec";
+    det.open = editor.open[title] !== undefined ? editor.open[title] : openDef;
+    det.ontoggle = () => (editor.open[title] = det.open);
+    det.innerHTML = `<summary>${esc(I18N.t(title))}</summary>`;
+    const body = document.createElement("div");
+    det.appendChild(body);
+    if (items === "hsl") buildHsl(body);
+    else if (items === "curves") buildCurves(body);
+    else for (const [k, label, min, max, step, kind] of items)
+      body.appendChild(sliderEl(label, min, max, step, () => P[k], (x) => (P[k] = x), LutMath.DEFAULTS[k], kind));
+    box.appendChild(det);
   }
+  $("#edInput").value = P.input || "vlog";
+  inputNote();
 }
+function buildHsl(body) {
+  const P = editor.params;
+  const seg = document.createElement("div");
+  seg.className = "seg small wrap hsl-seg";
+  seg.innerHTML = LutMath.HSL_BANDS.map(([id, label, h]) => `<button data-b="${id}" class="${id === editor.hslBand ? "on" : ""}" style="--sw:hsl(${h},80%,55%)">${esc(I18N.t(label))}</button>`).join("");
+  body.appendChild(seg);
+  const sl = document.createElement("div");
+  body.appendChild(sl);
+  const draw = () => {
+    sl.innerHTML = "";
+    const b = editor.hslBand, cur = () => (P.hsl && P.hsl[b]) || [0, 0, 0];
+    const put = (i, x) => { const v = cur().slice(); v[i] = x; P.hsl = Object.assign({}, P.hsl || {}, { [b]: v }); };
+    sl.appendChild(sliderEl("Teinte", -40, 40, 1, () => cur()[0], (x) => put(0, x), 0));
+    sl.appendChild(sliderEl("Saturation", -1, 1, 0.01, () => cur()[1], (x) => put(1, x), 0));
+    sl.appendChild(sliderEl("Luminosité", -1, 1, 0.01, () => cur()[2], (x) => put(2, x), 0));
+  };
+  seg.querySelectorAll("button").forEach((btn) => (btn.onclick = () => {
+    editor.hslBand = btn.dataset.b;
+    seg.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === btn));
+    draw();
+  }));
+  draw();
+}
+// éditeur de courbes : clic = ajouter un point, glisser = déplacer, double-clic = retirer
+function buildCurves(body) {
+  const P = editor.params, CH = [["master", "Global", "#e6e6e6"], ["r", "Rouge", "#ff5a5a"], ["g", "Vert", "#5ad46a"], ["b", "Bleu", "#5a8cff"]];
+  const seg = document.createElement("div");
+  seg.className = "seg small";
+  seg.innerHTML = CH.map(([id, label]) => `<button data-c="${id}" class="${id === editor.curveCh ? "on" : ""}">${esc(I18N.t(label))}</button>`).join("");
+  const cv = document.createElement("canvas");
+  cv.width = 280; cv.height = 280; cv.className = "lut-curve";
+  const foot = document.createElement("div");
+  foot.className = "row mt";
+  foot.innerHTML = `<span class="muted small grow">${esc(I18N.t("Clic : ajouter un point. Glisser : déplacer. Double-clic sur un point : le retirer."))}</span><button class="small">${esc(I18N.t("Réinitialiser"))}</button>`;
+  body.append(seg, cv, foot);
+  const pts = () => ((P.curves || {})[editor.curveCh]) || [[0, 0], [1, 1]];
+  const setPts = (a) => { P.curves = Object.assign({}, P.curves || {}, { [editor.curveCh]: a }); scheduleEditor(); draw(); };
+  const W = cv.width, H = cv.height, toX = (x) => x * (W - 1), toY = (y) => (1 - y) * (H - 1);
+  function draw() {
+    const x = cv.getContext("2d");
+    x.clearRect(0, 0, W, H);
+    x.strokeStyle = "rgba(255,255,255,.08)"; x.lineWidth = 1;
+    for (let i = 1; i < 4; i++) { x.beginPath(); x.moveTo(toX(i / 4), 0); x.lineTo(toX(i / 4), H); x.moveTo(0, toY(i / 4)); x.lineTo(W, toY(i / 4)); x.stroke(); }
+    x.strokeStyle = "rgba(255,255,255,.18)"; x.beginPath(); x.moveTo(0, H); x.lineTo(W, 0); x.stroke();
+    for (const [id, , col] of CH) {
+      const T = LutMath.curveTable(((P.curves || {})[id]) || null);
+      if (!T && id !== editor.curveCh) continue;
+      x.strokeStyle = col; x.globalAlpha = id === editor.curveCh ? 1 : 0.35; x.lineWidth = id === editor.curveCh ? 2 : 1;
+      x.beginPath();
+      for (let i = 0; i <= 100; i++) { const u = i / 100, v = T ? T[Math.round(u * 1023)] : u; i ? x.lineTo(toX(u), toY(v)) : x.moveTo(toX(u), toY(v)); }
+      x.stroke();
+    }
+    x.globalAlpha = 1;
+    x.fillStyle = (CH.find((c) => c[0] === editor.curveCh) || CH[0])[2];
+    for (const [a, b] of pts()) { x.beginPath(); x.arc(toX(a), toY(b), 5, 0, 7); x.fill(); }
+  }
+  let drag = -1;
+  const pos = (e) => { const r = cv.getBoundingClientRect(); return [Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), Math.min(1, Math.max(0, 1 - (e.clientY - r.top) / r.height))]; };
+  const near = (p) => pts().findIndex(([a, b]) => Math.hypot((a - p[0]) * W, (b - p[1]) * H) < 10);
+  cv.onpointerdown = (e) => {
+    const p = pos(e); let i = near(p);
+    const a = pts().map((q) => q.slice());
+    if (i < 0) { a.push(p); a.sort((u, v) => u[0] - v[0]); i = a.findIndex((q) => q[0] === p[0] && q[1] === p[1]); setPts(a); }
+    drag = i; cv.setPointerCapture(e.pointerId);
+  };
+  cv.onpointermove = (e) => {
+    if (drag < 0) return;
+    const a = pts().map((q) => q.slice()), p = pos(e);
+    const lo = drag > 0 ? a[drag - 1][0] + 0.01 : 0, hi = drag < a.length - 1 ? a[drag + 1][0] - 0.01 : 1;
+    a[drag] = [drag === 0 ? 0 : drag === a.length - 1 ? 1 : Math.min(hi, Math.max(lo, p[0])), p[1]];
+    if (drag === 0 && a.length > 1) a[0][0] = Math.min(a[0][0], a[1][0] - 0.01);
+    setPts(a);
+  };
+  cv.onpointerup = () => (drag = -1);
+  cv.ondblclick = (e) => {
+    const i = near(pos(e)), a = pts().map((q) => q.slice());
+    if (i > 0 && i < a.length - 1) { a.splice(i, 1); setPts(a); }
+  };
+  seg.querySelectorAll("button").forEach((btn) => (btn.onclick = () => {
+    editor.curveCh = btn.dataset.c;
+    seg.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === btn));
+    draw();
+  }));
+  $("button", foot).onclick = () => setPts([[0, 0], [1, 1]]);
+  draw();
+}
+$("#edInput").innerHTML = Object.entries(LutMath.PROFILES).map(([id, p]) => `<option value="${id}">${esc(I18N.t(p.name))}</option>`).join("");
+function inputNote() {
+  const v = editor.params.input || "vlog";
+  $("#edInputNote").textContent = v === "vlog" ? "" : I18N.t(v === "rec709"
+    ? "Pour des photos ou une vidéo déjà « normales ». Le .vlt n'est utile que pour une caméra Lumix en V-Log."
+    : "Pour la vidéo de cette marque en montage (.cube). Le .vlt, lui, ne sert que sur une Lumix en V-Log. Ouvre une image de ton appareil pour régler le look.");
+}
+$("#edInput").onchange = (e) => { editor.params.input = e.target.value; inputNote(); scheduleEditor(); };
 function scheduleEditor() {
   clearTimeout(editor.timer);
   editor.timer = setTimeout(() => { editor.current = LutMath.generate(editor.params, 33); editor.view.setLut(editor.current); }, 30);
 }
 $("#edTemplate").innerHTML = Object.keys(LutMath.TEMPLATES).map((t) => `<option>${esc(t)}</option>`).join("");
-$("#edTemplate").onchange = (e) => { editor.params = Object.assign({}, LutMath.DEFAULTS, LutMath.TEMPLATES[e.target.value]); buildSliders(); scheduleEditor(); };
+$("#edTemplate").onchange = (e) => { editor.params = Object.assign({}, LutMath.DEFAULTS, LutMath.TEMPLATES[e.target.value], { input: editor.params.input || "vlog" }); buildSliders(); scheduleEditor(); };
 $("#edCompare").onchange = (e) => { editor.view.split = e.target.checked ? 0.5 : 0; editor.view.render(); };
 const loadImageUrl = async (url) => createImageBitmap(await (await fetch(url)).blob());
 $("#edImgDemo").onclick = async () => editor.view.setImage(await loadImageUrl("/web/demo_vlog.jpg"));

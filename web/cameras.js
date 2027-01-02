@@ -291,6 +291,28 @@ const CAM_MODELS = {
   other: [["Autre appareil", "", "Tous", 0, "no", ""]],
 };
 
+// Direct par USB (mode webcam) et HDMI — recensement janvier 2027 (manuels et pages d'assistance des fabricants)
+// Modèles reconnus comme une webcam sans logiciel (UVC/UAC) : le direct marche dans LensForge avec un simple câble USB.
+const CAM_UVC = new Set(["DC-S5M2X", "DC-S1M2", "DC-S1RM2", "DC-S1M2ES", "DC-GH7",
+  "ILCE-7M4", "ILCE-7SM3", "ILCE-7RM5", "ILCE-7M5", "ILCE-7CR", "ILCE-7CM2", "ILCE-1", "ILCE-1M2", "ILCE-9M3", "ILCE-6700",
+  "ILME-FX3", "ILME-FX30", "ZV-E1", "ZV-E10", "ZV-E10M2", "ZV-1", "ZV-1M2", "ZV-1F",
+  "EOS R5m2", "EOS R6m3", "EOS R8", "EOS R50 V", "Z 6_3", "Z f", "Z 5_2", "Z 50_2",
+  "X-H2S", "X-H2", "X-T5", "X-T50", "X-S20", "X100VI", "GFX100 II",
+  "OM-3", "Osmo Pocket 3", "Osmo Action 5 Pro", "Osmo Action 4"]);
+// Logiciel webcam gratuit de la marque (le PC voit alors l'appareil comme une webcam) et modèles pris en charge
+const CAM_WEBCAM_APP = {
+  panasonic: { app: "LUMIX Webcam Software", codes: ["DC-BS1H", "DC-S1", "DC-S1R", "DC-S1H", "DC-S5", "DC-S5M2", "DC-S9", "DC-BGH1", "DC-GH5", "DC-GH5S", "DC-GH5M2", "DC-G9", "DC-G9M2", "DC-G97", "DC-G100", "DC-GH6"] },
+  sony: { app: "Imaging Edge Webcam", from: 2014 },
+  canon: { app: "EOS Webcam Utility", from: 2016 },
+  nikon: { app: "Nikon Webcam Utility", from: 2014 },
+  fujifilm: { app: "FUJIFILM X Webcam", from: 2016 },
+  om: { app: "OM Webcam", from: 2016 },
+  gopro: { app: "GoPro Webcam", from: 2020 },
+};
+// sans sortie HDMI : pas de carte de capture possible
+const CAM_NO_HDMI = new Set(["dji", "insta360"]);
+const CAM_NO_HDMI_MODELS = new Set(["GR IIIx", "GR III", "GR II"]);
+
 const Cameras = {
   brand(id) { return CAM_BRANDS.find((b) => b.id === id) || CAM_BRANDS[CAM_BRANDS.length - 1]; },
   models(brandId) {
@@ -329,7 +351,19 @@ const Cameras = {
       ["LensFocus (empilement)", "yes"],
       ["LUT .vlt dans la caméra", pana ? (m.year >= 2019 ? "yes" : "warn") : "no"],
       ["LUT .cube pour le montage", "yes"],
+      ...this.usbLive(m).rows,
     ];
+  },
+  // retour vidéo par câble : mode webcam USB (natif ou avec le logiciel de la marque) et HDMI avec une carte de capture
+  usbLive(m) {
+    if (!m || m.brand === "other") return { rows: [["Direct par USB ou HDMI (Contrôle → Source)", "warn"]], uvc: false, app: "", hdmi: true };
+    const code = m.code || "", uvc = CAM_UVC.has(code), w = CAM_WEBCAM_APP[m.brand];
+    const app = !uvc && w && (w.codes ? w.codes.includes(code) : m.year >= (w.from || 0)) ? w.app : "";
+    const hdmi = !CAM_NO_HDMI.has(m.brand) && !CAM_NO_HDMI_MODELS.has(code);
+    return { uvc, app, hdmi, rows: [
+      [uvc ? "Direct par USB (webcam, sans logiciel)" : app ? "Direct par USB avec « " + app + " »" : "Direct par USB (webcam)", uvc ? "yes" : app ? "app" : "no"],
+      ["Direct par HDMI avec une carte de capture", hdmi ? "yes" : "no"],
+    ] };
   },
 };
 window.Cameras = Cameras;

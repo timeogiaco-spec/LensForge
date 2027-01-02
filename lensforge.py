@@ -32,8 +32,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import exif
 import media
 import miseajour
+import sequences
 
-VERSION = "4.0.3"
+VERSION = "4.1.0"
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 FROZEN = bool(getattr(sys, "frozen", False))          # True dans le .exe (PyInstaller)
 RES_DIR = getattr(sys, "_MEIPASS", APP_DIR)            # fichiers fournis (interface, LUT d'origine, demo)
@@ -240,6 +241,7 @@ def tr(text):
 
 
 media.TR = tr
+media.IMPORTS_FILE = os.path.join(DATA_DIR, "imports.json")
 
 
 def apply_prefs(prefs):
@@ -993,6 +995,8 @@ class Handler(BaseHTTPRequestHandler):
                                    "state": cam.state})
         if path == "/api/live":
             return self.stream_live(cam)
+        if path == "/api/seq":
+            return self.send_json(STATE["seq"].status())
         if path == "/api/update":
             up = STATE["updater"]
             return self.send_json(dict(up.status(), download=up.progress(),
@@ -1084,6 +1088,20 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json({"ok": True, "path": media.save_image(q.get("folder"), q.get("name"), data)})
         if path == "/api/export":
             return self.send_json(self.handle_export())
+        if path == "/api/save-video":
+            q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+            n = int(self.headers.get("Content-Length") or 0)
+            fmt = (q.get("format") or ["webm"])[0]
+            if fmt not in ("mp4", "webm") or not 0 < n < 4 * 1024 * 1024 * 1024:
+                return self.send_json({"ok": False, "error": "requête invalide"}, 400)
+            data = self.rfile.read(n)
+            try:
+                p = media.save_bytes(None, None, "." + fmt, data, exact=(q.get("path") or [""])[0])
+            except PermissionError as e:
+                return self.send_json({"ok": False, "error": str(e)})
+            except OSError as e:
+                return self.send_json({"ok": False, "error": "écriture impossible : %s" % e})
+            return self.send_json({"ok": True, "path": p, "size": len(data)})
         if path == "/api/restore":
             n = int(self.headers.get("Content-Length") or 0)
             if not 0 < n < 200 * 1024 * 1024:
@@ -1095,6 +1113,11 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json(media.list_local(body.get("path", "")))
         if path == "/api/media/camera/list":
             return self.send_json(media.list_camera(cam))
+        if path == "/api/media/new-on-card":
+            r = media.new_on_card(body.get("path", ""))
+            return self.send_json({"ok": r.get("ok"), "count": len(r.get("files", [])), "dcim": r.get("dcim"), "error": r.get("error")})
+        if path == "/api/media/import-new":
+            return self.send_json(media.import_new(body.get("path", "")))
         if path == "/api/media/import":
             items = body.get("items") or []
             if not items:
@@ -1193,6 +1216,13 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json(cam.start_stream())
         if path == "/api/stream/stop":
             return self.send_json(cam.stop_stream())
+        if path == "/api/seq/focus":
+            return self.send_json(STATE["seq"].start_focus(body.get("count", 10), body.get("step", "normal"),
+                                                           body.get("direction", "far"), body.get("delay", 1.5)))
+        if path == "/api/seq/interval":
+            return self.send_json(STATE["seq"].start_interval(body.get("every", 5), body.get("count", 0)))
+        if path == "/api/seq/stop":
+            return self.send_json(STATE["seq"].stop())
         if path == "/api/update/check":
             return self.send_json(STATE["updater"].check())
         if path == "/api/update/install":
@@ -1485,7 +1515,7 @@ def main():
         cam.device_name = safe_name(dn, 20)
     if not demo:
         save_json(CONFIG_FILE, config)
-    STATE.update(camera=cam, config=config, demo=demo, updater=miseajour.Updater(VERSION, FROZEN))
+    STATE.update(camera=cam, config=config, demo=demo, updater=miseajour.Updater(VERSION, FROZEN), seq=sequences.Sequencer(cam))
     threading.Thread(target=cam.monitor_loop, daemon=True).start()
     threading.Thread(target=STATE["updater"].loop, args=(lambda: load_prefs().get("checkUpdates", True) is not False,),
                      daemon=True).start()

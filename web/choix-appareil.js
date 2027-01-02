@@ -2,8 +2,8 @@
 "use strict";
 
 const CHEV = '<svg class="cdd-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
-const FEAT_ICON = { yes: ["✓", "ok"], warn: ["!", "warn"], soon: ["⏳", "soon"], no: ["✕", "no"] };
-const FEAT_WORD = { yes: "Oui", warn: "À vérifier", soon: "Pas encore", no: "Non" };
+const FEAT_ICON = { yes: ["✓", "ok"], app: ["✓", "ok"], warn: ["!", "warn"], soon: ["⏳", "soon"], no: ["✕", "no"] };
+const FEAT_WORD = { yes: "Oui", app: "Avec logiciel", warn: "À vérifier", soon: "Pas encore", no: "Non" };
 
 function brandSummary(id) {
   const ms = Cameras.models(id);

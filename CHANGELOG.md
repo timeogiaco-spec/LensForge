@@ -2,6 +2,17 @@
 
 Numéro de version : `X.Y.Z`. **Y** augmente à chaque ajout de fonctions, **Z** pour les petites corrections, **X** pour les grands changements.
 
+## 4.1.0 — 2 janvier 2027
+- **Direct pour tous les appareils** : nouvelle source « USB ou carte de capture HDMI » dans Contrôle. N'importe quel appareil en mode webcam USB, ou par sa sortie HDMI avec une carte de capture, s'affiche avec très peu de délai, en haute définition, avec les LUT et les aides.
+- **Outils de moniteur** : focus peaking (couleur et sensibilité réglables), fausses couleurs pour l'exposition, noir et blanc, guides de cadrage (2.39:1, 1.85:1, 16:9, 1:1, 4:5, 9:16), zone de sécurité et plein écran (double-clic sur l'image).
+- **Éditeur de LUT bien plus complet** : profils d'entrée de toutes les marques (V-Log, S-Log3, Canon Log 3, N-Log, F-Log, F-Log2, image normale), roues de couleur ombres / tons moyens / hautes lumières, courbes (globale, rouge, vert, bleu), couleurs par teinte, virage partiel, mélangeur de canaux, ombres et hautes lumières, vibrance, intensité du look et nouveaux modèles.
+- **Série LensFocus pilotée** : LensForge prend lui-même la série en Wi-Fi (une photo, la mise au point avance, une photo…) puis la met dans la pile.
+- **Intervallomètre** dans Contrôle (une photo toutes les X secondes) et **time-lapse** : les photos sélectionnées deviennent une vidéo MP4 ou WebM (12 à 60 images/s, jusqu'à la 4K, fondu possible).
+- **HDR et panorama** dans Photos : fusion d'une série en bracketing (rendu naturel, petits décalages corrigés) et assemblage de photos qui se recouvrent, puis ouverture dans l'éditeur.
+- **Retouche par lot** : une LUT et des réglages appliqués à toutes les photos sélectionnées, enregistrées à part (originaux intacts).
+- **Import automatique** : en branchant une carte SD, LensForge propose de copier seulement les fichiers jamais importés.
+- **Compatibilité** : chaque fiche d'appareil indique maintenant si le direct marche par USB (webcam, avec ou sans logiciel de la marque) et par HDMI.
+
 ## 4.0.3 — 2 janvier 2027
 - **Correction de la mise à jour automatique** : « Mettre à jour » s'arrêtait sur « Le dossier … est utilisé ». L'installateur lancé par LensForge héritait de son dossier et ne pouvait donc pas le remplacer. Il en sort maintenant tout de suite, et si le dossier reste bloqué (fenêtre de l'explorateur ouverte dessus…), il remplace les fichiers un par un au lieu d'abandonner.
 

@@ -111,7 +111,12 @@ class FakeHandler(BaseHTTPRequestHandler):
                 CAM["rec"] = "on"
             elif val == "video_recstop":
                 CAM["rec"] = "off"
+            elif val == "capture":
+                CAM["shots"] = CAM.get("shots", 0) + 1
             body = reply("ok")
+        elif mode == "camctrl" and typ == "focus":
+            CAM["focus"] = max(0, min(1000, CAM.get("focus", 500) + {"tele-fast": 40, "tele-normal": 10, "wide-normal": -10, "wide-fast": -40}.get(val, 0)))
+            body = "ok,%d,1000" % CAM["focus"]
         elif mode == "accctrl":
             body = reply("ok")
         elif mode == "getsetting":

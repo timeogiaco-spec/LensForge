@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-4.0.3-ff7a0a" alt="version 4.0.3">
+  <img src="https://img.shields.io/badge/version-4.1.0-ff7a0a" alt="version 4.1.0">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-3d9bff" alt="Windows 10 et 11">
   <img src="https://img.shields.io/badge/langues-FR%20%C2%B7%20EN%20%C2%B7%20DE%20%C2%B7%20IT%20%C2%B7%20ES%20%C2%B7%20PT-4fd16b" alt="français, anglais, allemand, italien, espagnol, portugais">
 </p>
@@ -45,17 +45,22 @@ Sans installation : télécharge `LensForge_portable.zip`, décompresse-le et la
 - **Connexion** : « Rechercher la caméra », puis un bouton **Connecter** par caméra trouvée (connexion automatique s'il n'y en a qu'une), avec un petit son.
 - **Mes appareils** : chaque caméra connectée est mémorisée avec son nom, son modèle, sa date de dernière connexion, tes notes et son look du direct. Reconnexion en un clic, ou automatique au lancement.
 - **Contrôle** : retour vidéo en direct fluide en 640 × 360 (le maximum des Lumix en Wi-Fi), avec passage automatique en 320 × 184 si le Wi-Fi faiblit, LUT, avant / après, histogramme, zébra et grille des tiers ; boutons Photo et REC.
+- **Direct par USB ou HDMI, pour tous les appareils** : un appareil en mode webcam USB, ou sa sortie HDMI avec une carte de capture, s'affiche en haute définition avec très peu de délai, avec les LUT et les aides.
+- **Outils de moniteur** : focus peaking, fausses couleurs, noir et blanc, guides de cadrage (2.39:1, 1.85:1, 16:9, 1:1, 4:5, 9:16), zone de sécurité et plein écran.
+- **Intervallomètre** : une photo toutes les X secondes, pour les time-lapses.
 - **Réglages caméra** : ISO, vitesse, ouverture, balance des blancs, mise au point… à la molette de la souris.
 - **Presets** : garde tes réglages préférés (avec leur LUT) et rappelle-les en un clic.
 
 ### 🖼 Photos
 - **Galerie** de la carte SD, en Wi-Fi ou par lecteur de carte / USB : sélection multiple, visionneuse avec zoom, copie sur le PC.
 - **Éditeur photo** (dans l'esprit de Snapseed) : réglages avec bouton Auto, courbes, balance des blancs, couleurs par teinte, **recadrage et redressement automatiques**, perspective, agrandir, sélectif, pinceau, **correction** (efface un objet ou une personne), effet de focus, vignettage, portrait, texte, cadres, looks et LUT `.cube`, double exposition, et des filtres combinables (HDR, film, noir et blanc, drama, vintage…).
-- **LensFocus** : empilement de mise au point avec alignement automatique, trois méthodes de fusion, **protection anti-fantômes** (vagues, nuages, personnes qui bougent) et choix du nombre de cœurs du processeur.
+- **LensFocus** : empilement de mise au point avec alignement automatique, trois méthodes de fusion, **protection anti-fantômes** (vagues, nuages, personnes qui bougent) et choix du nombre de cœurs du processeur. La série peut être **prise par LensForge** sur une Lumix en Wi-Fi.
+- **HDR** (fusion d'une série en bracketing), **panorama** (assemblage de photos qui se recouvrent), **time-lapse** (vidéo MP4 ou WebM à partir des photos) et **retouche par lot** (une LUT et des réglages sur toutes les photos sélectionnées).
+- **Import automatique** : en branchant une carte SD, LensForge propose de copier seulement les fichiers jamais importés.
 - **Enregistrer / Enregistrer sous…** en JPEG, PNG, WebP, HEIF, TIFF ou PDF, en gardant l'appareil, les réglages, la date et le GPS (ou en les retirant).
 
 ### 🎨 Outils
-- **LUT** : éditeur de looks pour le V-Log (image d'exemple neutre encodée en V-Log : scène, mire de couleurs et gamme de gris), import `.cube`, export `.cube` et `.vlt`.
+- **LUT** : éditeur de looks complet (profils d'entrée V-Log, S-Log3, Canon Log 3, N-Log, F-Log, F-Log2 ou image normale ; roues de couleur, courbes, couleurs par teinte, virage partiel, mélangeur de canaux, intensité), import `.cube`, export `.cube` et `.vlt`.
 - **Carte SD** : copie des LUT sur la carte, prêtes à charger dans la caméra.
 
 ### ⚙ Logiciel
@@ -95,9 +100,10 @@ Quel que soit l'appareil, ces fonctions marchent :
 | Fonction | Panasonic Lumix | Autres marques |
 |---|---|---|
 | Connexion, Contrôle, Réglages caméra, Presets, direct | ✅ Wi-Fi | voir ci-dessus |
+| Direct par USB (mode webcam) ou HDMI (carte de capture) | ✅ | ✅ selon le modèle (voir la fiche) |
 | Photos — carte en Wi-Fi | ✅ | ❌ |
 | Photos — carte SD ou dossier | ✅ JPEG, RAW .RW2, vidéos | ✅ JPEG, vidéos |
-| Éditeur photo, LensFocus, LUT `.cube` | ✅ | ✅ JPEG, PNG, WebP… |
+| Éditeur photo, LensFocus, HDR, panorama, time-lapse, lot, LUT `.cube` | ✅ | ✅ JPEG, PNG, WebP… |
 | LUT `.vlt` dans la caméra | ✅ | ❌ |
 
 Chaque marque a son propre protocole de pilotage : LensForge parle celui de Panasonic. « Pas encore géré » veut dire que le langage de pilotage de la marque est connu et documenté, mais que LensForge ne le parle pas encore : il faut l'ajouter au logiciel (rien à faire de ton côté).

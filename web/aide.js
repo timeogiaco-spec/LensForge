@@ -25,31 +25,38 @@ const HELP = [
     <ul><li><b>Modifier</b> : donne-lui un nom (« S5D de Timéo », « Caméra B du tournage »), une couleur et des notes (objectif, réglages habituels, propriétaire…).</li>
     <li>Le <b>look du direct</b> choisi dans Contrôle est retenu pour chaque caméra.</li>
     <li><b>Oublier</b> retire la caméra de la liste ; elle revient dès que tu la reconnectes.</li></ul>` },
-  { id: "control", icon: "🎥", title: "Contrôle et retour vidéo", page: "control", keys: "direct live retour video look lut histogramme zebra grille photo rec enregistrer molette",
+  { id: "control", icon: "🎥", title: "Contrôle et retour vidéo", page: "control", keys: "direct live retour video look lut histogramme zebra grille photo rec enregistrer molette usb hdmi webcam capture peaking fausses couleurs guides plein ecran intervallometre",
     body: `<ul><li><b>▶ Démarrer</b> lance le retour vidéo de la caméra (en V-Log, l'image est grise et douce : c'est normal).</li>
     <li><b>Look</b> applique une LUT au direct pour voir le rendu final. « Avant / après » compare les deux.</li>
     <li><b>Histogramme</b>, <b>zébra</b> (zones trop claires) et <b>grille des tiers</b> aident à exposer et cadrer.</li>
     <li>Sous l'image, chaque réglage (ISO, vitesse, ouverture…) se change à la <b>molette de la souris</b>.</li>
-    <li><b>◉ Photo</b> et <b>● REC</b> déclenchent la caméra.</li></ul>` },
+    <li><b>◉ Photo</b> et <b>● REC</b> déclenchent la caméra.</li>
+    <li><b>Source</b> : « Wi-Fi de la Lumix », ou « USB ou carte de capture HDMI » pour n'importe quel appareil (mode webcam USB, ou sortie HDMI avec une carte de capture) : très peu de délai et une image en haute définition.</li>
+    <li><b>Aides</b> : focus peaking (les zones nettes se colorent), fausses couleurs (violet = bouché, vert = gris 18 %, rose = peau, rouge = brûlé), noir et blanc, guides de cadrage et zone de sécurité. Double-clic sur l'image ou « Plein écran » pour l'agrandir, Échap pour revenir.</li>
+    <li><b>Intervallomètre</b> (caméra Lumix en Wi-Fi) : une photo toutes les X secondes ; ensuite, Photos → Time-lapse en fait une vidéo.</li></ul>` },
   { id: "settings", icon: "🎛", title: "Réglages caméra", page: "settings", keys: "iso vitesse ouverture balance blancs reglages detecter molette mise au point",
     body: `<p>« <b>Détecter les réglages</b> » demande à la caméra ce qu'elle accepte en Wi-Fi ; chaque réglage devient une carte à molette.</p>
     <p>Certains réglages ne peuvent pas être changés à distance (ils sont listés en bas de la page) : c'est une limite de la caméra, pas du logiciel.</p>` },
   { id: "presets", icon: "🗂", title: "Presets", page: "presets", keys: "preset presets c1 c2 c3 profil capturer appliquer",
     body: `<p>Un preset garde un ensemble de réglages de la caméra et une LUT.</p>
     <ol><li>Règle la caméra comme tu veux.</li><li>« + Nouveau » puis « Capturer » : les valeurs actuelles sont copiées.</li><li>Plus tard, « Appliquer » remet tout en un clic, LUT du direct comprise.</li></ol>` },
-  { id: "lut", icon: "🎨", title: "LUT : créer un look", page: "editor", keys: "lut look cube vlt v-log etalonnage couleur mire image exemple importer exporter",
+  { id: "lut", icon: "🎨", title: "LUT : créer un look", page: "editor", keys: "lut look cube vlt v-log s-log canon log n-log f-log etalonnage couleur roues courbes melangeur mire image exemple importer exporter",
     body: `<ul><li>Pars d'un modèle (Teal & Orange, Film chaud…) puis ajuste les curseurs.</li>
+    <li><b>Image d'entrée</b> : choisis le profil de ton appareil (V-Log, S-Log3, Canon Log 3, N-Log, F-Log, F-Log2) ou « Image normale » pour des photos. La LUT convertit ce profil en image normale, puis applique ton look.</li>
+    <li>Les réglages sont rangés par sections : base, tons, <b>roues de couleur</b> (ombres, tons moyens, hautes lumières), <b>couleurs par teinte</b>, <b>courbes</b> (clic pour ajouter un point, double-clic pour l'enlever), virage partiel, mélangeur de canaux et intensité du look.</li>
     <li>L'<b>image d'exemple</b> est une scène neutre et une mire de couleurs <b>encodées en V-Log</b>, comme une vraie vidéo de la caméra : la LUT s'affiche exactement comme elle rendra. « Image de la caméra » (page Contrôle) ou « Ouvrir une image V-Log » utilisent tes propres images.</li>
     <li>Regarde la <b>gamme de gris</b> : elle montre comment la LUT garde les ombres (−6) et les hautes lumières (+6).</li>
     <li>« Enregistrer » crée un fichier <code>.cube</code> (montage) et <code>.vlt</code> (caméra). Importe aussi tes <code>.cube</code>.</li>
     <li>Une image déjà retouchée (JPEG) n'est pas en V-Log : la LUT s'y appliquerait deux fois. Utilise une image V-Log.</li></ul>` },
   { id: "sd", icon: "💾", title: "Copier les LUT sur la carte SD", page: "sd", keys: "carte sd copier lut vlt camera emplacement",
     body: `<ol><li>Mets la carte SD de la caméra dans le PC.</li><li>Coche les LUT à copier et choisis la carte.</li><li>« Copier » : les fichiers <code>.vlt</code> vont à la racine de la carte.</li><li>Sur la caméra : menu <b>Photo style → Bibliothèque LUT</b> pour les charger (4 emplacements sur S5 / S5D).</li></ol>` },
-  { id: "photos", icon: "🖼", title: "Photos : galerie et import", page: "photos", keys: "photos galerie carte import copier dossier selection zoom rw2 raw",
+  { id: "photos", icon: "🖼", title: "Photos : galerie et import", page: "photos", keys: "photos galerie carte import copier dossier selection zoom rw2 raw hdr panorama time-lapse timelapse video lot automatique",
     body: `<ul><li>Lis la carte <b>en Wi-Fi</b> (caméra connectée) ou un <b>dossier</b> (lecteur de carte, câble USB).</li>
     <li>Clic pour sélectionner, Maj+clic pour une plage. « Copier sur le PC » range les photos dans le dossier choisi dans Paramètres.</li>
     <li>Double-clic : visionneuse avec zoom à la molette (clic sur le % pour voir les pixels).</li>
-    <li>Sélectionne plusieurs photos puis « LensFocus » pour les empiler.</li></ul>` },
+    <li>Sélectionne plusieurs photos puis « LensFocus » pour les empiler.</li>
+    <li>Avec plusieurs photos sélectionnées : <b>HDR</b> (fusionne une série en bracketing), <b>Panorama</b> (assemble des photos qui se recouvrent d'environ un tiers), <b>Time-lapse</b> (vidéo MP4 ou WebM) et <b>Retouche par lot</b> (une LUT et des réglages sur toutes les photos, enregistrées dans Images\\LensForge\\Lot).</li>
+    <li><b>Import automatique de la carte</b> (onglet Carte SD ou dossier) : quand tu branches une carte, LensForge propose de copier seulement les fichiers jamais importés.</li></ul>` },
   { id: "editor", icon: "✎", title: "Éditeur photo", page: "retouch", keys: "editeur retouche reglages filtres recadrer redresser correction effacer texte cadre export",
     body: `<ul><li><b>Outils</b> : réglages (avec bouton Auto), détails, courbes, balance des blancs, couleurs, recadrage (et recadrage auto), rotation et redressement auto, perspective, agrandir, sélectif, pinceau, correction, effet de focus, vignettage, portrait, texte, cadres, looks, double exposition.</li>
     <li><b>Filtres</b> : HDR, film, noir et blanc, drama… ils se combinent.</li>
@@ -60,7 +67,8 @@ const HELP = [
     <p><b>Pour réussir :</b></p>
     <ul><li>Appareil sur <b>trépied</b>, même cadrage, même exposition.</li>
     <li>Sur la S5D : <b>bracketing de mise au point</b> (10 à 30 photos en macro, 3 à 5 en paysage).</li>
-    <li>Évite ce qui bouge ; sinon la <b>protection anti-fantômes</b> prend ces zones dans une seule photo.</li></ul>
+    <li>Évite ce qui bouge ; sinon la <b>protection anti-fantômes</b> prend ces zones dans une seule photo.</li>
+    <li>Sur une Lumix connectée en Wi-Fi, « <b>Prendre la série avec la caméra</b> » fait tout : une photo, la mise au point avance d'un cran, une autre photo… puis la série arrive dans la pile.</li></ul>
     <p>« Rapide », « Équilibré » et « Qualité max » règlent tout d'un coup. Moins de cœurs = PC plus frais mais calcul plus long.</p>` },
   { id: "save", icon: "📤", title: "Enregistrer et exporter", page: "retouch", keys: "enregistrer sous exporter format jpeg png tiff heif pdf gps infos dossier",
     body: `<ul><li><b>Enregistrer sous…</b> (Ctrl+Maj+S) ouvre l'explorateur : tu choisis le dossier, le nom et le format.</li>

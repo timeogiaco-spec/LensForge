@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """LensForge - photos : carte SD de la camera (Wi-Fi / DLNA), dossiers locaux
 (camera en USB "stockage", lecteur de carte), miniatures, import."""
+import json
 import os
 import re
 import shutil
@@ -225,9 +226,9 @@ def _remember_dir(d):
 
 SAVE_FILTERS = [("jpeg", "JPEG", "*.jpg;*.jpeg"), ("png", "PNG", "*.png"), ("webp", "WebP", "*.webp"),
                 ("heif", "HEIF", "*.heic;*.heif"), ("tiff", "TIFF", "*.tif;*.tiff"), ("pdf", "PDF", "*.pdf"),
-                ("zip", "Sauvegarde LensForge", "*.zip")]
+                ("zip", "Sauvegarde LensForge", "*.zip"), ("mp4", "Vidéo MP4", "*.mp4"), ("webm", "Vidéo WebM", "*.webm")]
 EXT_FORMAT = {".jpg": "jpeg", ".jpeg": "jpeg", ".png": "png", ".webp": "webp", ".heic": "heif", ".heif": "heif",
-              ".tif": "tiff", ".tiff": "tiff", ".pdf": "pdf", ".zip": "zip"}
+              ".tif": "tiff", ".tiff": "tiff", ".pdf": "pdf", ".zip": "zip", ".mp4": "mp4", ".webm": "webm"}
 
 
 TR = lambda s: s   # noqa: E731 - traduction des boites Windows, remplacee par lensforge.py (langue choisie)
@@ -237,7 +238,7 @@ def pick_save(name, folder=None, fmt="jpeg", formats=None):
     """Boite Windows « Enregistrer sous » (explorateur de fichiers). Renvoie le chemin choisi ou ""."""
     folder = folder if folder and os.path.isdir(folder) else PHOTOS_DIR
     os.makedirs(folder, exist_ok=True)
-    flt = [f for f in SAVE_FILTERS if (f[0] in formats if formats else f[0] != "zip")]
+    flt = [f for f in SAVE_FILTERS if (f[0] in formats if formats else f[0] not in ("zip", "mp4", "webm"))]
     idx = next((i for i, f in enumerate(flt) if f[0] == fmt), 0)
     ext = flt[idx][2].split(";")[0][1:] if flt else ".jpg"
     base = re.sub(r'[<>:"/\\|?*]', "_", os.path.splitext(name or "image")[0]).strip() or "image"
@@ -539,6 +540,68 @@ def start_import(cam, items):
 
     threading.Thread(target=run, daemon=True).start()
     return job
+
+
+# ---- import automatique : seulement les fichiers jamais importés de cette carte ----
+MEDIA_EXT = {".jpg", ".jpeg", ".rw2", ".raw", ".arw", ".cr2", ".cr3", ".nef", ".raf", ".orf", ".dng", ".heic", ".heif",
+             ".mp4", ".mov", ".mts"}
+IMPORTS_FILE = None     # registre des fichiers deja importes (defini par lensforge.py)
+
+
+def _imports():
+    try:
+        with open(IMPORTS_FILE, "r", encoding="utf-8") as f:
+            return set(json.load(f))
+    except (OSError, ValueError, TypeError):
+        return set()
+
+
+def new_on_card(root, limit=20000):
+    """Fichiers photo/vidéo de la carte (dossier DCIM) jamais importés."""
+    if not root or not os.path.isdir(root):
+        return {"ok": False, "error": "Dossier introuvable : %s" % root}
+    root = os.path.realpath(root)
+    start = next((os.path.join(root, c) for c in ("DCIM", "dcim") if os.path.isdir(os.path.join(root, c))), None)
+    if not start:
+        return {"ok": True, "files": [], "dcim": False}
+    ALLOWED_ROOTS.add(root)
+    seen, out = _imports(), []
+    for dirpath, _dirs, files in os.walk(start):
+        for fn in files:
+            if os.path.splitext(fn)[1].lower() not in MEDIA_EXT:
+                continue
+            p = os.path.join(dirpath, fn)
+            try:
+                st = os.stat(p)
+            except OSError:
+                continue
+            key = "%s|%d|%d" % (fn.lower(), st.st_size, int(st.st_mtime))
+            if key not in seen:
+                out.append({"path": p, "key": key, "size": st.st_size})
+            if len(out) >= limit:
+                break
+    return {"ok": True, "files": out, "dcim": True}
+
+
+def import_new(root):
+    r = new_on_card(root)
+    if not r.get("ok") or not r["files"]:
+        return dict(r, job=None)
+    files = r["files"]
+    job = start_import(None, [{"src": "local", "jpg": f["path"], "name": os.path.basename(f["path"])} for f in files])
+
+    def remember():
+        while not job["finished"]:
+            time.sleep(0.5)
+        bad = {e.split(" : ")[0] for e in job["errors"]}
+        keys = _imports() | {f["key"] for f in files if os.path.basename(f["path"]) not in bad}
+        try:
+            with open(IMPORTS_FILE, "w", encoding="utf-8") as fh:
+                json.dump(sorted(keys)[-200000:], fh)
+        except (OSError, TypeError):
+            pass
+    threading.Thread(target=remember, daemon=True).start()
+    return {"ok": True, "job": job, "count": len(files)}
 
 
 def export_dir(dest):

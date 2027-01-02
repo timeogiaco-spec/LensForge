@@ -112,6 +112,17 @@
       </div>
       <div class="panel">
         <div class="card">
+          <h3>Source</h3>
+          <select id="liveSrc"><option value="wifi">Wi-Fi de la Lumix</option><option value="usb">USB ou carte de capture HDMI</option></select>
+          <div id="usbBox" class="hidden">
+            <label class="lbl">Appareil vidéo</label>
+            <div class="row"><select id="usbDev" class="grow"><option value="">Choisi par Windows</option></select><button id="usbRefresh" class="small" title="Actualiser la liste">↻</button></div>
+            <label class="lbl">Qualité demandée</label>
+            <select id="usbRes"><option value="2160">Maximum (jusqu'à 4K)</option><option value="1080" selected>Full HD 1920 × 1080</option><option value="720">HD 1280 × 720 (plus léger)</option></select>
+            <div class="muted small mt">Marche avec tous les appareils : en mode webcam USB, ou par leur sortie HDMI avec une carte de capture. Délai très faible.</div>
+          </div>
+        </div>
+        <div class="card">
           <h3>Look</h3>
           <select id="liveLut"></select>
           <label class="lbl">Avant / après <span id="splitVal" class="muted"></span></label>
@@ -123,6 +134,23 @@
           <label class="switch"><input type="checkbox" id="optZebra"><span></span>Zébra</label>
           <input type="range" id="zebraLevel" min="70" max="100" value="95" title="Seuil du zébra">
           <label class="switch"><input type="checkbox" id="optGrid"><span></span>Grille des tiers</label>
+          <label class="switch"><input type="checkbox" id="optPeak"><span></span>Focus peaking</label>
+          <div class="row" id="peakRow"><select id="peakCol" class="grow" title="Couleur du peaking"><option value="1,0.2,0.2">Rouge</option><option value="0.2,1,0.3">Vert</option><option value="0.2,0.6,1">Bleu</option><option value="1,0.9,0.2">Jaune</option><option value="1,1,1">Blanc</option></select><input type="range" id="peakSens" min="1" max="10" value="5" title="Sensibilité du peaking" class="grow"></div>
+          <label class="switch"><input type="checkbox" id="optFalse"><span></span>Fausses couleurs</label>
+          <div class="fc-legend hidden" id="fcLegend"><span style="background:#8c33bf">bouché</span><span style="background:#2659f2">sombre</span><span style="background:#33cc4d">gris 18 %</span><span style="background:#f28ca6">peau</span><span style="background:#fad933">très clair</span><span style="background:#f22626">brûlé</span></div>
+          <label class="switch"><input type="checkbox" id="optMono"><span></span>Noir et blanc</label>
+          <label class="lbl">Guides de cadrage</label>
+          <select id="guideSel"><option value="0">Aucun</option><option value="2.39">Cinéma 2.39:1</option><option value="1.85">Cinéma 1.85:1</option><option value="1.7778">16:9</option><option value="1">Carré 1:1</option><option value="0.8">Portrait 4:5</option><option value="0.5625">Vertical 9:16</option></select>
+          <label class="switch"><input type="checkbox" id="optSafe"><span></span>Zone de sécurité (90 %)</label>
+          <button id="btnFull" class="mt w100">⛶ Plein écran</button>
+        </div>
+        <div class="card">
+          <h3>Intervallomètre</h3>
+          <div class="row"><label class="lbl grow">Une photo toutes les <input type="number" id="ivEvery" min="1" max="3600" value="5" style="width:70px"> s</label></div>
+          <label class="lbl">Nombre de photos (0 = jusqu'à l'arrêt) <input type="number" id="ivCount" min="0" max="100000" value="120" style="width:90px"></label>
+          <div class="muted small" id="ivInfo"></div>
+          <div class="row mt"><button id="ivGo" class="primary grow">▶ Démarrer</button><button id="ivStop" class="hidden grow">■ Arrêter</button></div>
+          <div class="muted small mt" id="ivMsg"></div>
         </div>
         <div class="card">
           <h3>Direct</h3>
@@ -130,9 +158,9 @@
           <div class="kv"><span>Affiché</span><b id="kvShow">—</b></div>
           <div class="kv"><span>Taille</span><b id="kvSize">—</b></div>
           <div class="kv"><span>Débit</span><b id="kvRate">—</b></div>
-          <label class="lbl">Qualité du direct</label>
+          <div id="wifiQual"><label class="lbl">Qualité du direct</label>
           <select id="lvSize"><option value="auto">Automatique (recommandé)</option><option value="vga">Haute : 640 × 360, le maximum en Wi-Fi</option><option value="qvga">Légère : 320 × 184, pour un Wi-Fi faible</option></select>
-          <div class="muted small mt" id="lvNote">En Wi-Fi, les Lumix envoient le direct en 640 × 360 au maximum.</div>
+          <div class="muted small mt" id="lvNote">En Wi-Fi, les Lumix envoient le direct en 640 × 360 au maximum.</div></div>
           <button id="btnSnap" class="mt w100">Image → éditeur de LUT</button>
         </div>
       </div>
@@ -179,6 +207,9 @@
         </div>
       </div>
       <div class="panel card">
+        <label class="lbl">Image d'entrée (profil de l'appareil)</label>
+        <select id="edInput"></select>
+        <div class="muted small" id="edInputNote"></div>
         <label class="lbl">Modèle de départ</label>
         <select id="edTemplate"></select>
         <div id="sliders"></div>
@@ -230,6 +261,7 @@
       <select id="localDrive"></select>
       <button id="btnPick">Choisir un dossier…</button>
       <button id="btnLocalList" class="primary">Afficher</button>
+      <label class="switch" title="Quand une carte SD est branchée, LensForge propose d'importer les photos jamais importées"><input type="checkbox" id="optAutoImport"><span></span>Import automatique de la carte</label>
     </div>
     <div class="gtools">
       <div class="seg small" id="kindSeg"><button data-k="all" class="on">Tout</button><button data-k="photo">Photos</button><button data-k="raw">RAW</button><button data-k="video">Vidéos</button></div>
@@ -244,6 +276,10 @@
       <button id="gImport" class="primary">⬇ Copier sur le PC</button>
       <button id="gRetouch">✎ Éditer</button>
       <button id="gStack">Empiler avec LensFocus</button>
+      <button id="gHdr" title="Fusionner des photos prises à des expositions différentes">HDR</button>
+      <button id="gPano" title="Assembler des photos qui se recouvrent">Panorama</button>
+      <button id="gTimelapse" title="Faire une vidéo avec les photos">Time-lapse</button>
+      <button id="gBatch" title="Appliquer une LUT ou des réglages à toutes les photos">Retouche par lot</button>
       <button id="gOpenDir" class="small">Ouvrir le dossier LensForge</button>
     </div>
     <div id="gProgress" class="progress hidden"><i></i><span></span></div>
@@ -299,6 +335,17 @@
           <button id="cfOpenDir" class="small">📂 Ouvrir le dossier</button>
         </div>
         <div class="muted small cf-dest" id="cfDest"></div>
+        <details class="card mt" id="cfShoot">
+          <summary><b>📷 Prendre la série avec la caméra (Wi-Fi)</b> <span class="muted small">Lumix connectée</span></summary>
+          <p class="muted small">Fais la mise au point sur le plan le plus <b>proche</b> (en MF de préférence), sur trépied. LensForge prend une photo, avance la mise au point d'un cran, reprend une photo… puis importe la série ici. Astuce : le bracketing de mise au point intégré à la caméra (menu Photo) est encore plus précis.</p>
+          <div class="row wrap">
+            <label class="lbl">Photos <input type="number" id="cfsCount" min="2" max="200" value="15" style="width:80px"></label>
+            <label class="lbl">Pas <select id="cfsStep"><option value="fin">Fin (macro)</option><option value="normal" selected>Normal</option><option value="large">Large (paysage)</option></select></label>
+            <label class="lbl">Sens <select id="cfsDir"><option value="far">Du proche vers le loin</option><option value="near">Du loin vers le proche</option></select></label>
+            <label class="lbl">Pause (s) <input type="number" id="cfsDelay" min="0.5" max="10" step="0.5" value="1.5" style="width:70px"></label>
+          </div>
+          <div class="row mt"><button id="cfsGo" class="primary">▶ Lancer la série</button><button id="cfsStop" class="hidden">■ Arrêter</button><span class="muted small grow" id="cfsMsg"></span></div>
+        </details>
         <div class="card mt">
           <div class="head-row"><h3>Images de la pile <span id="cfCount" class="muted"></span></h3>
             <label class="btn small">+ Fichiers du PC<input type="file" id="cfFiles" accept="image/jpeg,image/png" multiple hidden></label>
@@ -532,5 +579,6 @@
 <script src="/web/aide.js"></script>
 <script src="/web/choix-appareil.js"></script>
 <script src="/web/maj.js"></script>
+<script src="/web/atelier.js"></script>
 </body>
 </html>
