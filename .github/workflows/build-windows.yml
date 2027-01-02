@@ -1,9 +1,13 @@
 name: Construire l'installateur LensForge
 
-# Se lance quand tu publies une version (tag "v3.6"...) ou a la main
-# depuis l'onglet "Actions" de GitHub.
+# Se lance :
+#  - a chaque envoi sur main : si VERSION (lensforge.py) n'a pas encore de release, la version est
+#    construite et publiee toute seule, avec les nouveautes du CHANGELOG ;
+#  - quand une release est creee a la main (tag "v4.0.3"...) ;
+#  - a la main depuis l'onglet "Actions" de GitHub.
 on:
   push:
+    branches: [main]
     tags: ["v*"]
   workflow_dispatch:
 
@@ -15,15 +19,29 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
+      - name: Version et nouveautes
+        id: v
+        shell: bash
+        run: |
+          V=$(python -c "import re;print(re.search(r'^VERSION = \"([^\"]+)\"', open('lensforge.py', encoding='utf-8').read(), re.M).group(1))")
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          if git ls-remote --tags origin "refs/tags/v$V" | grep -q .; then echo "new=false" >> "$GITHUB_OUTPUT"; else echo "new=true" >> "$GITHUB_OUTPUT"; fi
+          python outils/notes_version.py "$V" > notes.md
+          cat notes.md
+
       - name: Construire LensForge_Setup.exe et la version portable
+        if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch' || steps.v.outputs.new == 'true'
         run: python installateur/construire.py --ci
 
       - name: Garder les fichiers (onglet Actions > Artifacts)
+        if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch' || steps.v.outputs.new == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: LensForge-windows
@@ -31,7 +49,7 @@ jobs:
             dist/LensForge_Setup.exe
             dist/LensForge_portable.zip
 
-      - name: Publier dans les Releases
+      - name: Publier dans les Releases (release creee a la main)
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
@@ -39,3 +57,16 @@ jobs:
             dist/LensForge_Setup.exe
             dist/LensForge_portable.zip
           generate_release_notes: true
+
+      - name: Publier la nouvelle version (envoi sur main)
+        if: github.ref == 'refs/heads/main' && steps.v.outputs.new == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.v.outputs.version }}
+          name: LensForge ${{ steps.v.outputs.version }}
+          target_commitish: ${{ github.sha }}
+          body_path: notes.md
+          make_latest: true
+          files: |
+            dist/LensForge_Setup.exe
+            dist/LensForge_portable.zip
