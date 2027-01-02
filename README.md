@@ -74,6 +74,10 @@ Sans installation : télécharge `LensForge_portable.zip`, décompresse-le et la
 
 Tout se calcule sur ton PC (processeur et carte graphique), sans IA en ligne. Internet ne sert qu'à vérifier s'il existe une nouvelle version (désactivable dans Paramètres).
 
+## Sur téléphone : LensForge Mobile
+
+Le direct de ta Lumix sur **iPhone** et **Android**, en Wi-Fi, avec les looks, le zébra, le peaking, les fausses couleurs, la photo, le REC et les réglages. Télécharge-la dans les [Releases « LensForge Mobile »](../../releases?q=mobile) : `LensForge-Mobile.apk` pour Android, `LensForge-Mobile-iOS.ipa` pour iPhone (à installer avec Sideloadly ou AltStore). Détails dans [mobile/README.md](mobile/README.md).
+
 ## Connecter la caméra
 
 1. Sur le téléphone : coupe le Bluetooth et ferme Lumix Sync.
