@@ -1,0 +1,14 @@
+# créés à la construction (tool/prepare.py, flutter create)
+android/
+ios/
+build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.metadata
+pubspec.lock
+assets/i18n/
+test/
+*.iml
+.idea/
+Payload/

@@ -1,0 +1,23 @@
+name: lensforge_mobile
+description: "LensForge Mobile : direct, LUT et pilotage Wi-Fi de la Panasonic Lumix depuis le téléphone."
+publish_to: "none"
+
+# version de l'application : X.Y.Z+numéro de build (le numéro augmente à chaque version)
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.3.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/luts/
+    - assets/i18n/
+    - assets/icon.png
+  shaders:
+    - shaders/live.frag

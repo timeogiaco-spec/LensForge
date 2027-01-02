@@ -3225,5 +3225,180 @@
 "LensForge non può controllare questa fotocamera in Wi-Fi. Usa <b>Foto</b> (scheda SD o cartella) e il live view via <b>USB o HDMI</b> in Controllo.",
 "LensForge no puede controlar esta cámara por Wi-Fi. Usa <b>Fotos</b> (tarjeta SD o carpeta) y la vista en directo por <b>USB o HDMI</b> en Control.",
 "O LensForge não consegue controlar esta câmara em Wi-Fi. Usa <b>Fotos</b> (cartão SD ou pasta) e a visualização em direto por <b>USB ou HDMI</b> em Controlo."
+],
+"1. Trouver la caméra": [
+"1. Find the camera",
+"1. Kamera finden",
+"1. Trova la fotocamera",
+"1. Buscar la cámara",
+"1. Encontrar a câmara"
+],
+"2. État": [
+"2. Status",
+"2. Status",
+"2. Stato",
+"2. Estado",
+"2. Estado"
+],
+"Arrêter": [
+"Stop",
+"Stoppen",
+"Ferma",
+"Detener",
+"Parar"
+],
+"Astuce : coupe le Bluetooth et ferme Lumix Sync, sinon la caméra reste occupée avec l'appli.": [
+"Tip: turn off Bluetooth and close Lumix Sync, otherwise the camera stays busy with the app.",
+"Tipp: Schalte Bluetooth aus und schließe Lumix Sync, sonst bleibt die Kamera mit der App beschäftigt.",
+"Consiglio: disattiva il Bluetooth e chiudi Lumix Sync, altrimenti la fotocamera resta occupata con l'app.",
+"Consejo: apaga el Bluetooth y cierra Lumix Sync; si no, la cámara sigue ocupada con la app.",
+"Dica: desliga o Bluetooth e fecha o Lumix Sync, senão a câmara fica ocupada com a app."
+],
+"Aucune caméra trouvée. Vérifie que le téléphone est sur le Wi-Fi de la caméra, ou entre son adresse.": [
+"No camera found. Check that the phone is on the camera's Wi-Fi, or enter its address.",
+"Keine Kamera gefunden. Prüfe, ob das Telefon im WLAN der Kamera ist, oder gib ihre Adresse ein.",
+"Nessuna fotocamera trovata. Controlla che il telefono sia sul Wi-Fi della fotocamera, o inserisci il suo indirizzo.",
+"No se ha encontrado ninguna cámara. Comprueba que el teléfono está en el Wi-Fi de la cámara, o introduce su dirección.",
+"Nenhuma câmara encontrada. Verifica se o telemóvel está no Wi-Fi da câmara, ou introduz o seu endereço."
+],
+"Auto": [
+"Auto",
+"Auto",
+"Auto",
+"Auto",
+"Auto"
+],
+"Caméra : [Wi-Fi] → [Fonction Wi-Fi] → [Nouvelle connexion] → Prise de vue et affichage à distance. Puis connecte le téléphone au Wi-Fi affiché par la caméra.": [
+"Camera: [Wi-Fi] → [Wi-Fi Function] → [New Connection] → Remote Shooting & View. Then connect the phone to the Wi-Fi shown by the camera.",
+"Kamera: [WLAN] → [WLAN-Funktion] → [Neue Verbindung] → Fernaufnahme & Anzeige. Verbinde dann das Telefon mit dem von der Kamera angezeigten WLAN.",
+"Fotocamera: [Wi-Fi] → [Funzione Wi-Fi] → [Nuova connessione] → Scatto e visione remoti. Poi collega il telefono al Wi-Fi mostrato dalla fotocamera.",
+"Cámara: [Wi-Fi] → [Función Wi-Fi] → [Nueva conexión] → Disparo y visualización remotos. Luego conecta el teléfono al Wi-Fi que muestra la cámara.",
+"Câmara: [Wi-Fi] → [Função Wi-Fi] → [Nova ligação] → Disparo e visualização remotos. Depois liga o telemóvel ao Wi-Fi mostrado pela câmara."
+],
+"Celle du téléphone": [
+"Phone language",
+"Sprache des Telefons",
+"Quella del telefono",
+"La del teléfono",
+"A do telemóvel"
+],
+"Connecte la caméra pour voir ses réglages.": [
+"Connect the camera to see its settings.",
+"Verbinde die Kamera, um ihre Einstellungen zu sehen.",
+"Connetti la fotocamera per vederne le regolazioni.",
+"Conecta la cámara para ver sus ajustes.",
+"Liga a câmara para ver os seus ajustes."
+],
+"Connectée à {0}": [
+"Connected to {0}",
+"Verbunden mit {0}",
+"Connessa a {0}",
+"Conectada a {0}",
+"Ligada a {0}"
+],
+"Démarrer": [
+"Start",
+"Starten",
+"Avvia",
+"Iniciar",
+"Iniciar"
+],
+"Démarrer le direct": [
+"Start live view",
+"Live-Bild starten",
+"Avvia il live view",
+"Iniciar la vista en directo",
+"Iniciar a visualização em direto"
+],
+"Haute qualité : 640 × 360 (sinon 320 × 184, pour un Wi-Fi faible)": [
+"High quality: 640 × 360 (otherwise 320 × 184, for weak Wi-Fi)",
+"Hohe Qualität: 640 × 360 (sonst 320 × 184, für schwaches WLAN)",
+"Alta qualità: 640 × 360 (altrimenti 320 × 184, per un Wi-Fi debole)",
+"Alta calidad: 640 × 360 (si no, 320 × 184, para un Wi-Fi débil)",
+"Alta qualidade: 640 × 360 (senão 320 × 184, para um Wi-Fi fraco)"
+],
+"Le direct de ta Lumix en Wi-Fi, avec les looks et les aides de LensForge. Logiciel libre et gratuit, non officiel : Panasonic et LUMIX sont des marques de Panasonic.": [
+"Your Lumix live view over Wi-Fi, with LensForge's looks and aids. Free, open-source, unofficial software: Panasonic and LUMIX are trademarks of Panasonic.",
+"Das Live-Bild deiner Lumix über WLAN, mit den Looks und Hilfen von LensForge. Freie, kostenlose, inoffizielle Software: Panasonic und LUMIX sind Marken von Panasonic.",
+"Il live view della tua Lumix in Wi-Fi, con i look e gli aiuti di LensForge. Software libero e gratuito, non ufficiale: Panasonic e LUMIX sono marchi di Panasonic.",
+"La vista en directo de tu Lumix por Wi-Fi, con los looks y las ayudas de LensForge. Software libre y gratuito, no oficial: Panasonic y LUMIX son marcas de Panasonic.",
+"A visualização em direto da tua Lumix em Wi-Fi, com os looks e as ajudas do LensForge. Software livre e gratuito, não oficial: Panasonic e LUMIX são marcas da Panasonic."
+],
+"LensForge Mobile {0}": [
+"LensForge Mobile {0}",
+"LensForge Mobile {0}",
+"LensForge Mobile {0}",
+"LensForge Mobile {0}",
+"LensForge Mobile {0}"
+],
+"Les iPhone ne lisent pas les cartes de capture HDMI ni les appareils en mode webcam : sur iPhone, le direct passe par le Wi-Fi de la caméra (environ 0,2 s de délai).": [
+"iPhones can't read HDMI capture cards or cameras in webcam mode: on iPhone, live view goes through the camera's Wi-Fi (about 0.2 s of delay).",
+"iPhones können weder HDMI-Capture-Karten noch Kameras im Webcam-Modus lesen: Auf dem iPhone läuft das Live-Bild über das WLAN der Kamera (etwa 0,2 s Verzögerung).",
+"Gli iPhone non leggono le schede di acquisizione HDMI né le fotocamere in modalità webcam: su iPhone il live view passa dal Wi-Fi della fotocamera (circa 0,2 s di ritardo).",
+"Los iPhone no leen capturadoras HDMI ni cámaras en modo webcam: en iPhone, la vista en directo pasa por el Wi-Fi de la cámara (unos 0,2 s de retardo).",
+"Os iPhone não leem placas de captura HDMI nem câmaras em modo webcam: no iPhone, a visualização em direto passa pelo Wi-Fi da câmara (cerca de 0,2 s de atraso)."
+],
+"Lire les réglages de la caméra": [
+"Read the camera settings",
+"Kameraeinstellungen lesen",
+"Leggi le regolazioni della fotocamera",
+"Leer los ajustes de la cámara",
+"Ler os ajustes da câmara"
+],
+"Look": [
+"Look",
+"Look",
+"Look",
+"Look",
+"Look"
+],
+"Par câble": [
+"By cable",
+"Per Kabel",
+"Via cavo",
+"Por cable",
+"Por cabo"
+],
+"Photo": [
+"Photo",
+"Foto",
+"Foto",
+"Foto",
+"Foto"
+],
+"REC": [
+"REC",
+"REC",
+"REC",
+"REC",
+"REC"
+],
+"Recherche…": [
+"Searching…",
+"Suche…",
+"Ricerca…",
+"Buscando…",
+"A procurar…"
+],
+"Se déconnecter": [
+"Disconnect",
+"Trennen",
+"Disconnetti",
+"Desconectar",
+"Desligar"
+],
+"Stop": [
+"Stop",
+"Stopp",
+"Stop",
+"Stop",
+"Parar"
+],
+"{0} i/s": [
+"{0} fps",
+"{0} B/s",
+"{0} fps",
+"{0} fps",
+"{0} fps"
 ]
 }
