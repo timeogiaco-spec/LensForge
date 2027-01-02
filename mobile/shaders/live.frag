@@ -17,9 +17,17 @@ uniform sampler2D uLut;
 
 out vec4 fragColor;
 
+// sur OpenGL ES (certains Android), les textures données par Flutter sont retournées verticalement
+vec2 fixUv(vec2 t) {
+#ifdef IMPELLER_TARGET_OPENGLES
+  t.y = 1.0 - t.y;
+#endif
+  return t;
+}
+
 vec3 texel(vec2 ij) {
   vec2 q = clamp(ij, vec2(0.0), uTex - 1.0);
-  return texture(uImg, (q + 0.5) / uTex).rgb;
+  return texture(uImg, fixUv((q + 0.5) / uTex)).rgb;
 }
 
 vec3 img(vec2 uv) {
@@ -32,7 +40,7 @@ vec3 img(vec2 uv) {
 }
 
 vec3 lutAt(float r, float g, float b) {
-  return texture(uLut, vec2((b * uN + r + 0.5) / (uN * uN), (g + 0.5) / uN)).rgb;
+  return texture(uLut, fixUv(vec2((b * uN + r + 0.5) / (uN * uN), (g + 0.5) / uN))).rgb;
 }
 
 vec3 lut3(vec3 c) {

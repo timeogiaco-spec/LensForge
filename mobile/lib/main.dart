@@ -4,6 +4,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 
 import 'catalog.dart';
 import 'i18n.dart';
@@ -12,7 +13,7 @@ import 'lumix.dart';
 import 'lut.dart';
 
 const kAccent = Color(0xFFFF7A0A);
-const kVersion = '1.0.0';
+const kVersion = '1.0.1';
 
 late SharedPreferences prefs;
 final cam = Lumix();
@@ -75,6 +76,14 @@ Future<void> main() async {
   }
   await looks.load();
   app.load();
+  // l'écran reste allumé pendant le direct
+  var awake = false;
+  cam.addListener(() {
+    if (cam.live != awake) {
+      awake = cam.live;
+      WakelockPlus.toggle(enable: awake).catchError((_) {});
+    }
+  });
   runApp(const LensForgeApp());
 }
 
