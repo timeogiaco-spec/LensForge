@@ -3,8 +3,8 @@
 <h1 align="center">LensForge</h1>
 
 <p align="center">
-  <b>Le logiciel Windows pour piloter ta Panasonic Lumix, retoucher tes photos et empiler tes mises au point.</b><br>
-  Pensé pour la Lumix S5 / S5D · gratuit · non officiel<br>
+  <b>Le logiciel Windows pour trier, retoucher et empiler tes photos, quel que soit ton appareil, et piloter ta Panasonic Lumix en Wi-Fi.</b><br>
+  Plus de 200 appareils photo recensés · gratuit · non officiel<br>
 </p>
 
 <p align="center">
