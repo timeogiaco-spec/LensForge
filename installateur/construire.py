@@ -193,7 +193,7 @@ def build(opts):
                *add_data(os.path.join(ROOT, "web"), "web"), *add_data(os.path.join(ROOT, "luts"), "luts"),
                *add_data(os.path.join(ROOT, "demo_carte"), "demo_carte"),
                *add_data(os.path.join(ROOT, "CHANGELOG.md"), "."),
-               "--hidden-import", "fake_camera", "--distpath", app_dist, "--workpath", app_work, "--specpath", BUILD,
+               "--hidden-import", "fake_camera", "--hidden-import", "fake_autres", "--distpath", app_dist, "--workpath", app_work, "--specpath", BUILD,
                os.path.join(ROOT, "lensforge.py")]
         if heif:
             cmd[-1:-1] = ["--collect-all", "pillow_heif"]

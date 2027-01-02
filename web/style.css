@@ -490,3 +490,8 @@ body.noanim .upd-dot { animation: none; }
 .slider.hue input[type=range] { -webkit-appearance: none; appearance: none; height: 8px; margin: 8px 0; }
 .slider.hue input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 2px solid #222; box-shadow: 0 1px 3px rgba(0,0,0,.5); }
 @media (max-width: 1000px) { #page-editor .control > div:first-child, #page-control .control > .viewer { position: static; } }
+/* pilotage expérimental (autres marques) */
+.cpill.exp { color: #2fc8d6; background: color-mix(in srgb, #2fc8d6 14%, transparent); border-color: color-mix(in srgb, #2fc8d6 35%, transparent); }
+.cres.exp { --st: #2fc8d6; } .cdd-right.exp { color: #2fc8d6; }
+.drv-list select { width: 100%; }
+.cfeat.exp .cfi { color: #2fc8d6; background: color-mix(in srgb, #2fc8d6 16%, transparent); }

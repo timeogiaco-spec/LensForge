@@ -2,6 +2,12 @@
 
 Numéro de version : `X.Y.Z`. **Y** augmente à chaque ajout de fonctions, **Z** pour les petites corrections, **X** pour les grands changements.
 
+## 4.2.0 — 2 janvier 2027
+- **Pilotage d'autres marques (expérimental)** : LensForge parle maintenant la CCAPI de **Canon**, la Camera Remote API des **Sony** 2013-2017, OI.Share des **OM System / Olympus**, Image Sync des **Ricoh / Pentax** et Open GoPro des **GoPro**. Choisis ton appareil, puis Connexion → Rechercher.
+- Selon l'appareil : direct en Wi-Fi, photo, REC, intervallomètre, **réglages** (ouverture, vitesse, ISO… pour Canon et Sony) et série LensFocus prise par LensForge (Canon). Ces pilotes suivent la documentation des protocoles mais n'ont pas encore été essayés sur de vrais appareils : dis ce qui marche ou pas.
+- La page **Contrôle** s'adapte à l'appareil : sans pilotage Wi-Fi, elle propose directement le direct par USB ou HDMI. Réglages caméra, Presets et Carte SD restent réservés aux Lumix.
+- Le bouton **REC** se met à jour tout de suite sur les Lumix.
+
 ## 4.1.0 — 2 janvier 2027
 - **Direct pour tous les appareils** : nouvelle source « USB ou carte de capture HDMI » dans Contrôle. N'importe quel appareil en mode webcam USB, ou par sa sortie HDMI avec une carte de capture, s'affiche avec très peu de délai, en haute définition, avec les LUT et les aides.
 - **Outils de moniteur** : focus peaking (couleur et sensibilité réglables), fausses couleurs pour l'exposition, noir et blanc, guides de cadrage (2.39:1, 1.85:1, 16:9, 1:1, 4:5, 9:16), zone de sécurité et plein écran (double-clic sur l'image).

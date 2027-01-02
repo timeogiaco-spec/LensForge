@@ -50,6 +50,11 @@ $("#cfsGo").onclick = async () => {
   await Seq.start("/api/seq/focus", { count, step: $("#cfsStep").value, direction: $("#cfsDir").value, delay: +$("#cfsDelay").value || 1.5 },
     async (s) => {
       if (s.error || !s.done) return;
+      if (STATUS.driver) {       // autres marques : pas de lecture de la carte en Wi-Fi
+        $("#cfsMsg").textContent = I18N.t("{0} photos prises. Copie-les depuis la carte SD (Photos → Carte SD / dossier), puis ajoute-les à la pile.", s.done);
+        Notify.play("done");
+        return;
+      }
       $("#cfsMsg").textContent = I18N.t("Lecture de la carte de la caméra…");
       try {
         const list = await api("/api/media/camera/list", {});

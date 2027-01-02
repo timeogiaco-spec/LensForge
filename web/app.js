@@ -39,7 +39,11 @@ const store = {
     return d;
   },
   set(k, v) {
+    if (k === "camera" && (this.data.camera || {}).brand !== (v || {}).brand) {
+      try { STATUS.connected = false; STATUS.device = null; } catch (e) { /* pas encore prêt */ }   // autre marque : le serveur change de pilote
+    }
     if (v === null || v === undefined) delete this.data[k]; else this.data[k] = v;
+    if (k === "camera") setTimeout(() => { this.flush(); if (typeof refreshStatus === "function") setTimeout(refreshStatus, 300); }, 0);
     try { if (v === null || v === undefined) localStorage.removeItem("ls_" + k); else localStorage.setItem("ls_" + k, JSON.stringify(v)); } catch (e) { /* indisponible */ }
     this.pending[k] = v === undefined ? null : v;
     clearTimeout(this.timer);
@@ -216,7 +220,7 @@ function buildDials() {
   const bar = $("#dialBar"), grid = $("#dialGrid");
   bar.innerHTML = ""; grid.innerHTML = "";
   if (!SUPPORTED.length) {
-    bar.innerHTML = '<div class="muted small">Connecte la caméra puis « Détecter les réglages » (page Connexion) pour afficher les molettes ici.</div>';
+    bar.innerHTML = window.CamUi && CamUi.lumix === false ? "" : '<div class="muted small">Connecte la caméra puis « Détecter les réglages » (page Connexion) pour afficher les molettes ici.</div>';
     grid.innerHTML = '<div class="muted">Clique sur « Détecter les réglages ».</div>';
     return;
   }
@@ -284,6 +288,16 @@ $("#btnDiscover").onclick = async () => {
   let list = [];
   try { list = await api("/api/discover", {}); } catch (e) { list = []; }
   btn.disabled = false;
+  if (!list.length && STATUS.driver) {
+    const h = (CAM_DRIVER_CAPS[STATUS.driver.brand] || {}).host;
+    box.innerHTML = `<div class="small bad-t">${esc(I18N.t("Aucun appareil trouvé."))}</div>
+      <ol class="small">
+        <li>${esc(I18N.t("Allume le Wi-Fi de l'appareil (voir ci-dessus)."))}</li>
+        <li>${esc(I18N.t("Connecte le PC à ce Wi-Fi."))}</li>
+        <li>${esc(h ? I18N.t("Relance la recherche, ou entre {0} puis « Utiliser ».", h) : I18N.t("Entre l'adresse IP affichée par l'appareil puis « Utiliser »."))}</li>
+      </ol>`;
+    return;
+  }
   if (!list.length) {
     const ips = (STATUS.pc_ips || []).join(", ") || "aucune";
     box.innerHTML = `<div class="small bad-t">Aucune caméra trouvée.</div>
@@ -334,11 +348,16 @@ async function doConnect(quiet = false) {
     msg(m, "Connectée.", true);
     Notify.play("camera");
     await afterConnect(r);
-    if (quiet) { toast("Caméra connectée : réglages, batterie et carte disponibles."); probe(true); }
+    if (r.driver) { if (!quiet) showPage("control"); CamUi.loadSettings(); }
+    else if (quiet) { toast("Caméra connectée : réglages, batterie et carte disponibles."); probe(true); }
     else if (await probe()) showPage("control");
     return true;
   }
-  if (!quiet) {
+  if (!quiet && STATUS.driver) {
+    const d = r.details || {};
+    msg(m, I18N.t("L'appareil ne répond pas ({0}).\n• Vérifie le Wi-Fi et l'adresse.\n• Ferme l'appli de la marque sur le téléphone.",
+      (d.state && (d.state.error || d.state.result)) || I18N.t("pas de réponse")), false);
+  } else if (!quiet) {
     const d = r.details || {};
     msg(m, I18N.t("La caméra ne répond pas ({0}).\n• Vérifie le Wi-Fi et l'adresse.\n• Accepte la demande sur la caméra puis réessaie.\n• Ferme Lumix Sync sur le téléphone.",
       (d.state && (d.state.error || d.state.result)) || I18N.t("pas de réponse")), false);
@@ -453,12 +472,13 @@ function applySrcUi() {
   const s = liveSrc();
   $("#liveSrc").value = s;
   $("#usbBox").classList.toggle("hidden", s !== "usb");
-  $("#wifiQual").classList.toggle("hidden", s === "usb");
+  $("#wifiQual").classList.toggle("hidden", s === "usb" || !!(window.CamUi && CamUi.caps && !CamUi.caps.lumix));
 }
 $("#liveSrc").onchange = async (e) => {
   const was = live.on;
   if (was) await stopLive();
   store.set("liveSrc", e.target.value);
+  store.set("liveSrcAuto", false);
   applySrcUi();
   if (e.target.value === "usb") listUsbDevices();
   if (was) startLive();
@@ -479,7 +499,11 @@ async function startLive() {
     return;
   }
   const r = await api("/api/stream/start", {});
-  if (!r.ok) { toast("Direct impossible : " + r.error); return; }
+  if (!r.ok) {
+    toast(r.error === "no_wifi_live" ? I18N.t("Cet appareil n'envoie pas de direct en Wi-Fi : choisis la source « USB ou carte de capture HDMI ».")
+      : I18N.t("Direct impossible : {0}", r.error));
+    return;
+  }
   setLiveUi(true);
   $("#ovFps").textContent = "connexion…";
   const w = liveWorker();
@@ -1060,3 +1084,78 @@ $("#fontSize").oninput = (e) => { store.set("fs", +e.target.value); applyLook();
   box.onchange = async () => show(await api("/api/autostart", { on: box.checked }));
 })();
 $$("nav button").forEach((b) => { if (!b.title) b.title = b.textContent.trim(); });   // bulle en barre compacte
+
+// ---------------------------------------------------------------------------
+// Adaptation du Contrôle à l'appareil choisi (Lumix, autre marque pilotée, ou pas de Wi-Fi)
+// ---------------------------------------------------------------------------
+const CamUi = {
+  caps: null,
+  lumix: undefined,
+  apply(m, caps, lumix) {
+    const was = this.lumix;
+    this.caps = caps;
+    this.lumix = lumix;
+    if (was !== undefined && was !== lumix) {      // molettes : celles des Lumix seulement
+      SUPPORTED = lumix ? store.get("supported", []) : [];
+      buildDials();
+      $("#drvList").innerHTML = "";
+    }
+    if (!lumix && SUPPORTED.length) { SUPPORTED = []; buildDials(); }
+    const wifiLive = !!(caps && caps.live);
+    const opt = $("#srcWifiOpt");
+    opt.textContent = I18N.t(lumix ? "Wi-Fi de la Lumix" : "Wi-Fi de l'appareil");
+    opt.disabled = !!m && !wifiLive;
+    if (opt.disabled && liveSrc() === "wifi") { this.useUsb(true); store.set("liveSrcAuto", true); }
+    else if (!opt.disabled && liveSrc() === "usb" && store.get("liveSrcAuto", false)) {   // retour à un appareil qui a le direct Wi-Fi
+      store.set("liveSrc", "wifi"); store.set("liveSrcAuto", false); applySrcUi();
+    }
+    $("#wifiQual").classList.toggle("hidden", !lumix || liveSrc() === "usb");
+    $("#btnPhoto").classList.toggle("hidden", !!m && !(caps && caps.photo));
+    $("#btnRec").classList.toggle("hidden", !!m && !(caps && caps.video));
+    $("#ivCard").classList.toggle("hidden", !!m && !(caps && caps.photo));
+    $("#drvCard").classList.toggle("hidden", lumix || !(caps && caps.settings));
+    const cf = $("#cfShoot"); if (cf) cf.classList.toggle("hidden", !!m && !(caps && caps.focus));
+    $("#btnProbe").classList.toggle("hidden", !lumix);
+    const h = !lumix && m ? (CAM_DRIVER_CAPS[m.brand] || {}).host : "192.168.54.1";
+    $("#hostInput").placeholder = h || "192.168.1.20:8080";
+    const camBtn = $('#srcSeg button[data-src="cam"]');
+    if (camBtn) {
+      camBtn.classList.toggle("hidden", !lumix);
+      if (!lumix && camBtn.classList.contains("on")) $('#srcSeg button[data-src="local"]').click();
+    }
+  },
+  // passe la source du direct sur USB / HDMI
+  useUsb(silent) {
+    if (liveSrc() !== "usb") {
+      store.set("liveSrc", "usb");
+      applySrcUi();
+      listUsbDevices();
+    }
+    if (!silent) showPage("control");
+  },
+  async loadSettings() {
+    const box = $("#drvList");
+    if (!this.caps || !this.caps.settings || this.caps.lumix) return;
+    if (!STATUS.connected) { box.innerHTML = `<div class="muted small">${esc(I18N.t("Connecte l'appareil pour voir ses réglages."))}</div>`; return; }
+    box.innerHTML = `<div class="muted small"><span class="spin"></span>${esc(I18N.t("Lecture des réglages…"))}</div>`;
+    let r = { settings: [] };
+    try { r = await api("/api/drv/settings"); } catch (e) { /* vide */ }
+    if (!r.settings.length) { box.innerHTML = `<div class="muted small">${esc(I18N.t("Aucun réglage lisible en ce moment (mode de l'appareil ?)."))}</div>`; return; }
+    box.innerHTML = "";
+    for (const st of r.settings) {
+      const row = document.createElement("div");
+      row.innerHTML = `<label class="lbl">${esc(I18N.t(st.label))}</label><select>${st.choices.map((c) => `<option${c === st.value ? " selected" : ""} translate="no">${esc(c)}</option>`).join("")}</select>`;
+      const sel = row.querySelector("select");
+      sel.onchange = async () => {
+        const q = await api("/api/drv/setting", { id: st.id, value: sel.value });
+        if (q.result === "ok") { st.value = sel.value; toast(I18N.t("{0} : {1}", I18N.t(st.label), sel.value)); }
+        else { toast(I18N.t("La caméra a refusé ({0}).", q.result || q.error)); sel.value = st.value; }
+      };
+      box.appendChild(row);
+    }
+  },
+};
+window.CamUi = CamUi;
+$("#drvRefresh").onclick = () => CamUi.loadSettings();
+document.addEventListener("pagechange", (e) => { if (e.detail === "control" && CamUi.caps && CamUi.caps.settings && !CamUi.caps.lumix && !$("#drvList select")) CamUi.loadSettings(); });
+if (window.CamAdapt) CamAdapt.apply();

@@ -3,12 +3,12 @@
 <h1 align="center">LensForge</h1>
 
 <p align="center">
-  <b>Le logiciel Windows pour trier, retoucher et empiler tes photos, quel que soit ton appareil, et piloter ta Panasonic Lumix en Wi-Fi.</b><br>
+  <b>Le logiciel Windows pour trier, retoucher et empiler tes photos, quel que soit ton appareil, et piloter ton appareil en Wi-Fi (Lumix, et en expérimental Canon, Sony, OM System, Ricoh / Pentax, GoPro).</b><br>
   Plus de 200 appareils photo recensés · gratuit · non officiel<br>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-4.1.0-ff7a0a" alt="version 4.1.0">
+  <img src="https://img.shields.io/badge/version-4.2.0-ff7a0a" alt="version 4.2.0">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-3d9bff" alt="Windows 10 et 11">
   <img src="https://img.shields.io/badge/langues-FR%20%C2%B7%20EN%20%C2%B7%20DE%20%C2%B7%20IT%20%C2%B7%20ES%20%C2%B7%20PT-4fd16b" alt="français, anglais, allemand, italien, espagnol, portugais">
 </p>
@@ -48,6 +48,7 @@ Sans installation : télécharge `LensForge_portable.zip`, décompresse-le et la
 - **Direct par USB ou HDMI, pour tous les appareils** : un appareil en mode webcam USB, ou sa sortie HDMI avec une carte de capture, s'affiche en haute définition avec très peu de délai, avec les LUT et les aides.
 - **Outils de moniteur** : focus peaking, fausses couleurs, noir et blanc, guides de cadrage (2.39:1, 1.85:1, 16:9, 1:1, 4:5, 9:16), zone de sécurité et plein écran.
 - **Intervallomètre** : une photo toutes les X secondes, pour les time-lapses.
+- **Autres marques (expérimental)** : Canon, Sony (2013-2017), OM System / Olympus, Ricoh / Pentax et GoPro se pilotent aussi en Wi-Fi : photo, et selon l'appareil direct, vidéo et réglages.
 - **Réglages caméra** : ISO, vitesse, ouverture, balance des blancs, mise au point… à la molette de la souris.
 - **Presets** : garde tes réglages préférés (avec leur LUT) et rappelle-les en un clic.
 
@@ -90,23 +91,27 @@ Choisis ton appareil dans LensForge (**Connexion → Mon appareil**, ou **Param�
 |---|---|---|
 | **Panasonic Lumix** (S5, S5D, S5 II, S1, GH5, GH6, GH7, G9, G9 II, GX, LX100, TZ…) | ✅ Oui (S5D et S5 testées) | Protocole Wi-Fi des applis Image App et LUMIX Sync |
 | Lumix les plus récentes (S9, S1 II, S1R II) | ⚠️ À vérifier | La connexion a peut-être changé |
-| **Sony** (α7 / α1 / α9 / α6000, FX, ZV, RX) | ⏳ Pas encore géré | Camera Remote API (anciens modèles) ou Camera Remote SDK officiel |
-| **Canon** (EOS R, M, reflex récents, PowerShot) | ⏳ Pas encore géré | CCAPI officielle, à activer sur l'appareil |
-| **OM System / Olympus**, **Ricoh / Pentax**, **GoPro** | ⏳ Pas encore géré | Protocoles Wi-Fi HTTP connus (OI.Share, Image Sync, Open GoPro) |
+| **Canon** (EOS R, M, reflex récents, PowerShot) | 🧪 Expérimental : direct, photo, vidéo, réglages, série LensFocus | CCAPI officielle, à activer une fois sur l'appareil |
+| **Sony** 2013-2017 (α7 / α7 II / α7S II / α7R II, α6000 à α6500, RX100 III à V…) | 🧪 Expérimental : direct, photo, vidéo, réglages | Camera Remote API |
+| **Sony** récents (α7 IV, α7S III, α1, FX, ZV…) | ⏳ Pas encore géré (direct par USB possible) | Camera Remote SDK officiel |
+| **OM System / Olympus** | 🧪 Expérimental : direct, photo | OI.Share |
+| **Ricoh / Pentax** (GR, K-1, K-3 III, KP, KF, K-70) | 🧪 Expérimental : direct, photo | Image Sync |
+| **GoPro** (HERO9 à HERO13) | 🧪 Expérimental : photo, vidéo (direct par USB) | Open GoPro |
 | **Nikon, Fujifilm, Leica, Hasselblad, DJI, Insta360** | ❌ Non | Seulement par l'appli du fabricant |
 
 Quel que soit l'appareil, ces fonctions marchent :
 
 | Fonction | Panasonic Lumix | Autres marques |
 |---|---|---|
-| Connexion, Contrôle, Réglages caméra, Presets, direct | ✅ Wi-Fi | voir ci-dessus |
+| Connexion, Contrôle (direct, photo, vidéo) | ✅ Wi-Fi | voir ci-dessus |
+| Réglages caméra (molettes), Presets, Carte SD | ✅ | ❌ (Canon et Sony : réglages dans Contrôle) |
 | Direct par USB (mode webcam) ou HDMI (carte de capture) | ✅ | ✅ selon le modèle (voir la fiche) |
 | Photos — carte en Wi-Fi | ✅ | ❌ |
 | Photos — carte SD ou dossier | ✅ JPEG, RAW .RW2, vidéos | ✅ JPEG, vidéos |
 | Éditeur photo, LensFocus, HDR, panorama, time-lapse, lot, LUT `.cube` | ✅ | ✅ JPEG, PNG, WebP… |
 | LUT `.vlt` dans la caméra | ✅ | ❌ |
 
-Chaque marque a son propre protocole de pilotage : LensForge parle celui de Panasonic. « Pas encore géré » veut dire que le langage de pilotage de la marque est connu et documenté, mais que LensForge ne le parle pas encore : il faut l'ajouter au logiciel (rien à faire de ton côté).
+Chaque marque a son propre protocole de pilotage. « Expérimental » veut dire que LensForge le parle depuis la version 4.2, d'après sa documentation, mais qu'il n'a pas encore été essayé sur un vrai appareil : si tu en as un, dis ce qui marche. « Pas encore géré » veut dire que le langage est connu mais pas encore dans LensForge (rien à faire de ton côté).
 
 ## Versions
 
@@ -129,7 +134,9 @@ python lensforge.py --window   # dans sa propre fenêtre (pip install pywebview)
 
 **Construire l'installateur sur ton PC** : double-clique sur `Construire.pyw` (Python 3.12 conseillé). Une fenêtre affiche la progression et le temps restant ; à la fin, « Installer maintenant ». Les outils vont dans le dossier `build`, ton Python n'est pas modifié.
 
-**Publier une version** : change `VERSION` dans `lensforge.py`, ajoute les nouveautés dans `CHANGELOG.md`, puis crée la release `vX.Y.Z` sur GitHub. Le workflow `.github/workflows/build-windows.yml` construit `LensForge_Setup.exe` et `LensForge_portable.zip` et les joint à la release.
+**Publier une version** : change `VERSION` dans `lensforge.py`, ajoute les nouveautés dans `CHANGELOG.md`, puis envoie sur `main`. Le workflow `.github/workflows/build-windows.yml` voit la nouvelle version, construit `LensForge_Setup.exe` et `LensForge_portable.zip` et crée la release `vX.Y.Z` tout seul.
+
+**Autres marques** : les pilotes Canon, Sony, OM System, Ricoh / Pentax et GoPro sont dans `autres_marques.py` ; `fake_autres.py` simule ces appareils (mode démo : choisis la marque dans Paramètres → Mon appareil photo).
 
 **Données** : presets, LUT, appareils et paramètres dans `%APPDATA%\LensForge` ; photos dans `Images\LensForge` (modifiable dans Paramètres). L'image d'exemple des LUT se régénère avec `python outils/mire_vlog.py`.
 

@@ -2,13 +2,14 @@
 "use strict";
 
 const CHEV = '<svg class="cdd-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
-const FEAT_ICON = { yes: ["✓", "ok"], app: ["✓", "ok"], warn: ["!", "warn"], soon: ["⏳", "soon"], no: ["✕", "no"] };
-const FEAT_WORD = { yes: "Oui", app: "Avec logiciel", warn: "À vérifier", soon: "Pas encore", no: "Non" };
+const FEAT_ICON = { yes: ["✓", "ok"], app: ["✓", "ok"], exp: ["✓", "exp"], warn: ["!", "warn"], soon: ["⏳", "soon"], no: ["✕", "no"] };
+const FEAT_WORD = { yes: "Oui", app: "Avec logiciel", exp: "Expérimental", warn: "À vérifier", soon: "Pas encore", no: "Non" };
 
 function brandSummary(id) {
   const ms = Cameras.models(id);
   const n = ms.filter((m) => Cameras.controllable(m)).length;
   if (id === "other") return ["Photos, éditeur, LensFocus", "no"];
+  if (n && ms.every((m) => !Cameras.controllable(m) || m.status === "exp")) return [I18N.t(n > 1 ? "{0} modèles pilotables (expérimental)" : "{0} modèle pilotable (expérimental)", n), "exp"];
   if (n) return [I18N.t(n > 1 ? "{0} modèles pilotables" : "{0} modèle pilotable", n), "ok"];
   if (ms.some((m) => m.status === "possible")) return ["Pas encore géré", "soon"];
   return ["Appli de la marque seulement", "no"];
@@ -111,7 +112,7 @@ function compatHtml(m) {
   const isOther = m.brand === "other";
   return `<div class="cres ${s.cls}" style="--bc:${b.color}">
     <div class="cres-head">
-      <div class="cres-badge">${m.status === "ok" || m.status === "likely" ? "✓" : m.status === "check" ? "?" : m.status === "possible" ? "⏳" : "✕"}</div>
+      <div class="cres-badge">${m.status === "ok" || m.status === "likely" || m.status === "exp" ? "✓" : m.status === "check" ? "?" : m.status === "possible" ? "⏳" : "✕"}</div>
       <div class="grow"><div class="muted small">${esc(isOther ? "Autre marque" : b.name)}${m.year ? " · " + m.year : ""}${m.code && !isOther ? " · " + esc(m.code) : ""}</div>
         <div class="cres-name">${esc(isOther ? "Un autre appareil" : m.name)}</div></div>
       <div class="cres-st"><div class="cres-st1">${esc(s.label)}</div><div class="muted small">${esc(s.short)}</div></div>
@@ -175,13 +176,28 @@ function CameraPicker(el, opts = {}) {
 
 // ---- adaptation du logiciel à l'appareil choisi ----
 const PILOT_PAGES = ["control", "settings", "presets", "sd"];
+// adresse et marche à suivre pour trouver l'appareil (page Connexion)
+const FIND_HELP = {
+  panasonic: "Caméra : [Wi-Fi] → [Fonction Wi-Fi] → [Nouvelle connexion] → <b>Prise de vue et affichage à distance</b>. Puis connecte le PC au Wi-Fi affiché par la caméra.",
+  canon: "Appareil : active une fois la <b>CCAPI</b> (outil gratuit de Canon), puis menu Réseau → <b>Camera Control API</b>, en Wi-Fi avec ton PC. Entre ensuite l'adresse IP affichée par l'appareil.",
+  sony: "Appareil : menu → <b>Commande via smartphone</b> (ou l'appli « Smart Remote Control » installée dans l'appareil). Puis connecte le PC au Wi-Fi affiché par l'appareil (DIRECT-…).",
+  om: "Appareil : menu ou touche <b>Wi-Fi</b> → connexion au smartphone (mode privé). Puis connecte le PC au Wi-Fi affiché par l'appareil, avec son mot de passe.",
+  ricoh: "Appareil : allume le <b>Wi-Fi</b> (menu Configuration). Puis connecte le PC au Wi-Fi affiché par l'appareil (GR_… ou PENTAX_…).",
+  gopro: "GoPro : Préférences → <b>Connexions</b> → Infos caméra donne le nom et le mot de passe de son Wi-Fi. Connecte le PC à ce Wi-Fi.",
+  none: "Cet appareil ne se pilote pas en Wi-Fi avec LensForge. Utilise <b>Photos</b> (carte SD ou dossier), et le direct par <b>USB ou HDMI</b> dans Contrôle.",
+};
 const CamAdapt = {
   apply() {
     const m = Cameras.current();
+    const caps = Cameras.caps(m);                 // null : pas de pilotage Wi-Fi
+    const lumix = !m || !!(caps && caps.lumix);   // pas encore choisi : pages des Lumix, comme avant
     const nopilot = !!m && !Cameras.controllable(m);
+    const nm = m ? (m.brand === "other" ? I18N.t("Ton appareil") : m.name) : "";
     document.body.classList.toggle("cam-nopilot", nopilot);
-    PILOT_PAGES.forEach((p) => { const b = $(`nav button[data-page="${p}"]`); if (b) b.classList.toggle("locked", nopilot); });
+    document.body.classList.toggle("cam-other", !lumix);
     for (const p of PILOT_PAGES) {
+      const locked = p !== "control" && !lumix;       // Réglages, Presets et Carte SD sont faits pour les Lumix
+      const b = $(`nav button[data-page="${p}"]`); if (b) b.classList.toggle("locked", locked);
       const page = $("#page-" + p);
       if (!page) continue;
       let ban = page.querySelector(".cam-lock");
@@ -191,14 +207,38 @@ const CamAdapt = {
         const f = page.firstElementChild;
         if (f && (f.tagName === "H1" || f.classList.contains("head-row"))) f.after(ban); else page.prepend(ban);
       }
-      ban.classList.toggle("hidden", !nopilot);
-      if (nopilot) ban.innerHTML = `<div class="cam-lock-ic">🔒</div><div class="grow"><b>${esc(I18N.t(m.status === "possible" ? "{0} ne peut pas être piloté par LensForge pour l'instant." : "{0} ne peut pas être piloté par LensForge.", m.brand === "other" ? I18N.t("Ton appareil") : m.name))}</b>
-        <div class="small muted">${esc(CAM_STATUS[m.status].text)}</div></div>
-        <div class="row"><button class="small" data-go="photos">Aller aux Photos</button><button class="small ghost" data-go="pick">Changer d'appareil</button></div>`;
-      ban.querySelectorAll("[data-go]").forEach((x) => (x.onclick = () => (x.dataset.go === "pick" ? CamWelcome.open() : showPage("photos"))));
+      let html = "";
+      if (p === "control" && nopilot) {
+        html = `<div class="cam-lock-ic">🔌</div><div class="grow"><b>${esc(I18N.t("{0} ne se pilote pas en Wi-Fi, mais le direct marche par câble.", nm))}</b>
+          <div class="small muted">${esc(I18N.t("Choisis la source « USB ou carte de capture HDMI » : mode webcam USB de l'appareil, ou sa sortie HDMI avec une carte de capture."))}</div></div>
+          <div class="row"><button class="small" data-go="usb">${esc(I18N.t("Utiliser l'USB / HDMI"))}</button><button class="small ghost" data-go="pick">${esc(I18N.t("Changer d'appareil"))}</button></div>`;
+      } else if (p === "control" && caps && !caps.live) {
+        html = `<div class="cam-lock-ic">🔌</div><div class="grow"><b>${esc(I18N.t("Le direct de {0} ne passe pas par le Wi-Fi.", nm))}</b>
+          <div class="small muted">${esc(I18N.t("Photo et REC marchent en Wi-Fi. Pour voir l'image, branche l'appareil en USB (mode webcam) et choisis la source « USB ou carte de capture HDMI »."))}</div></div>
+          <div class="row"><button class="small" data-go="usb">${esc(I18N.t("Utiliser l'USB / HDMI"))}</button></div>`;
+      } else if (locked && nopilot) {
+        html = `<div class="cam-lock-ic">🔒</div><div class="grow"><b>${esc(I18N.t(m.status === "possible" ? "{0} ne peut pas être piloté par LensForge pour l'instant." : "{0} ne peut pas être piloté par LensForge.", nm))}</b>
+          <div class="small muted">${esc(CAM_STATUS[m.status].text)}</div></div>
+          <div class="row"><button class="small" data-go="photos">${esc(I18N.t("Aller aux Photos"))}</button><button class="small ghost" data-go="pick">${esc(I18N.t("Changer d'appareil"))}</button></div>`;
+      } else if (locked) {
+        html = `<div class="cam-lock-ic">🔒</div><div class="grow"><b>${esc(I18N.t("Cette page sert aux Lumix."))}</b>
+          <div class="small muted">${esc(I18N.t("Pour ton {0}, la photo, la vidéo et les réglages disponibles sont dans Contrôle.", nm))}</div></div>
+          <div class="row"><button class="small" data-go="control">${esc(I18N.t("Aller au Contrôle"))}</button><button class="small ghost" data-go="pick">${esc(I18N.t("Changer d'appareil"))}</button></div>`;
+      }
+      ban.classList.toggle("hidden", !html);
+      ban.innerHTML = html;
+      ban.querySelectorAll("[data-go]").forEach((x) => (x.onclick = () => {
+        const g = x.dataset.go;
+        if (g === "pick") CamWelcome.open();
+        else if (g === "usb") { if (window.CamUi) CamUi.useUsb(); }
+        else showPage(g);
+      }));
     }
+    const help = $("#findHelp");
+    if (help) help.innerHTML = I18N.t(nopilot ? FIND_HELP.none : FIND_HELP[lumix ? "panasonic" : m.brand] || FIND_HELP.panasonic);
     this.renderBar();
     if (window.Devices) Devices.showBrand();
+    if (window.CamUi) CamUi.apply(m, caps, lumix);
     if (typeof PrefsCam !== "undefined" && PrefsCam.picker && !this._fromPicker) PrefsCam.picker.set(store.get("camera", null));
   },
   brandText() {

@@ -2840,5 +2840,390 @@
 "Con più foto selezionate: <b>HDR</b> (unisce una serie in bracketing), <b>Panorama</b> (unisce foto che si sovrappongono di circa un terzo), <b>Time-lapse</b> (video MP4 o WebM) e <b>Ritocco in serie</b> (una LUT e delle regolazioni su tutte le foto, salvate in Immagini\\LensForge\\Lot).",
 "Con varias fotos seleccionadas: <b>HDR</b> (fusiona una serie en horquillado), <b>Panorámica</b> (une fotos que se solapan aproximadamente un tercio), <b>Time-lapse</b> (vídeo MP4 o WebM) y <b>Retoque por lotes</b> (una LUT y ajustes en todas las fotos, guardadas en Imágenes\\LensForge\\Lot).",
 "Com várias fotos selecionadas: <b>HDR</b> (funde uma série em bracketing), <b>Panorama</b> (junta fotos que se sobrepõem cerca de um terço), <b>Time-lapse</b> (vídeo MP4 ou WebM) e <b>Retoque em lote</b> (uma LUT e ajustes em todas as fotos, guardadas em Imagens\\LensForge\\Lot)."
+],
+"{0} : {1}": [
+"{0}: {1}",
+"{0}: {1}",
+"{0}: {1}",
+"{0}: {1}",
+"{0}: {1}"
+],
+"↻ Relire": [
+"↻ Reload",
+"↻ Neu lesen",
+"↻ Rileggi",
+"↻ Releer",
+"↻ Reler"
+],
+"Adresse IP affichée par l'appareil (écran CCAPI)": [
+"IP address shown by the camera (CCAPI screen)",
+"Von der Kamera angezeigte IP-Adresse (CCAPI-Bildschirm)",
+"Indirizzo IP mostrato dalla fotocamera (schermata CCAPI)",
+"Dirección IP que muestra la cámara (pantalla CCAPI)",
+"Endereço IP mostrado pela câmara (ecrã CCAPI)"
+],
+"Aller au Contrôle": [
+"Go to Control",
+"Zu „Steuerung“",
+"Vai a Controllo",
+"Ir a Control",
+"Ir para Controlo"
+],
+"Allume le Wi-Fi de l'appareil (voir ci-dessus).": [
+"Turn on the camera's Wi-Fi (see above).",
+"Schalte das WLAN der Kamera ein (siehe oben).",
+"Accendi il Wi-Fi della fotocamera (vedi sopra).",
+"Enciende el Wi-Fi de la cámara (ver arriba).",
+"Liga o Wi-Fi da câmara (ver acima)."
+],
+"Appareil : active une fois la <b>CCAPI</b> (outil gratuit de Canon), puis menu Réseau → <b>Camera Control API</b>, en Wi-Fi avec ton PC. Entre ensuite l'adresse IP affichée par l'appareil.": [
+"Camera: enable <b>CCAPI</b> once (Canon's free tool), then Network menu → <b>Camera Control API</b>, over Wi-Fi with your PC. Then enter the IP address shown by the camera.",
+"Kamera: Aktiviere einmal die <b>CCAPI</b> (kostenloses Tool von Canon), dann Menü Netzwerk → <b>Camera Control API</b>, per WLAN mit deinem PC. Gib danach die von der Kamera angezeigte IP-Adresse ein.",
+"Fotocamera: attiva una volta la <b>CCAPI</b> (strumento gratuito di Canon), poi menu Rete → <b>Camera Control API</b>, in Wi-Fi con il tuo PC. Inserisci poi l'indirizzo IP mostrato dalla fotocamera.",
+"Cámara: activa una vez la <b>CCAPI</b> (herramienta gratuita de Canon), luego menú Red → <b>Camera Control API</b>, por Wi-Fi con tu PC. Después introduce la dirección IP que muestra la cámara.",
+"Câmara: ativa uma vez a <b>CCAPI</b> (ferramenta gratuita da Canon), depois menu Rede → <b>Camera Control API</b>, em Wi-Fi com o teu PC. Depois introduz o endereço IP mostrado pela câmara."
+],
+"Appareil : allume le <b>Wi-Fi</b> (menu Configuration). Puis connecte le PC au Wi-Fi affiché par l'appareil (GR_… ou PENTAX_…).": [
+"Camera: turn on <b>Wi-Fi</b> (Setup menu). Then connect the PC to the Wi-Fi shown by the camera (GR_… or PENTAX_…).",
+"Kamera: Schalte das <b>WLAN</b> ein (Menü Einstellungen). Verbinde dann den PC mit dem von der Kamera angezeigten WLAN (GR_… oder PENTAX_…).",
+"Fotocamera: accendi il <b>Wi-Fi</b> (menu Impostazioni). Poi collega il PC al Wi-Fi mostrato dalla fotocamera (GR_… o PENTAX_…).",
+"Cámara: enciende el <b>Wi-Fi</b> (menú Configuración). Luego conecta el PC al Wi-Fi que muestra la cámara (GR_… o PENTAX_…).",
+"Câmara: liga o <b>Wi-Fi</b> (menu Configuração). Depois liga o PC ao Wi-Fi mostrado pela câmara (GR_… ou PENTAX_…)."
+],
+"Appareil : menu ou touche <b>Wi-Fi</b> → connexion au smartphone (mode privé). Puis connecte le PC au Wi-Fi affiché par l'appareil, avec son mot de passe.": [
+"Camera: <b>Wi-Fi</b> menu or button → connection to smartphone (private mode). Then connect the PC to the Wi-Fi shown by the camera, with its password.",
+"Kamera: Menü oder Taste <b>WLAN</b> → Verbindung zum Smartphone (privater Modus). Verbinde dann den PC mit dem von der Kamera angezeigten WLAN, mit seinem Passwort.",
+"Fotocamera: menu o tasto <b>Wi-Fi</b> → connessione allo smartphone (modalità privata). Poi collega il PC al Wi-Fi mostrato dalla fotocamera, con la sua password.",
+"Cámara: menú o botón <b>Wi-Fi</b> → conexión al smartphone (modo privado). Luego conecta el PC al Wi-Fi que muestra la cámara, con su contraseña.",
+"Câmara: menu ou botão <b>Wi-Fi</b> → ligação ao smartphone (modo privado). Depois liga o PC ao Wi-Fi mostrado pela câmara, com a sua palavra-passe."
+],
+"Appareil : menu → <b>Commande via smartphone</b> (ou l'appli « Smart Remote Control » installée dans l'appareil). Puis connecte le PC au Wi-Fi affiché par l'appareil (DIRECT-…).": [
+"Camera: menu → <b>Ctrl w/ Smartphone</b> (or the “Smart Remote Control” app installed in the camera). Then connect the PC to the Wi-Fi shown by the camera (DIRECT-…).",
+"Kamera: Menü → <b>Steuerung mit Smartphone</b> (oder die in der Kamera installierte App „Smart Remote Control“). Verbinde dann den PC mit dem von der Kamera angezeigten WLAN (DIRECT-…).",
+"Fotocamera: menu → <b>Controllo con smartphone</b> (o l'app «Smart Remote Control» installata nella fotocamera). Poi collega il PC al Wi-Fi mostrato dalla fotocamera (DIRECT-…).",
+"Cámara: menú → <b>Control con smartphone</b> (o la app «Smart Remote Control» instalada en la cámara). Luego conecta el PC al Wi-Fi que muestra la cámara (DIRECT-…).",
+"Câmara: menu → <b>Controlo com smartphone</b> (ou a app «Smart Remote Control» instalada na câmara). Depois liga o PC ao Wi-Fi mostrado pela câmara (DIRECT-…)."
+],
+"Aucun appareil trouvé.": [
+"No camera found.",
+"Keine Kamera gefunden.",
+"Nessuna fotocamera trovata.",
+"No se ha encontrado ninguna cámara.",
+"Nenhuma câmara encontrada."
+],
+"Aucun réglage lisible en ce moment (mode de l'appareil ?).": [
+"No readable settings right now (camera mode?).",
+"Gerade keine lesbaren Einstellungen (Kameramodus?).",
+"Nessuna regolazione leggibile al momento (modalità della fotocamera?).",
+"Ningún ajuste legible ahora mismo (¿modo de la cámara?).",
+"Nenhum ajuste legível neste momento (modo da câmara?)."
+],
+"Cet appareil n'envoie pas de direct en Wi-Fi : choisis la source « USB ou carte de capture HDMI ».": [
+"This camera doesn't send live view over Wi-Fi: choose the “USB or HDMI capture card” source.",
+"Diese Kamera sendet kein Live-Bild über WLAN: Wähle die Quelle „USB oder HDMI-Capture-Karte“.",
+"Questa fotocamera non invia il live view in Wi-Fi: scegli la sorgente «USB o scheda di acquisizione HDMI».",
+"Esta cámara no envía vista en directo por Wi-Fi: elige la fuente «USB o capturadora HDMI».",
+"Esta câmara não envia visualização em direto em Wi-Fi: escolhe a fonte «USB ou placa de captura HDMI»."
+],
+"Cette page sert aux Lumix.": [
+"This page is for Lumix cameras.",
+"Diese Seite ist für Lumix-Kameras.",
+"Questa pagina serve per le Lumix.",
+"Esta página es para las Lumix.",
+"Esta página é para as Lumix."
+],
+"Choisis la source « USB ou carte de capture HDMI » : mode webcam USB de l'appareil, ou sa sortie HDMI avec une carte de capture.": [
+"Choose the “USB or HDMI capture card” source: the camera's USB webcam mode, or its HDMI output with a capture card.",
+"Wähle die Quelle „USB oder HDMI-Capture-Karte“: USB-Webcam-Modus der Kamera oder ihr HDMI-Ausgang mit einer Capture-Karte.",
+"Scegli la sorgente «USB o scheda di acquisizione HDMI»: modalità webcam USB della fotocamera, o la sua uscita HDMI con una scheda di acquisizione.",
+"Elige la fuente «USB o capturadora HDMI»: modo webcam USB de la cámara, o su salida HDMI con una capturadora.",
+"Escolhe a fonte «USB ou placa de captura HDMI»: modo webcam USB da câmara, ou a sua saída HDMI com uma placa de captura."
+],
+"Connecte l'appareil pour voir ses réglages.": [
+"Connect the camera to see its settings.",
+"Verbinde die Kamera, um ihre Einstellungen zu sehen.",
+"Connetti la fotocamera per vederne le regolazioni.",
+"Conecta la cámara para ver sus ajustes.",
+"Liga a câmara para ver os seus ajustes."
+],
+"Connecte le PC à ce Wi-Fi.": [
+"Connect the PC to this Wi-Fi.",
+"Verbinde den PC mit diesem WLAN.",
+"Collega il PC a questo Wi-Fi.",
+"Conecta el PC a este Wi-Fi.",
+"Liga o PC a este Wi-Fi."
+],
+"Direct vidéo en Wi-Fi": [
+"Live view over Wi-Fi",
+"Live-Bild über WLAN",
+"Live view in Wi-Fi",
+"Vista en directo por Wi-Fi",
+"Visualização em direto em Wi-Fi"
+],
+"Entre l'adresse IP affichée par l'appareil puis « Utiliser ».": [
+"Enter the IP address shown by the camera, then “Use”.",
+"Gib die von der Kamera angezeigte IP-Adresse ein und dann „Verwenden“.",
+"Inserisci l'indirizzo IP mostrato dalla fotocamera, poi «Usa».",
+"Introduce la dirección IP que muestra la cámara y luego «Usar».",
+"Introduz o endereço IP mostrado pela câmara e depois «Usar»."
+],
+"Expérimental": [
+"Experimental",
+"Experimentell",
+"Sperimentale",
+"Experimental",
+"Experimental"
+],
+"GoPro : Préférences → <b>Connexions</b> → Infos caméra donne le nom et le mot de passe de son Wi-Fi. Connecte le PC à ce Wi-Fi.": [
+"GoPro: Preferences → <b>Connections</b> → Camera Info gives the name and password of its Wi-Fi. Connect the PC to this Wi-Fi.",
+"GoPro: Einstellungen → <b>Verbindungen</b> → Kamerainfos zeigt Namen und Passwort ihres WLANs. Verbinde den PC mit diesem WLAN.",
+"GoPro: Preferenze → <b>Connessioni</b> → Info fotocamera indica nome e password del suo Wi-Fi. Collega il PC a questo Wi-Fi.",
+"GoPro: Preferencias → <b>Conexiones</b> → Información de la cámara da el nombre y la contraseña de su Wi-Fi. Conecta el PC a este Wi-Fi.",
+"GoPro: Preferências → <b>Ligações</b> → Informações da câmara dá o nome e a palavra-passe do seu Wi-Fi. Liga o PC a este Wi-Fi."
+],
+"GoPro publie une API ouverte et gratuite (Open GoPro) : LensForge l'utilise depuis la version 4.2 pour la photo et la vidéo en Wi-Fi. Le direct des GoPro n'est pas en JPEG : utilise le mode webcam USB (GoPro Webcam) dans Contrôle → Source.": [
+"GoPro publishes an open, free API (Open GoPro): LensForge uses it since version 4.2 for photos and video over Wi-Fi. GoPro live view isn't JPEG: use USB webcam mode (GoPro Webcam) in Control → Source.",
+"GoPro veröffentlicht eine offene, kostenlose API (Open GoPro): LensForge nutzt sie seit Version 4.2 für Fotos und Videos über WLAN. Das Live-Bild der GoPro ist kein JPEG: Nutze den USB-Webcam-Modus (GoPro Webcam) unter Steuerung → Quelle.",
+"GoPro pubblica un'API aperta e gratuita (Open GoPro): LensForge la usa dalla versione 4.2 per foto e video in Wi-Fi. Il live view delle GoPro non è in JPEG: usa la modalità webcam USB (GoPro Webcam) in Controllo → Sorgente.",
+"GoPro publica una API abierta y gratuita (Open GoPro): LensForge la usa desde la versión 4.2 para fotos y vídeo por Wi-Fi. La vista en directo de las GoPro no es JPEG: usa el modo webcam USB (GoPro Webcam) en Control → Fuente.",
+"A GoPro publica uma API aberta e gratuita (Open GoPro): o LensForge usa-a desde a versão 4.2 para fotos e vídeo em Wi-Fi. A visualização em direto das GoPro não é JPEG: usa o modo webcam USB (GoPro Webcam) em Controlo → Fonte."
+],
+"L'appareil ne répond pas ({0}).\n• Vérifie le Wi-Fi et l'adresse.\n• Ferme l'appli de la marque sur le téléphone.": [
+"The camera isn't responding ({0}).\n• Check the Wi-Fi and the address.\n• Close the brand's app on your phone.",
+"Die Kamera antwortet nicht ({0}).\n• Prüfe das WLAN und die Adresse.\n• Schließe die App der Marke auf dem Telefon.",
+"La fotocamera non risponde ({0}).\n• Controlla il Wi-Fi e l'indirizzo.\n• Chiudi l'app della marca sul telefono.",
+"La cámara no responde ({0}).\n• Comprueba el Wi-Fi y la dirección.\n• Cierra la app de la marca en el teléfono.",
+"A câmara não responde ({0}).\n• Verifica o Wi-Fi e o endereço.\n• Fecha a app da marca no telemóvel."
+],
+"Le direct de {0} ne passe pas par le Wi-Fi.": [
+"Live view from {0} doesn't go over Wi-Fi.",
+"Das Live-Bild von {0} läuft nicht über WLAN.",
+"Il live view di {0} non passa dal Wi-Fi.",
+"La vista en directo de {0} no pasa por Wi-Fi.",
+"A visualização em direto de {0} não passa pelo Wi-Fi."
+],
+"Lecture des réglages…": [
+"Reading settings…",
+"Einstellungen werden gelesen…",
+"Lettura delle regolazioni…",
+"Leyendo los ajustes…",
+"A ler os ajustes…"
+],
+"LensForge pilote cet appareil en Wi-Fi depuis la version 4.2, d'après la documentation de son protocole : connexion, photo, et selon le modèle direct, vidéo et réglages. Il n'a pas encore pu être essayé sur un vrai appareil : si quelque chose ne marche pas, dis-le pour qu'on le corrige.": [
+"LensForge controls this camera over Wi-Fi since version 4.2, based on its protocol documentation: connection, photos, and depending on the model live view, video and settings. It hasn't been tried on a real camera yet: if something doesn't work, say so and it will be fixed.",
+"LensForge steuert diese Kamera seit Version 4.2 über WLAN, nach der Dokumentation ihres Protokolls: Verbindung, Fotos und je nach Modell Live-Bild, Video und Einstellungen. Es konnte noch nicht an einer echten Kamera ausprobiert werden: Wenn etwas nicht funktioniert, sag es, damit es korrigiert wird.",
+"LensForge controlla questa fotocamera in Wi-Fi dalla versione 4.2, in base alla documentazione del suo protocollo: connessione, foto e, a seconda del modello, live view, video e regolazioni. Non è ancora stato provato su una fotocamera vera: se qualcosa non funziona, dillo perché venga corretto.",
+"LensForge controla esta cámara por Wi-Fi desde la versión 4.2, según la documentación de su protocolo: conexión, fotos y, según el modelo, vista en directo, vídeo y ajustes. Aún no se ha podido probar en una cámara real: si algo no funciona, dilo para que se corrija.",
+"O LensForge controla esta câmara em Wi-Fi desde a versão 4.2, segundo a documentação do seu protocolo: ligação, fotos e, conforme o modelo, visualização em direto, vídeo e ajustes. Ainda não pôde ser experimentado numa câmara real: se algo não funcionar, diz para que seja corrigido."
+],
+"Les Canon récents acceptent la « CCAPI », une interface Wi-Fi officielle et gratuite, à activer une fois sur l'appareil avec l'outil de Canon (inscription gratuite sur le site développeurs de Canon). LensForge la parle depuis la version 4.2 : direct, photo, vidéo, réglages et série LensFocus. Les plus anciens ne se pilotent qu'avec Camera Connect ou EOS Utility.": [
+"Recent Canon cameras accept “CCAPI”, an official, free Wi-Fi interface, to be enabled once on the camera with Canon's tool (free registration on Canon's developer site). LensForge speaks it since version 4.2: live view, photos, video, settings and LensFocus series. Older ones can only be controlled with Camera Connect or EOS Utility.",
+"Neuere Canon-Kameras unterstützen die „CCAPI“, eine offizielle, kostenlose WLAN-Schnittstelle, die einmal mit dem Tool von Canon an der Kamera aktiviert wird (kostenlose Registrierung auf der Entwicklerseite von Canon). LensForge spricht sie seit Version 4.2: Live-Bild, Fotos, Video, Einstellungen und LensFocus-Serie. Ältere lassen sich nur mit Camera Connect oder EOS Utility steuern.",
+"Le Canon recenti accettano la «CCAPI», un'interfaccia Wi-Fi ufficiale e gratuita, da attivare una volta sulla fotocamera con lo strumento di Canon (registrazione gratuita sul sito sviluppatori di Canon). LensForge la parla dalla versione 4.2: live view, foto, video, regolazioni e serie LensFocus. Le più vecchie si controllano solo con Camera Connect o EOS Utility.",
+"Las Canon recientes aceptan la «CCAPI», una interfaz Wi-Fi oficial y gratuita, que se activa una vez en la cámara con la herramienta de Canon (registro gratuito en el sitio para desarrolladores de Canon). LensForge la habla desde la versión 4.2: vista en directo, fotos, vídeo, ajustes y serie LensFocus. Las más antiguas solo se controlan con Camera Connect o EOS Utility.",
+"As Canon recentes aceitam a «CCAPI», uma interface Wi-Fi oficial e gratuita, a ativar uma vez na câmara com a ferramenta da Canon (registo gratuito no site para programadores da Canon). O LensForge fala-a desde a versão 4.2: visualização em direto, fotos, vídeo, ajustes e série LensFocus. As mais antigas só se controlam com Camera Connect ou EOS Utility."
+],
+"Les GR et les Pentax avec Wi-Fi ont une interface HTTP (celle d'Image Sync), utilisée par plusieurs applis indépendantes : LensForge la parle depuis la version 4.2 (direct et photo).": [
+"GR and Pentax cameras with Wi-Fi have an HTTP interface (Image Sync's), used by several independent apps: LensForge speaks it since version 4.2 (live view and photos).",
+"GR- und Pentax-Kameras mit WLAN haben eine HTTP-Schnittstelle (die von Image Sync), die mehrere unabhängige Apps nutzen: LensForge spricht sie seit Version 4.2 (Live-Bild und Fotos).",
+"Le GR e le Pentax con Wi-Fi hanno un'interfaccia HTTP (quella di Image Sync), usata da diverse app indipendenti: LensForge la parla dalla versione 4.2 (live view e foto).",
+"Las GR y las Pentax con Wi-Fi tienen una interfaz HTTP (la de Image Sync), usada por varias apps independientes: LensForge la habla desde la versión 4.2 (vista en directo y fotos).",
+"As GR e as Pentax com Wi-Fi têm uma interface HTTP (a do Image Sync), usada por várias apps independentes: o LensForge fala-a desde a versão 4.2 (visualização em direto e fotos)."
+],
+"Les OM System et Olympus se pilotent en Wi-Fi par le protocole HTTP d'OI.Share, bien connu : LensForge le parle depuis la version 4.2 (direct et photo). Sur PC, OM Capture pilote aussi l'OM-1 Mark II en Wi-Fi.": [
+"OM System and Olympus cameras are controlled over Wi-Fi with OI.Share's well-known HTTP protocol: LensForge speaks it since version 4.2 (live view and photos). On PC, OM Capture also controls the OM-1 Mark II over Wi-Fi.",
+"OM-System- und Olympus-Kameras werden über WLAN mit dem bekannten HTTP-Protokoll von OI.Share gesteuert: LensForge spricht es seit Version 4.2 (Live-Bild und Fotos). Am PC steuert OM Capture die OM-1 Mark II ebenfalls über WLAN.",
+"Le OM System e Olympus si controllano in Wi-Fi con il noto protocollo HTTP di OI.Share: LensForge lo parla dalla versione 4.2 (live view e foto). Su PC, anche OM Capture controlla la OM-1 Mark II in Wi-Fi.",
+"Las OM System y Olympus se controlan por Wi-Fi con el conocido protocolo HTTP de OI.Share: LensForge lo habla desde la versión 4.2 (vista en directo y fotos). En PC, OM Capture también controla la OM-1 Mark II por Wi-Fi.",
+"As OM System e Olympus controlam-se em Wi-Fi com o conhecido protocolo HTTP do OI.Share: o LensForge fala-o desde a versão 4.2 (visualização em direto e fotos). No PC, o OM Capture também controla a OM-1 Mark II em Wi-Fi."
+],
+"Les modèles 2013-2017 utilisent la « Camera Remote API » (ouverte, parfois avec l'appli « Smart Remote Control » installée dans l'appareil) : LensForge la parle depuis la version 4.2 (direct, photo, vidéo, ouverture, vitesse et ISO). Les modèles récents se pilotent avec le « Camera Remote SDK » officiel de Sony, pas encore dans LensForge ; beaucoup marchent en webcam USB.": [
+"2013-2017 models use the “Camera Remote API” (open, sometimes with the “Smart Remote Control” app installed in the camera): LensForge speaks it since version 4.2 (live view, photos, video, aperture, shutter speed and ISO). Recent models are controlled with Sony's official “Camera Remote SDK”, not yet in LensForge; many work as a USB webcam.",
+"Die Modelle von 2013-2017 nutzen die „Camera Remote API“ (offen, manchmal mit der in der Kamera installierten App „Smart Remote Control“): LensForge spricht sie seit Version 4.2 (Live-Bild, Fotos, Video, Blende, Verschlusszeit und ISO). Neuere Modelle werden mit dem offiziellen „Camera Remote SDK“ von Sony gesteuert, das noch nicht in LensForge ist; viele funktionieren als USB-Webcam.",
+"I modelli 2013-2017 usano la «Camera Remote API» (aperta, a volte con l'app «Smart Remote Control» installata nella fotocamera): LensForge la parla dalla versione 4.2 (live view, foto, video, diaframma, tempo e ISO). I modelli recenti si controllano con il «Camera Remote SDK» ufficiale di Sony, non ancora in LensForge; molti funzionano come webcam USB.",
+"Los modelos de 2013-2017 usan la «Camera Remote API» (abierta, a veces con la app «Smart Remote Control» instalada en la cámara): LensForge la habla desde la versión 4.2 (vista en directo, fotos, vídeo, diafragma, velocidad e ISO). Los modelos recientes se controlan con el «Camera Remote SDK» oficial de Sony, aún no en LensForge; muchos funcionan como webcam USB.",
+"Os modelos de 2013-2017 usam a «Camera Remote API» (aberta, por vezes com a app «Smart Remote Control» instalada na câmara): o LensForge fala-a desde a versão 4.2 (visualização em direto, fotos, vídeo, abertura, velocidade e ISO). Os modelos recentes controlam-se com o «Camera Remote SDK» oficial da Sony, ainda não no LensForge; muitos funcionam como webcam USB."
+],
+"Lumix ou Canon connectée": [
+"connected Lumix or Canon",
+"verbundene Lumix oder Canon",
+"Lumix o Canon connessa",
+"Lumix o Canon conectada",
+"Lumix ou Canon ligada"
+],
+"Nouveau, non testé": [
+"New, untested",
+"Neu, nicht getestet",
+"Nuovo, non testato",
+"Nuevo, sin probar",
+"Novo, não testado"
+],
+"Photo et REC marchent en Wi-Fi. Pour voir l'image, branche l'appareil en USB (mode webcam) et choisis la source « USB ou carte de capture HDMI ».": [
+"Photo and REC work over Wi-Fi. To see the image, plug the camera in over USB (webcam mode) and choose the “USB or HDMI capture card” source.",
+"Foto und REC funktionieren über WLAN. Um das Bild zu sehen, schließe die Kamera per USB an (Webcam-Modus) und wähle die Quelle „USB oder HDMI-Capture-Karte“.",
+"Foto e REC funzionano in Wi-Fi. Per vedere l'immagine, collega la fotocamera via USB (modalità webcam) e scegli la sorgente «USB o scheda di acquisizione HDMI».",
+"Foto y REC funcionan por Wi-Fi. Para ver la imagen, conecta la cámara por USB (modo webcam) y elige la fuente «USB o capturadora HDMI».",
+"Foto e REC funcionam em Wi-Fi. Para ver a imagem, liga a câmara por USB (modo webcam) e escolhe a fonte «USB ou placa de captura HDMI»."
+],
+"Photo à distance et intervallomètre": [
+"Remote photo and intervalometer",
+"Fernauslösung und Intervallaufnahme",
+"Foto a distanza e intervallometro",
+"Foto a distancia e intervalómetro",
+"Foto à distância e intervalómetro"
+],
+"Pour ton {0}, la photo, la vidéo et les réglages disponibles sont dans Contrôle.": [
+"For your {0}, photos, video and the available settings are in Control.",
+"Für deine {0} sind Foto, Video und die verfügbaren Einstellungen unter Steuerung.",
+"Per la tua {0}, foto, video e regolazioni disponibili sono in Controllo.",
+"Para tu {0}, la foto, el vídeo y los ajustes disponibles están en Control.",
+"Para a tua {0}, a foto, o vídeo e os ajustes disponíveis estão em Controlo."
+],
+"Relance la recherche, ou entre {0} puis « Utiliser ».": [
+"Search again, or enter {0} then “Use”.",
+"Suche erneut oder gib {0} ein und dann „Verwenden“.",
+"Ripeti la ricerca, oppure inserisci {0} poi «Usa».",
+"Vuelve a buscar, o introduce {0} y luego «Usar».",
+"Procura de novo, ou introduz {0} e depois «Usar»."
+],
+"Réglages (ouverture, vitesse, ISO)": [
+"Settings (aperture, shutter speed, ISO)",
+"Einstellungen (Blende, Verschlusszeit, ISO)",
+"Regolazioni (diaframma, tempo, ISO)",
+"Ajustes (diafragma, velocidad, ISO)",
+"Ajustes (abertura, velocidade, ISO)"
+],
+"Réglages de l'appareil": [
+"Camera settings",
+"Kameraeinstellungen",
+"Regolazioni della fotocamera",
+"Ajustes de la cámara",
+"Ajustes da câmara"
+],
+"Série LensFocus prise par LensForge": [
+"LensFocus series shot by LensForge",
+"LensFocus-Serie von LensForge aufgenommen",
+"Serie LensFocus scattata da LensForge",
+"Serie LensFocus tomada por LensForge",
+"Série LensFocus tirada pelo LensForge"
+],
+"Utiliser l'USB / HDMI": [
+"Use USB / HDMI",
+"USB / HDMI verwenden",
+"Usa USB / HDMI",
+"Usar USB / HDMI",
+"Usar USB / HDMI"
+],
+"Vidéo à distance (REC)": [
+"Remote video (REC)",
+"Video aus der Ferne (REC)",
+"Video a distanza (REC)",
+"Vídeo a distancia (REC)",
+"Vídeo à distância (REC)"
+],
+"Wi-Fi de l'appareil": [
+"Camera Wi-Fi",
+"WLAN der Kamera",
+"Wi-Fi della fotocamera",
+"Wi-Fi de la cámara",
+"Wi-Fi da câmara"
+],
+"{0} modèle pilotable (expérimental)": [
+"{0} controllable model (experimental)",
+"{0} steuerbares Modell (experimentell)",
+"{0} modello controllabile (sperimentale)",
+"{0} modelo controlable (experimental)",
+"{0} modelo controlável (experimental)"
+],
+"{0} modèles pilotables (expérimental)": [
+"{0} controllable models (experimental)",
+"{0} steuerbare Modelle (experimentell)",
+"{0} modelli controllabili (sperimentale)",
+"{0} modelos controlables (experimental)",
+"{0} modelos controláveis (experimental)"
+],
+"{0} ne se pilote pas en Wi-Fi, mais le direct marche par câble.": [
+"{0} can't be controlled over Wi-Fi, but live view works by cable.",
+"{0} lässt sich nicht über WLAN steuern, aber das Live-Bild funktioniert per Kabel.",
+"{0} non si controlla in Wi-Fi, ma il live view funziona via cavo.",
+"{0} no se controla por Wi-Fi, pero la vista en directo funciona por cable.",
+"{0} não se controla em Wi-Fi, mas a visualização em direto funciona por cabo."
+],
+"{0} photos prises. Copie-les depuis la carte SD (Photos → Carte SD / dossier), puis ajoute-les à la pile.": [
+"{0} photos taken. Copy them from the SD card (Photos → SD card / folder), then add them to the stack.",
+"{0} Fotos aufgenommen. Kopiere sie von der SD-Karte (Fotos → SD-Karte / Ordner) und füge sie dann dem Stapel hinzu.",
+"{0} foto scattate. Copiale dalla scheda SD (Foto → Scheda SD / cartella), poi aggiungile alla pila.",
+"{0} fotos tomadas. Cópialas desde la tarjeta SD (Fotos → Tarjeta SD / carpeta) y luego añádelas a la pila.",
+"{0} fotos tiradas. Copia-as do cartão SD (Fotos → Cartão SD / pasta) e depois adiciona-as à pilha."
+],
+"ISO": [
+"ISO",
+"ISO",
+"ISO",
+"ISO",
+"ISO"
+],
+"<b>Expérimental</b> : depuis la version 4.2, LensForge parle aussi le langage de pilotage de Canon (CCAPI), Sony (anciens modèles), OM System / Olympus, Ricoh / Pentax et GoPro. Ces pilotes n'ont pas encore été essayés sur de vrais appareils : dis-nous ce qui marche ou pas.": [
+"<b>Experimental</b>: since version 4.2, LensForge also speaks the control language of Canon (CCAPI), Sony (older models), OM System / Olympus, Ricoh / Pentax and GoPro. These drivers haven't been tried on real cameras yet: tell us what works and what doesn't.",
+"<b>Experimentell</b>: Seit Version 4.2 spricht LensForge auch die Steuersprache von Canon (CCAPI), Sony (ältere Modelle), OM System / Olympus, Ricoh / Pentax und GoPro. Diese Treiber wurden noch nicht an echten Kameras ausprobiert: Sag uns, was funktioniert und was nicht.",
+"<b>Sperimentale</b>: dalla versione 4.2, LensForge parla anche il linguaggio di controllo di Canon (CCAPI), Sony (modelli meno recenti), OM System / Olympus, Ricoh / Pentax e GoPro. Questi driver non sono ancora stati provati su fotocamere vere: dicci cosa funziona e cosa no.",
+"<b>Experimental</b>: desde la versión 4.2, LensForge también habla el lenguaje de control de Canon (CCAPI), Sony (modelos antiguos), OM System / Olympus, Ricoh / Pentax y GoPro. Estos controladores aún no se han probado en cámaras reales: dinos qué funciona y qué no.",
+"<b>Experimental</b>: desde a versão 4.2, o LensForge também fala a linguagem de controlo da Canon (CCAPI), Sony (modelos antigos), OM System / Olympus, Ricoh / Pentax e GoPro. Estes controladores ainda não foram experimentados em câmaras reais: diz-nos o que funciona e o que não funciona."
+],
+"<b>Pas encore géré</b> : les Sony récents (Camera Remote SDK) et quelques autres, dont le langage est connu mais pas encore dans LensForge.": [
+"<b>Not supported yet</b>: recent Sony models (Camera Remote SDK) and a few others, whose language is known but not yet in LensForge.",
+"<b>Noch nicht unterstützt</b>: neuere Sony-Modelle (Camera Remote SDK) und einige andere, deren Sprache bekannt, aber noch nicht in LensForge ist.",
+"<b>Non ancora gestito</b>: le Sony recenti (Camera Remote SDK) e poche altre, il cui linguaggio è noto ma non ancora in LensForge.",
+"<b>Aún no compatible</b>: las Sony recientes (Camera Remote SDK) y algunas otras, cuyo lenguaje se conoce pero aún no está en LensForge.",
+"<b>Ainda não suportado</b>: as Sony recentes (Camera Remote SDK) e algumas outras, cuja linguagem é conhecida mas ainda não está no LensForge."
+],
+"<b>Intervallomètre</b> (appareil piloté en Wi-Fi) : une photo toutes les X secondes ; ensuite, Photos → Time-lapse en fait une vidéo.": [
+"<b>Intervalometer</b> (camera controlled over Wi-Fi): one photo every X seconds; then Photos → Time-lapse turns them into a video.",
+"<b>Intervallaufnahme</b> (über WLAN gesteuerte Kamera): ein Foto alle X Sekunden; danach macht Fotos → Zeitraffer ein Video daraus.",
+"<b>Intervallometro</b> (fotocamera controllata in Wi-Fi): una foto ogni X secondi; poi Foto → Time-lapse ne ricava un video.",
+"<b>Intervalómetro</b> (cámara controlada por Wi-Fi): una foto cada X segundos; después, Fotos → Time-lapse las convierte en un vídeo.",
+"<b>Intervalómetro</b> (câmara controlada em Wi-Fi): uma foto a cada X segundos; depois, Fotos → Time-lapse transforma-as num vídeo."
+],
+"<b>Autres marques</b> : photo, REC et, selon l'appareil, direct et <b>Réglages de l'appareil</b> (ouverture, vitesse, ISO) sont dans cette page.": [
+"<b>Other brands</b>: photo, REC and, depending on the camera, live view and <b>Camera settings</b> (aperture, shutter speed, ISO) are on this page.",
+"<b>Andere Marken</b>: Foto, REC und je nach Kamera Live-Bild und <b>Kameraeinstellungen</b> (Blende, Verschlusszeit, ISO) sind auf dieser Seite.",
+"<b>Altre marche</b>: foto, REC e, a seconda della fotocamera, live view e <b>Regolazioni della fotocamera</b> (diaframma, tempo, ISO) sono in questa pagina.",
+"<b>Otras marcas</b>: foto, REC y, según la cámara, vista en directo y <b>Ajustes de la cámara</b> (diafragma, velocidad, ISO) están en esta página.",
+"<b>Outras marcas</b>: foto, REC e, conforme a câmara, visualização em direto e <b>Ajustes da câmara</b> (abertura, velocidade, ISO) estão nesta página."
+],
+"<b>Pilotage d'autres marques (expérimental)</b> : LensForge parle maintenant la CCAPI de <b>Canon</b>, la Camera Remote API des <b>Sony</b> 2013-2017, OI.Share des <b>OM System / Olympus</b>, Image Sync des <b>Ricoh / Pentax</b> et Open GoPro des <b>GoPro</b>. Choisis ton appareil, puis Connexion → Rechercher.": [
+"<b>Control of other brands (experimental)</b>: LensForge now speaks <b>Canon</b>'s CCAPI, the Camera Remote API of 2013-2017 <b>Sony</b> models, OI.Share for <b>OM System / Olympus</b>, Image Sync for <b>Ricoh / Pentax</b> and Open GoPro for <b>GoPro</b>. Choose your camera, then Connection → Search.",
+"<b>Steuerung anderer Marken (experimentell)</b>: LensForge spricht jetzt die CCAPI von <b>Canon</b>, die Camera Remote API der <b>Sony</b>-Modelle 2013-2017, OI.Share für <b>OM System / Olympus</b>, Image Sync für <b>Ricoh / Pentax</b> und Open GoPro für <b>GoPro</b>. Wähle deine Kamera, dann Verbindung → Suchen.",
+"<b>Controllo di altre marche (sperimentale)</b>: LensForge ora parla la CCAPI di <b>Canon</b>, la Camera Remote API delle <b>Sony</b> 2013-2017, OI.Share delle <b>OM System / Olympus</b>, Image Sync delle <b>Ricoh / Pentax</b> e Open GoPro delle <b>GoPro</b>. Scegli la tua fotocamera, poi Connessione → Cerca.",
+"<b>Control de otras marcas (experimental)</b>: LensForge habla ahora la CCAPI de <b>Canon</b>, la Camera Remote API de las <b>Sony</b> de 2013-2017, OI.Share de las <b>OM System / Olympus</b>, Image Sync de las <b>Ricoh / Pentax</b> y Open GoPro de las <b>GoPro</b>. Elige tu cámara y luego Conexión → Buscar.",
+"<b>Controlo de outras marcas (experimental)</b>: o LensForge fala agora a CCAPI da <b>Canon</b>, a Camera Remote API das <b>Sony</b> de 2013-2017, o OI.Share das <b>OM System / Olympus</b>, o Image Sync das <b>Ricoh / Pentax</b> e o Open GoPro das <b>GoPro</b>. Escolhe a tua câmara e depois Ligação → Procurar."
+],
+"Selon l'appareil : direct en Wi-Fi, photo, REC, intervallomètre, <b>réglages</b> (ouverture, vitesse, ISO… pour Canon et Sony) et série LensFocus prise par LensForge (Canon). Ces pilotes suivent la documentation des protocoles mais n'ont pas encore été essayés sur de vrais appareils : dis ce qui marche ou pas.": [
+"Depending on the camera: live view over Wi-Fi, photo, REC, intervalometer, <b>settings</b> (aperture, shutter speed, ISO… for Canon and Sony) and LensFocus series shot by LensForge (Canon). These drivers follow the protocol documentation but haven't been tried on real cameras yet: say what works and what doesn't.",
+"Je nach Kamera: Live-Bild über WLAN, Foto, REC, Intervallaufnahme, <b>Einstellungen</b> (Blende, Verschlusszeit, ISO… bei Canon und Sony) und von LensForge aufgenommene LensFocus-Serie (Canon). Diese Treiber folgen der Dokumentation der Protokolle, wurden aber noch nicht an echten Kameras ausprobiert: Sag, was funktioniert und was nicht.",
+"A seconda della fotocamera: live view in Wi-Fi, foto, REC, intervallometro, <b>regolazioni</b> (diaframma, tempo, ISO… per Canon e Sony) e serie LensFocus scattata da LensForge (Canon). Questi driver seguono la documentazione dei protocolli ma non sono ancora stati provati su fotocamere vere: di' cosa funziona e cosa no.",
+"Según la cámara: vista en directo por Wi-Fi, foto, REC, intervalómetro, <b>ajustes</b> (diafragma, velocidad, ISO… en Canon y Sony) y serie LensFocus tomada por LensForge (Canon). Estos controladores siguen la documentación de los protocolos, pero aún no se han probado en cámaras reales: di qué funciona y qué no.",
+"Conforme a câmara: visualização em direto em Wi-Fi, foto, REC, intervalómetro, <b>ajustes</b> (abertura, velocidade, ISO… na Canon e na Sony) e série LensFocus tirada pelo LensForge (Canon). Estes controladores seguem a documentação dos protocolos, mas ainda não foram experimentados em câmaras reais: diz o que funciona e o que não funciona."
+],
+"La page <b>Contrôle</b> s'adapte à l'appareil : sans pilotage Wi-Fi, elle propose directement le direct par USB ou HDMI. Réglages caméra, Presets et Carte SD restent réservés aux Lumix.": [
+"The <b>Control</b> page adapts to the camera: without Wi-Fi control, it offers live view over USB or HDMI right away. Camera settings, Presets and SD card stay reserved for Lumix cameras.",
+"Die Seite <b>Steuerung</b> passt sich der Kamera an: Ohne WLAN-Steuerung bietet sie direkt das Live-Bild über USB oder HDMI an. Kameraeinstellungen, Presets und SD-Karte bleiben den Lumix vorbehalten.",
+"La pagina <b>Controllo</b> si adatta alla fotocamera: senza controllo Wi-Fi propone subito il live view via USB o HDMI. Impostazioni fotocamera, Preset e Scheda SD restano riservati alle Lumix.",
+"La página <b>Control</b> se adapta a la cámara: sin control por Wi-Fi, propone directamente la vista en directo por USB o HDMI. Ajustes de cámara, Presets y Tarjeta SD siguen reservados a las Lumix.",
+"A página <b>Controlo</b> adapta-se à câmara: sem controlo Wi-Fi, propõe logo a visualização em direto por USB ou HDMI. Definições da câmara, Presets e Cartão SD continuam reservados às Lumix."
+],
+"Le bouton <b>REC</b> se met à jour tout de suite sur les Lumix.": [
+"The <b>REC</b> button updates right away on Lumix cameras.",
+"Die Taste <b>REC</b> aktualisiert sich bei Lumix-Kameras sofort.",
+"Il pulsante <b>REC</b> si aggiorna subito sulle Lumix.",
+"El botón <b>REC</b> se actualiza enseguida en las Lumix.",
+"O botão <b>REC</b> atualiza-se de imediato nas Lumix."
+],
+"Cet appareil ne se pilote pas en Wi-Fi avec LensForge. Utilise <b>Photos</b> (carte SD ou dossier), et le direct par <b>USB ou HDMI</b> dans Contrôle.": [
+"LensForge can't control this camera over Wi-Fi. Use <b>Photos</b> (SD card or folder), and live view over <b>USB or HDMI</b> in Control.",
+"LensForge kann diese Kamera nicht über WLAN steuern. Nutze <b>Fotos</b> (SD-Karte oder Ordner) und das Live-Bild über <b>USB oder HDMI</b> unter Steuerung.",
+"LensForge non può controllare questa fotocamera in Wi-Fi. Usa <b>Foto</b> (scheda SD o cartella) e il live view via <b>USB o HDMI</b> in Controllo.",
+"LensForge no puede controlar esta cámara por Wi-Fi. Usa <b>Fotos</b> (tarjeta SD o carpeta) y la vista en directo por <b>USB o HDMI</b> en Control.",
+"O LensForge não consegue controlar esta câmara em Wi-Fi. Usa <b>Fotos</b> (cartão SD ou pasta) e a visualização em direto por <b>USB ou HDMI</b> em Controlo."
 ]
 }

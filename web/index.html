@@ -74,7 +74,7 @@
     <div class="grid2">
       <div class="card">
         <div class="step">1</div><h2>Trouver la caméra</h2>
-        <p class="muted small">Caméra : [Wi-Fi] → [Fonction Wi-Fi] → [Nouvelle connexion] → <b>Prise de vue et affichage à distance</b>. Puis connecte le PC au Wi-Fi affiché par la caméra.</p>
+        <p class="muted small" id="findHelp">Caméra : [Wi-Fi] → [Fonction Wi-Fi] → [Nouvelle connexion] → <b>Prise de vue et affichage à distance</b>. Puis connecte le PC au Wi-Fi affiché par la caméra.</p>
         <button id="btnDiscover" class="primary">Rechercher la caméra</button>
         <div id="discoverList" class="list"></div>
         <label class="lbl">Ou son adresse IP</label>
@@ -113,7 +113,7 @@
       <div class="panel">
         <div class="card">
           <h3>Source</h3>
-          <select id="liveSrc"><option value="wifi">Wi-Fi de la Lumix</option><option value="usb">USB ou carte de capture HDMI</option></select>
+          <select id="liveSrc"><option value="wifi" id="srcWifiOpt">Wi-Fi de la Lumix</option><option value="usb">USB ou carte de capture HDMI</option></select>
           <div id="usbBox" class="hidden">
             <label class="lbl">Appareil vidéo</label>
             <div class="row"><select id="usbDev" class="grow"><option value="">Choisi par Windows</option></select><button id="usbRefresh" class="small" title="Actualiser la liste">↻</button></div>
@@ -121,6 +121,11 @@
             <select id="usbRes"><option value="2160">Maximum (jusqu'à 4K)</option><option value="1080" selected>Full HD 1920 × 1080</option><option value="720">HD 1280 × 720 (plus léger)</option></select>
             <div class="muted small mt">Marche avec tous les appareils : en mode webcam USB, ou par leur sortie HDMI avec une carte de capture. Délai très faible.</div>
           </div>
+        </div>
+        <div class="card hidden" id="drvCard">
+          <h3>Réglages de l'appareil</h3>
+          <div id="drvList" class="drv-list"><div class="muted small">Connecte l'appareil pour voir ses réglages.</div></div>
+          <button id="drvRefresh" class="small mt">↻ Relire</button>
         </div>
         <div class="card">
           <h3>Look</h3>
@@ -144,7 +149,7 @@
           <label class="switch"><input type="checkbox" id="optSafe"><span></span>Zone de sécurité (90 %)</label>
           <button id="btnFull" class="mt w100">⛶ Plein écran</button>
         </div>
-        <div class="card">
+        <div class="card" id="ivCard">
           <h3>Intervallomètre</h3>
           <div class="row"><label class="lbl grow">Une photo toutes les <input type="number" id="ivEvery" min="1" max="3600" value="5" style="width:70px"> s</label></div>
           <label class="lbl">Nombre de photos (0 = jusqu'à l'arrêt) <input type="number" id="ivCount" min="0" max="100000" value="120" style="width:90px"></label>
@@ -336,7 +341,7 @@
         </div>
         <div class="muted small cf-dest" id="cfDest"></div>
         <details class="card mt" id="cfShoot">
-          <summary><b>📷 Prendre la série avec la caméra (Wi-Fi)</b> <span class="muted small">Lumix connectée</span></summary>
+          <summary><b>📷 Prendre la série avec la caméra (Wi-Fi)</b> <span class="muted small">Lumix ou Canon connectée</span></summary>
           <p class="muted small">Fais la mise au point sur le plan le plus <b>proche</b> (en MF de préférence), sur trépied. LensForge prend une photo, avance la mise au point d'un cran, reprend une photo… puis importe la série ici. Astuce : le bracketing de mise au point intégré à la caméra (menu Photo) est encore plus précis.</p>
           <div class="row wrap">
             <label class="lbl">Photos <input type="number" id="cfsCount" min="2" max="200" value="15" style="width:80px"></label>

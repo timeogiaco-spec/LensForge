@@ -17,7 +17,8 @@ const HELP = [
     body: `<p>LensForge s'adapte à ton appareil. Choisis-le dans <b>Connexion</b> (bandeau « Mon appareil ») ou <b>Paramètres → Mon appareil photo</b> : d'abord la <b>marque</b>, puis le <b>modèle</b>. Une fiche indique ce qui marche, fonction par fonction.</p>
       <ul><li><b>Compatible (testé ou non testé)</b> : les Panasonic Lumix qui se pilotent avec les applis Image App ou LUMIX Sync. LensForge parle leur protocole Wi-Fi.</li>
       <li><b>À vérifier</b> : Lumix très récentes (S9, S1 II…) dont la connexion a peut-être changé. Essaie, et dis-nous si ça marche.</li>
-      <li><b>Pas encore géré</b> : Sony, Canon, OM System, Ricoh/Pentax, GoPro ont un langage de pilotage connu, différent de celui de Panasonic. Tu n'as rien à faire : c'est au logiciel de l'apprendre, dans une future version (pas encore de date).</li>
+      <li><b>Expérimental</b> : depuis la version 4.2, LensForge parle aussi le langage de pilotage de Canon (CCAPI), Sony (anciens modèles), OM System / Olympus, Ricoh / Pentax et GoPro. Ces pilotes n'ont pas encore été essayés sur de vrais appareils : dis-nous ce qui marche ou pas.</li>
+      <li><b>Pas encore géré</b> : les Sony récents (Camera Remote SDK) et quelques autres, dont le langage est connu mais pas encore dans LensForge.</li>
       <li><b>Non pilotable</b> : Nikon, Fujifilm, Leica, DJI… ne publient pas leur langage de pilotage ; seule leur appli pilote l'appareil.</li></ul>
       <p>Quel que soit l'appareil, <b>Photos</b> (carte SD ou dossier), l'<b>Éditeur photo</b>, <b>LensFocus</b> et les LUT <b>.cube</b> marchent. Quand une Lumix se connecte, elle est reconnue toute seule.</p>` },
   { id: "devices", icon: "📷", title: "Mes appareils (plusieurs caméras)", page: "connect", keys: "profil profils appareil camera plusieurs nom derniere connexion notes",
@@ -33,7 +34,8 @@ const HELP = [
     <li><b>◉ Photo</b> et <b>● REC</b> déclenchent la caméra.</li>
     <li><b>Source</b> : « Wi-Fi de la Lumix », ou « USB ou carte de capture HDMI » pour n'importe quel appareil (mode webcam USB, ou sortie HDMI avec une carte de capture) : très peu de délai et une image en haute définition.</li>
     <li><b>Aides</b> : focus peaking (les zones nettes se colorent), fausses couleurs (violet = bouché, vert = gris 18 %, rose = peau, rouge = brûlé), noir et blanc, guides de cadrage et zone de sécurité. Double-clic sur l'image ou « Plein écran » pour l'agrandir, Échap pour revenir.</li>
-    <li><b>Intervallomètre</b> (caméra Lumix en Wi-Fi) : une photo toutes les X secondes ; ensuite, Photos → Time-lapse en fait une vidéo.</li></ul>` },
+    <li><b>Autres marques</b> : photo, REC et, selon l'appareil, direct et <b>Réglages de l'appareil</b> (ouverture, vitesse, ISO) sont dans cette page.</li>
+    <li><b>Intervallomètre</b> (appareil piloté en Wi-Fi) : une photo toutes les X secondes ; ensuite, Photos → Time-lapse en fait une vidéo.</li></ul>` },
   { id: "settings", icon: "🎛", title: "Réglages caméra", page: "settings", keys: "iso vitesse ouverture balance blancs reglages detecter molette mise au point",
     body: `<p>« <b>Détecter les réglages</b> » demande à la caméra ce qu'elle accepte en Wi-Fi ; chaque réglage devient une carte à molette.</p>
     <p>Certains réglages ne peuvent pas être changés à distance (ils sont listés en bas de la page) : c'est une limite de la caméra, pas du logiciel.</p>` },

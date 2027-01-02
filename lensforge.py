@@ -33,8 +33,9 @@ import exif
 import media
 import miseajour
 import sequences
+import autres_marques
 
-VERSION = "4.1.0"
+VERSION = "4.2.0"
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 FROZEN = bool(getattr(sys, "frozen", False))          # True dans le .exe (PyInstaller)
 RES_DIR = getattr(sys, "_MEIPASS", APP_DIR)            # fichiers fournis (interface, LUT d'origine, demo)
@@ -284,8 +285,9 @@ def list_devices():
     return sorted(devs if isinstance(devs, list) else [], key=lambda d: d.get("last_seen", ""), reverse=True)
 
 
-def record_connection(host, demo=False):
-    info = {"model": "DC-S5D", "name": "Caméra de démonstration", "udn": "demo"} if demo else camera_identity(host)
+def record_connection(host, demo=False, info=None):
+    if info is None:
+        info = {"model": "DC-S5D", "name": "Caméra de démonstration", "udn": "demo"} if demo else camera_identity(host)
     key = info.get("udn") or info.get("name") or ("ip:" + host.split(":")[0])
     devs = list_devices()
     now = time.strftime("%Y-%m-%dT%H:%M:%S")
@@ -411,6 +413,20 @@ class Camera:
         self.live_note = ""                 # "wifi_weak" si le mode automatique a baisse la taille
         self._slow_since = None
         self._level_since = 0.0
+        self.driver = None                  # appareil d'une autre marque (autres_marques.py), ou None pour une Lumix
+
+    def push_frame(self, frame):
+        """Une image JPEG du direct (Lumix ou autre marque) arrive."""
+        now = time.time()
+        with self.frame_cond:
+            self.frame = frame
+            self.frame_id += 1
+            self.frame_time = now
+            self.frame_times = [t for t in self.frame_times if now - t < 2.0] + [now]
+            self.frame_bytes = [x for x in self.frame_bytes if now - x[0] < 2.0] + [(now, len(frame))]
+            self.frame_cond.notify_all()
+        if self.frame_id % 15 == 1:
+            self.frame_size = jpeg_size(frame) or self.frame_size
 
     def camera_fps(self):
         now = time.time()
@@ -438,14 +454,14 @@ class Camera:
         q = q if q in ("auto", "vga", "qvga") else "auto"
         self.live_quality = q
         self.live_note = ""
-        if self.stream_running:
+        if self.stream_running and not self.driver:
             self.apply_live_level("qvga" if q == "qvga" else "vga")
         return self.live_info()
 
     def _auto_adapt(self):
         """Mode automatique : 640 x 360 tant que le Wi-Fi suit ; si le direct s'effondre, 320 x 184,
         puis nouvel essai en 640 x 360 un peu plus tard."""
-        if self.live_quality != "auto" or not self.stream_running:
+        if self.live_quality != "auto" or not self.stream_running or self.driver:
             return
         now, fps = time.time(), self.camera_fps()
         if self.live_level == "vga":
@@ -465,6 +481,8 @@ class Camera:
         return "http://%s/cam.cgi?%s" % (self.host, urllib.parse.urlencode(params))
 
     def cmd(self, mode, type_=None, value=None, value2=None, timeout=4.0):
+        if self.driver:
+            return self.driver.cmd(mode, type_, value, value2, timeout)
         params = [("mode", mode)]
         if type_:
             params.append(("type", type_))
@@ -493,6 +511,10 @@ class Camera:
 
     def connect(self):
         """Demande l'autorisation a la camera (elle peut afficher un message a valider)."""
+        if self.driver:
+            r = self.driver.connect()
+            self.connected = r["connected"]
+            return r
         out = {}
         out["accctrl"] = self.cmd("accctrl", "req_acc", self.device_uuid, self.device_name)
         out["recmode"] = self.cmd("camcmd", value="recmode")
@@ -514,6 +536,8 @@ class Camera:
         return last
 
     def get_setting(self, type_):
+        if self.driver:
+            return {"type": type_, "ok": False, "value": None, "result": "err_unsupported", "raw": "", "error": None}
         r = self.cmd("getsetting", type_, timeout=2.5)
         val = None
         if r["ok"]:
@@ -531,11 +555,15 @@ class Camera:
                 "result": r["result"], "raw": r["text"][:400], "error": r.get("error")}
 
     def set_setting(self, type_, value):
+        if self.driver:
+            return {"type": type_, "value": value, "ok": False, "result": "err_unsupported", "error": None}
         r = self.cmd("setsetting", type_, value)
         return {"type": type_, "value": value, "ok": r["ok"] and r["result"] == "ok",
                 "result": r["result"], "error": r.get("error")}
 
     def probe(self):
+        if self.driver:       # les molettes sont celles des Lumix ; les autres marques ont leur carte « Réglages »
+            return {"settings": [], "info": {}, "driver": self.driver.brand}
         results = [self.get_setting(t) for t in KNOWN_SETTINGS]
         for r in results:
             r["label"] = LABELS.get(r["type"], r["type"])
@@ -548,6 +576,8 @@ class Camera:
 
     # --- retour video (la camera envoie des images JPEG en UDP) ---
     def start_stream(self):
+        if self.driver:
+            return self.driver.start_live()
         if self.stream_running:
             return {"ok": True, "already": True}
         try:
@@ -575,6 +605,8 @@ class Camera:
         return {"ok": True, "result": r["result"]}
 
     def stop_stream(self):
+        if self.driver:
+            return self.driver.stop_live()
         self.stream_running = False
         self.cmd("stopstream", timeout=2)
         try:
@@ -596,22 +628,12 @@ class Camera:
             start = data.find(b"\xff\xd8\xff")
             end = data.rfind(b"\xff\xd9")
             if start != -1 and end > start:
-                now = time.time()
-                frame = data[start:end + 2]
-                with self.frame_cond:
-                    self.frame = frame
-                    self.frame_id += 1
-                    self.frame_time = now
-                    self.frame_times = [t for t in self.frame_times if now - t < 2.0] + [now]
-                    self.frame_bytes = [x for x in self.frame_bytes if now - x[0] < 2.0] + [(now, len(frame))]
-                    self.frame_cond.notify_all()
-                if self.frame_id % 15 == 1:
-                    self.frame_size = jpeg_size(frame) or self.frame_size
+                self.push_frame(data[start:end + 2])
 
     def monitor_loop(self):
         # Hors direct : lit l'etat (batterie, REC) toutes les 4 s quand la camera est connectee.
         while True:
-            if self.connected and not self.stream_running:
+            if self.connected and (not self.stream_running or self.driver):
                 r = self.cmd("getstate", timeout=2)
                 if not r["ok"]:
                     self.connected = False
@@ -815,6 +837,42 @@ def copy_to_card(dest, names):
 STATE = {}
 
 
+def sync_driver(cam, brand=None):
+    """Branche le pilote de la marque choisie (Paramètres → Mon appareil photo), ou revient au pilotage Lumix.
+    Chaque marque garde sa propre adresse (config « hosts »)."""
+    if brand is None:
+        brand = (load_prefs().get("camera") or {}).get("brand") or "panasonic"
+    cls = autres_marques.DRIVERS.get(brand)
+    cur = cam.driver.brand if cam.driver else "panasonic"
+    key = brand if cls else "panasonic"
+    if key == cur:
+        return
+    cfg = STATE.get("config", {})
+    hosts = cfg.setdefault("hosts", {})
+    hosts[cur] = cam.host
+    if cam.stream_running:
+        cam.stop_stream()
+    cam.connected = False
+    cam.state = {}
+    cam.frame = None
+    cam.driver = cls(cam) if cls else None
+    if STATE.get("demo"):
+        if cls:
+            import fake_autres
+            cam.host = "127.0.0.1:%d" % fake_autres.start(brand)
+        else:
+            cam.host = STATE.get("lumix_demo_host", cam.host)
+        return
+    cam.host = hosts.get(key) or (cls.default_host if cls else DEFAULT_CAMERA_IP) or cam.host
+    cfg["camera_host"] = cam.host
+    save_json(CONFIG_FILE, cfg)
+
+
+def driver_info(cam):
+    d = cam.driver
+    return {"brand": d.brand, "label": d.label, "caps": d.caps, "model": d.model} if d else None
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "LensForge/1.0"
 
@@ -992,11 +1050,18 @@ class Handler(BaseHTTPRequestHandler):
                                    "streaming": cam.stream_running, "frame_id": cam.frame_id,
                                    "last_error": cam.last_error, "pc_ip": local_ip_towards(cam.host), "device": STATE.get("device"),
                                    "pc_ips": pc_ips_cached(), "camera_fps": cam.camera_fps(), "live": cam.live_info(),
-                                   "state": cam.state})
+                                   "state": cam.state, "driver": driver_info(cam)})
         if path == "/api/live":
             return self.stream_live(cam)
         if path == "/api/seq":
             return self.send_json(STATE["seq"].status())
+        if path == "/api/drv/settings":
+            if not cam.driver or not cam.connected:
+                return self.send_json({"settings": []})
+            try:
+                return self.send_json({"settings": cam.driver.settings()})
+            except (urllib.error.URLError, OSError, ValueError, autres_marques.Refused) as e:
+                return self.send_json({"settings": [], "error": str(e)})
         if path == "/api/update":
             up = STATE["updater"]
             return self.send_json(dict(up.status(), download=up.progress(),
@@ -1137,6 +1202,11 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json({"ok": media.open_folder(body.get("path"))})
 
         if path == "/api/discover":
+            if cam.driver:
+                found = autres_marques.discover(cam.driver, [cam.host])
+                for c in found:
+                    c["how"] = "demo" if STATE["demo"] else c["how"]
+                return self.send_json(found)
             if STATE["demo"]:
                 found = [{"ip": cam.host, "model": "DC-S5D", "name": "Caméra de démonstration", "how": "demo"}]
             else:
@@ -1152,13 +1222,19 @@ class Handler(BaseHTTPRequestHandler):
             cam.host = host
             cam.connected = False
             cfg["camera_host"] = host
-            save_json(CONFIG_FILE, cfg)
+            cfg.setdefault("hosts", {})[cam.driver.brand if cam.driver else "panasonic"] = host
+            if not STATE["demo"]:
+                save_json(CONFIG_FILE, cfg)
             return self.send_json({"ok": True, "host": host})
         if path == "/api/connect":
             r = cam.connect()
             if r.get("connected"):
                 try:
-                    r["device"] = record_connection(cam.host, STATE["demo"])
+                    info = None
+                    if cam.driver:
+                        d = cam.driver
+                        info = {"model": d.model, "name": d.name, "udn": "%s:%s" % (d.brand, d.model or cam.host)}
+                    r["device"] = record_connection(cam.host, STATE["demo"], info)
                     STATE["device"] = r["device"]["id"]
                 except (OSError, ValueError):
                     pass
@@ -1167,6 +1243,8 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 changes = body.get("set") or {}
                 prefs = save_prefs(changes)
+                if "camera" in changes:
+                    sync_driver(cam, (changes.get("camera") or {}).get("brand") or "panasonic")
                 if "deviceName" in changes:
                     cam.device_name = safe_name(str(changes["deviceName"] or ""), 20) or "LensForge"
                 return self.send_json({"ok": True})
@@ -1195,7 +1273,10 @@ class Handler(BaseHTTPRequestHandler):
             mode = (body.get("mode") or "").strip()
             if not re.fullmatch(r"[a-z_]{2,20}", mode):
                 return self.send_json({"ok": False, "error": "mode invalide"}, 400)
-            return self.send_json(cam.cmd(mode, body.get("type") or None, body.get("value"), body.get("value2")))
+            r = cam.cmd(mode, body.get("type") or None, body.get("value"), body.get("value2"))
+            if mode == "camcmd" and str(body.get("value", "")).startswith("video_rec") and not cam.driver:
+                cam.cmd("getstate", timeout=2)      # bouton REC à jour tout de suite
+            return self.send_json(r)
         if path == "/api/probe":
             return self.send_json(cam.probe())
         if path == "/api/setting":
@@ -1212,6 +1293,11 @@ class Handler(BaseHTTPRequestHandler):
                 if r["ok"]:
                     out[t] = r["value"]
             return self.send_json(out)
+        if path == "/api/drv/setting":
+            if not cam.driver:
+                return self.send_json({"ok": False, "error": "err_unsupported"})
+            sid, val = str(body.get("id", ""))[:40], str(body.get("value", ""))[:60]
+            return self.send_json(cam.driver._run(lambda: cam.driver.set_setting(sid, val)))
         if path == "/api/stream/start":
             return self.send_json(cam.start_stream())
         if path == "/api/stream/stop":
@@ -1515,7 +1601,9 @@ def main():
         cam.device_name = safe_name(dn, 20)
     if not demo:
         save_json(CONFIG_FILE, config)
-    STATE.update(camera=cam, config=config, demo=demo, updater=miseajour.Updater(VERSION, FROZEN), seq=sequences.Sequencer(cam))
+    STATE.update(camera=cam, config=config, demo=demo, updater=miseajour.Updater(VERSION, FROZEN), seq=sequences.Sequencer(cam),
+                 lumix_demo_host=cam.host)
+    sync_driver(cam)
     threading.Thread(target=cam.monitor_loop, daemon=True).start()
     threading.Thread(target=STATE["updater"].loop, args=(lambda: load_prefs().get("checkUpdates", True) is not False,),
                      daemon=True).start()
